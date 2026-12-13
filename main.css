@@ -4398,3 +4398,16 @@ body .pf #brands::before{
     margin:8px 0 0!important;font-weight:600!important;
   }
 }
+
+/* ===== v107: the mirror under each panel needs to read as a mirror. It was fading to
+   nothing within the first 30px, so the fan looked like it was floating on the page
+   background. The fall-off now holds its weight further down and the mirror sits a
+   touch sharper, still fading fully to transparent before the dots. ===== */
+@media (min-width:900px){
+  body .pf>#work .pf-cav-refl{height:24%!important}
+  body .pf>#work .pf-cav-refl{
+    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,.4) 34%,rgba(0,0,0,.16) 66%,rgba(0,0,0,0) 100%)!important;
+    mask-image:linear-gradient(180deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,.4) 34%,rgba(0,0,0,.16) 66%,rgba(0,0,0,0) 100%)!important;
+  }
+  body .pf>#work .pf-cav-refl img{filter:blur(1.2px) saturate(.9)!important;opacity:.95!important}
+}
