@@ -628,7 +628,7 @@ function buildContact2(){
     stepLabel.textContent='STEP '+(currentStep+1)+' OF 4';
     prog.querySelectorAll('.pf-c2-progcol').forEach(function(col,i){col.classList.toggle('is-on',i===currentStep);col.classList.toggle('is-done',i<currentStep);});
     backbtn.hidden=currentStep===0;
-    nextbtn.querySelector('span').textContent=currentStep===3?'Send via WhatsApp':'Next Step';
+    nextbtn.querySelector('span').textContent=currentStep===3?'Send via WhatsApp':'Next Step'; nextbtn.classList.toggle('is-send',currentStep===3);
     error.textContent='';
   }
   backbtn.addEventListener('click',function(){if(currentStep>0){currentStep--;renderStep();}});
