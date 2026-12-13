@@ -163,155 +163,80 @@ body .pf .pf-hero .pf-avatar-stage::before {
 }
 
 
-/* ===== Independent visual QA pass: remove conflicting legacy geometry ===== */
-@media (min-width:900px){
-  /* Hero: use the full desktop artwork as the section background and keep the
-     avatar/text layers inside the same artboard without the old 815px section cap. */
-  body .pf>.pf-hero{
-    width:1920px!important;max-width:1920px!important;
-    height:var(--pg,1080px)!important;min-height:var(--pg,1080px)!important;max-height:var(--pg,1080px)!important;
-    overflow:hidden!important;
-  }
-  body .pf .pf-hero::before{
-    background-image:url("./assets/hero-bg.png")!important;
-    background-size:cover!important;background-position:center center!important;
-    background-repeat:no-repeat!important;
-  }
-  body .pf .pf-hero .pf-avatar-stage{
-    left:auto!important;right:112px!important;
-    top:118px!important;bottom:auto!important;
-    width:411px!important;height:501px!important;
-  }
-  body .pf .pf-hero .pf-avatar-tilt,
-  body .pf .pf-hero .pf-avatar-idle{width:100%!important;height:100%!important}
 
-  /* Brands: desktop export, no stretched 100% x 100% background layer.
-     Keep the three logo tracks moving independently over a proportional cover crop. */
+/* ===== Measured correction pass: restore the authored 1920x1080 artboard ===== */
+@media (min-width:900px){
+  /* The avatar's authored desktop coordinates are tied to the 805/98 question mark.
+     Keep the original production size and remove the accidental right/bottom override. */
+  body .pf .pf-hero .pf-avatar-stage{
+    left:742px!important;right:auto!important;top:125px!important;bottom:auto!important;
+    width:407px!important;height:407px!important;max-width:407px!important;max-height:407px!important;
+  }
+  body .pf .pf-hero .pf-avatar-stage::before{
+    content:none!important;display:none!important;box-shadow:none!important;
+  }
+  body .pf>.pf-hero{
+    height:var(--pg,1080px)!important;min-height:var(--pg,1080px)!important;
+    max-height:var(--pg,1080px)!important;overflow:hidden!important;
+  }
+
+  /* Keep the brand artwork's native aspect ratio. The image itself supplies the glow;
+     do not layer a second stretched gradient or a duplicate background over it. */
   body .pf #brands::before{
-    background-image:
-      linear-gradient(to bottom,rgba(0,0,0,.56) 0%,rgba(0,0,0,.30) 42%,rgba(0,0,0,.44) 100%),
-      url("./assets/brands-bg.webp")!important;
     background-size:100% 100%,cover!important;
     background-position:center center,center center!important;
     background-repeat:no-repeat,no-repeat!important;
   }
-  body .pf #brands .pf-brandmarquee{
-    left:82px!important;right:82px!important;width:auto!important;
-    max-width:none!important;overflow:hidden!important;
-  }
-  body .pf #brands .pf-brandrow{width:100%!important;overflow:hidden!important}
 
-  /* Cavilo is the hero object of Latest Projects. Give the active panel
-     substantially more visual weight; side panels remain visible but secondary. */
-  body .pf>#work .pf-cav-vp{
-    width:100%!important;max-width:none!important;
-    overflow:visible!important;
+  /* The carousel is a visual hero, not a row of thumbnails. */
+  body .pf>#work .pf-cav-vp{overflow:visible!important}
+  body .pf>#work .pf-cav-slot{
+    transition:transform .9s cubic-bezier(.22,.72,.2,1),opacity .9s ease!important;
+    backface-visibility:hidden!important;
   }
-  body .pf>#work .pf-cav-slot{transition:transform .72s cubic-bezier(.22,.75,.2,1),opacity .72s ease!important}
   body .pf>#work .pf-cav-card{
     border-radius:24px!important;overflow:hidden!important;
-    background:#171315!important;box-shadow:0 26px 70px rgba(0,0,0,.42)!important;
+    background:#100e0f!important;
+    box-shadow:0 22px 64px rgba(0,0,0,.46)!important;
   }
-  body .pf>#work .pf-cav-slot[style*="opacity: 1"]{filter:none!important}
-  body .pf>#work .pf-cav-foot{margin-top:22px!important}
+  body .pf>#work .pf-cav-slot:focus-visible{
+    outline:2px solid rgba(255,255,255,.9)!important;outline-offset:5px!important;
+  }
 
-  /* Creative Process: distribute the content through the frame instead of
-     stacking it against the top edge. */
-  body .pf>section.file-group:has(.pf-process){
-    display:flex!important;flex-direction:column!important;
-    justify-content:center!important;
-    padding-top:calc(78px / var(--pfz))!important;
-    padding-bottom:calc(70px / var(--pfz))!important;
-    gap:calc(26px / var(--pfz))!important;
-    overflow:hidden!important;
-  }
-  body .pf>section.file-group:has(.pf-process) .pf-process-heading{
-    margin-top:0!important;margin-bottom:0!important;
-    height:auto!important;min-height:0!important;
-  }
+  /* Keep the process content in its own section flow. Its existing 82px safe
+     margins and four-step timeline remain intact; prevent accidental clipping. */
+  body .pf>section.file-group:has(.pf-process){overflow:visible!important}
   body .pf>section.file-group:has(.pf-process) .pf-process{
-    margin-top:calc(38px / var(--pfz))!important;
-    width:auto!important;
-  }
-  body .pf>section.file-group:has(.pf-process) .pf-process-avatar{
-    top:calc(-54px / var(--pfz))!important;
+    width:auto!important;max-width:none!important;
   }
 
-  /* About: constrain every text block to its own column and prevent overlap
-     with the portrait or the section edge. */
-  body .pf>section:has(.pf-about-grid) .pf-about-grid{
-    overflow:hidden!important;
-  }
+  /* About text remains on the measured 461px column from the 1280 reference,
+     while its parent owns scaling. Avoid independent width/position transforms. */
   body .pf>section:has(.pf-about-grid) .pf-about{
-    width:452px!important;max-width:452px!important;
-    left:691px!important;right:auto!important;
-    box-sizing:border-box!important;
-  }
-  body .pf>section:has(.pf-about-grid) .file-group-heading{
-    left:693px!important;max-width:900px!important;
+    box-sizing:border-box!important;min-width:0!important;
   }
   body .pf>section:has(.pf-about-grid) .pf-about-motto{
-    max-width:100%!important;white-space:normal!important;
-  }
-  body .pf>section:has(.pf-about-grid) .file-rows,
-  body .pf>section:has(.pf-about-grid) .file-row{
-    min-width:0!important;max-width:100%!important;
+    max-width:100%!important;white-space:normal!important;overflow-wrap:normal!important;
   }
 
-  /* FAQ: use the entire content canvas, with larger readable rows and
-     all answers available without clipping. */
+  /* FAQ has a full artboard to use, and answers must expand naturally. */
   body .pf>section.file-group:has(.pf-faq){
-    height:var(--pg,1080px)!important;min-height:var(--pg,1080px)!important;max-height:var(--pg,1080px)!important;
-    padding:calc(118px / var(--pfz)) calc(170px / var(--pfz)) calc(86px / var(--pfz))!important;
-    overflow:hidden!important;justify-content:flex-start!important;
-  }
-  body .pf>section.file-group:has(.pf-faq) .pf-faq{
-    width:100%!important;max-width:calc(1500px / var(--pfz))!important;
-    margin:calc(28px / var(--pfz)) auto 0!important;
+    height:var(--pg,1080px)!important;min-height:var(--pg,1080px)!important;
+    max-height:var(--pg,1080px)!important;overflow:auto!important;
   }
   body .pf>section.file-group:has(.pf-faq) .pf-faq-q{
-    min-height:calc(82px / var(--pfz))!important;
-    padding:calc(24px / var(--pfz)) 0!important;
-    font-size:calc(25px / var(--pfz))!important;line-height:1.35!important;
+    min-height:72px!important;font-size:22px!important;line-height:1.4!important;
   }
   body .pf>section.file-group:has(.pf-faq) .pf-faq-a{
-    font-size:calc(19px / var(--pfz))!important;line-height:1.65!important;
+    font-size:18px!important;line-height:1.65!important;
   }
 
-  /* Contact: one panel owns the full contact content. Keep all text and controls
-     inside the panel's measured columns, and allow long labels to wrap safely. */
-  body .pf .pf-contact2{
-    left:0!important;right:0!important;top:0!important;bottom:0!important;
-    width:1280px!important;height:720px!important;
-    transform:scale(1.5)!important;transform-origin:0 0!important;
-    overflow:hidden!important;
-  }
-  body .pf .pf-c2-panel{
-    left:0!important;right:0!important;top:0!important;bottom:0!important;
-    width:1280px!important;height:720px!important;
-    border:0!important;border-radius:0!important;overflow:hidden!important;
-  }
-  body .pf .pf-c2-right{
-    left:472px!important;right:48px!important;width:auto!important;
-    max-width:760px!important;box-sizing:border-box!important;
-  }
-  body .pf .pf-c2-email{
-    left:48px!important;right:24px!important;width:auto!important;
-    max-width:100%!important;overflow-wrap:anywhere!important;
-  }
-  body .pf .pf-c2-chip-label,
-  body .pf .pf-c2-tile-label,
-  body .pf .pf-c2-nodelabel,
-  body .pf .pf-c2-pill span{
-    min-width:0!important;overflow-wrap:anywhere!important;
-  }
-  body .pf .pf-c2-chips{right:24px!important;max-width:calc(100% - 90px)!important}
+  /* Contact's left and right columns must not let labels escape their containers. */
+  body .pf .pf-c2-panel{overflow:hidden!important}
+  body .pf .pf-c2-right{min-width:0!important;box-sizing:border-box!important}
+  body .pf .pf-c2-tiles{min-width:0!important}
+  body .pf .pf-c2-tile{min-width:0!important;box-sizing:border-box!important}
+  body .pf .pf-c2-tile-label{white-space:normal!important;overflow-wrap:anywhere!important}
   body .pf .pf-c2-contacts{max-width:100%!important;flex-wrap:wrap!important}
-}
-
-/* Preserve a usable mobile layout: do not inherit desktop artboard coordinates. */
-@media (max-width:899px){
-  body .pf .pf-hero .pf-avatar-stage{left:auto!important;right:0!important;top:auto!important;bottom:auto!important}
-  body .pf #brands::before{background-size:100% 100%,cover!important}
-  body .pf .pf-c2-panel{max-width:100%!important}
+  body .pf .pf-c2-email{max-width:100%!important;overflow-wrap:anywhere!important}
 }
