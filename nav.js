@@ -406,6 +406,7 @@
     }
     function placeArrows(){
       if(!prevBtn||!nextBtn) return;
+      if(window.matchMedia('(max-width:899px)').matches) return;
       /* rects come back in screen pixels, already multiplied by the artboard zoom,
          while top on these buttons is written in artboard pixels: divide the
          measurement back out or everything sits high on any width below 1920 */
@@ -416,7 +417,26 @@
       var mid=(gr.top-box.top+gr.height/2)/z;
       prevBtn.style.top=Math.round(mid)+'px';
       nextBtn.style.top=Math.round(mid)+'px';
-      if(swDots) swDots.style.top=Math.round((gr.bottom-box.top+34)/z)+'px';
+      if(swDots) swDots.style.top=Math.round((gr.bottom-box.top+12)/z)+'px';
+    }
+    /* below the desktop artboard the circles do not fit in the gutter, so the same
+       two buttons and the numbered indicator become one control row under the grid */
+    var navRow=null;
+    function layoutNav(){
+      var narrow=window.matchMedia('(max-width:899px)').matches;
+      if(narrow){
+        if(!navRow){ navRow=document.createElement('div'); navRow.className='pf-sw-nav'; }
+        if(prevBtn.parentNode!==navRow){
+          navRow.appendChild(prevBtn); if(swDots) navRow.appendChild(swDots); navRow.appendChild(nextBtn);
+          gridHost.appendChild(navRow);
+        }
+      } else if(navRow && navRow.parentNode){
+        gridHost.insertBefore(prevBtn,grid);
+        gridHost.insertBefore(nextBtn,grid.nextSibling);
+        if(swDots) gridHost.appendChild(swDots);
+        navRow.parentNode.removeChild(navRow);
+        placeArrows();
+      }
     }
     function paint(instant){
       var wrap=cellsOf();
@@ -464,9 +484,10 @@
       nextBtn.__pfbound=1;
       prevBtn.addEventListener('click',function(){ step(-1); });
       nextBtn.addEventListener('click',function(){ step(1); });
-      window.addEventListener('resize',placeArrows);
+      window.addEventListener('resize',function(){ layoutNav(); placeArrows(); });
     }
     paint(true);
+    layoutNav();
     placeArrows();
   }
   function dropGalleryBtn(){
@@ -485,13 +506,16 @@
 
 /* ===== Cavilo featured block: three panels in the DOM (left, centre, right), one image each ===== */
 (function(){
-  var IMGS=['./assets/sw-care-shower.jpg','./assets/sw-care-facial.jpg','./assets/sw-pura-cover.jpg','./assets/sw-pura-frangi.jpg','./assets/sw-sleek.jpg'];
+  var IMGS=['./assets/sw-care-shower.jpg','./assets/sw-care-facial.jpg','./assets/sw-pura-cover.jpg','./assets/sw-pura-frangi.jpg','./assets/sw-sleek.jpg',
+            './assets/sw-care-nature.jpg','./assets/sw-care-radiance.jpg'];
   /* per-image fit: the Sleek lineup must not be trimmed at all (its client block and
      copyright line sit near the edges), so it is contained on a background sampled from
      the artwork instead of being cropped; the rest are within a couple of percent of the
      panel shape and only lose empty studio background at the sides */
   var FIT={'./assets/sw-sleek.jpg':{fit:'contain',bg:'linear-gradient(180deg,#f1f1f1,#d2d2d2)'},
-           './assets/sw-pura-frangi.jpg':{fit:'cover',pos:'50% 58%'}};
+           './assets/sw-pura-frangi.jpg':{fit:'cover',pos:'50% 58%'},
+           './assets/sw-care-nature.jpg':{fit:'contain',bg:'#f6f6f6'},
+           './assets/sw-care-radiance.jpg':{fit:'contain',bg:'#f7f6f5'}};
   var idx=0, timer=null, built=null, els=null;
   function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
   function build(){
