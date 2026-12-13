@@ -837,6 +837,7 @@ if(!buildContact2()){ var _cn=0; var _civ=setInterval(function(){ if(buildContac
       var r=av.getBoundingClientRect();
       var dx=(e.clientX-(r.left+r.width/2))/r.width;
       var dy=(e.clientY-(r.top+r.height/2))/r.height;
+      if(dx>1) dx=1; if(dx<-1) dx=-1; if(dy>1) dy=1; if(dy<-1) dy=-1;
       av.style.setProperty('--pfay',(dx*7).toFixed(2)+'deg');
       av.style.setProperty('--pfax',(-dy*5).toFixed(2)+'deg');
     });
