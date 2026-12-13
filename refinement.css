@@ -1,0 +1,15 @@
+/* Portfolio refinement overrides: narrowly scoped regression fixes. */
+
+/* The hero artwork remains, but the separate red glow behind the avatar is removed. */
+body .pf .pf-hero .pf-avatar-stage::before {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  animation: none !important;
+}
+
+/* Brands footer: keep the three moving logo rows, remove the legacy counter. */
+body .pf #brands .pf-brands-foot .pf-bpager-count,
+body .pf #brands .pf-bpager-count {
+  display: none !important;
+}
