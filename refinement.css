@@ -297,3 +297,36 @@ body .pf .pf-hero .pf-avatar-stage::before {
     top:calc(var(--ph,360px)/2 - var(--bs,58px)/2)!important;
   }
 }
+
+
+/* ===== Contact form QA repair: all four progress stages are interactive ===== */
+body .pf .pf-c2-view{display:none!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+body .pf .pf-c2-view.is-active{display:block!important}
+body .pf .pf-c2-field{
+  position:absolute!important;left:48px!important;top:182px!important;width:576px!important;
+  box-sizing:border-box!important;min-height:48px!important;padding:13px 15px!important;
+  border:1px solid rgba(255,255,255,.18)!important;border-radius:12px!important;
+  background:rgba(255,255,255,.045)!important;color:#fff!important;
+  font:inherit!important;font-size:14px!important;outline:none!important;
+}
+body .pf textarea.pf-c2-field{height:154px!important;resize:vertical!important;line-height:1.55!important}
+body .pf .pf-c2-field:focus{border-color:rgba(255,45,63,.8)!important;box-shadow:0 0 0 3px rgba(255,45,63,.12)!important}
+body .pf .pf-c2-timeline{position:absolute!important;left:48px!important;top:182px!important;width:576px!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+body .pf .pf-c2-timeline .pf-c2-time{height:54px!important;justify-content:flex-start!important}
+body .pf .pf-c2-fields{position:absolute!important;inset:0!important}
+body .pf .pf-c2-fields .pf-c2-field{top:182px!important}
+body .pf .pf-c2-fields .pf-c2-field+ .pf-c2-field{top:246px!important}
+body .pf .pf-c2-error{position:absolute!important;left:48px!important;top:338px!important;max-width:576px!important;margin:0!important;color:#ff8992!important;font-size:12px!important;line-height:1.4!important}
+body .pf .pf-c2-back{
+  min-height:47px!important;padding:0 18px!important;border:1px solid rgba(255,255,255,.2)!important;
+  border-radius:999px!important;background:transparent!important;color:#fff!important;
+  font:inherit!important;font-size:14px!important;cursor:pointer!important;
+}
+body .pf .pf-c2-back[hidden]{display:none!important}
+body .pf .pf-c2-nextrow{gap:12px!important}
+body .pf .pf-c2-nextrow .pf-c2-notsure{margin-left:10px!important}
+@media (max-width:899px){
+  body .pf .pf-c2-view{transform:scale(1)!important}
+  body .pf .pf-c2-field,body .pf .pf-c2-timeline{width:calc(100% - 96px)!important}
+  body .pf .pf-c2-error{max-width:calc(100% - 96px)!important}
+}
