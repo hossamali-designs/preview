@@ -4845,12 +4845,17 @@ body .pf .pf-work-card:focus-visible{
     background-origin:border-box!important;background-clip:border-box!important;
     position:relative!important;overflow:hidden!important;
   }
-  /* the frame: a thin red-tinted box that fades out to the right */
+  /* the frame: a closed red-tinted box; the fade lives on the photo inside it */
   body .pf>section:has(.pf-about-grid) .pf-about-frame{
     position:absolute!important;z-index:1!important;pointer-events:none!important;
     width:calc(500px / var(--pfz))!important;height:calc(678px / var(--pfz))!important;
     border:calc(1px / var(--pfz)) solid rgba(242,49,62,.75)!important;
     border-radius:calc(26px / var(--pfz))!important;overflow:hidden!important;
+  }
+  /* his photo keeps its right-hand fade, but only the photo is masked now */
+  body .pf>section:has(.pf-about-grid) .pf-about-photo-wrap{
+    position:absolute!important;left:0!important;top:0!important;right:0!important;bottom:0!important;
+    overflow:hidden!important;pointer-events:none!important;
     -webkit-mask-image:linear-gradient(90deg,#000 60%,rgba(0,0,0,.45) 86%,transparent 100%);
     mask-image:linear-gradient(90deg,#000 60%,rgba(0,0,0,.45) 86%,transparent 100%);
   }
@@ -4870,9 +4875,12 @@ body .pf .pf-work-card:focus-visible{
   body .pf>section:has(.pf-about-grid) .pf-about-motto{
     left:calc(79px / var(--pfz))!important;top:calc(567px / var(--pfz))!important;
     width:calc(430px / var(--pfz))!important;
-    font-size:calc(36px / var(--pfz))!important;line-height:calc(45px / var(--pfz))!important;
+    font-size:calc(44px / var(--pfz))!important;line-height:calc(54px / var(--pfz))!important;
+    text-align:left!important;
+    text-indent:0!important;padding-left:calc(51px / var(--pfz))!important;
   }
   body .pf>section:has(.pf-about-grid) .pf-about-motto::before{
-    font-size:calc(52px / var(--pfz))!important;top:calc(-4px / var(--pfz))!important;
+    font-size:calc(74px / var(--pfz))!important;top:calc(-14px / var(--pfz))!important;
+    font-weight:700!important;
   }
 }

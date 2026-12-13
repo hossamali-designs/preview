@@ -868,8 +868,12 @@ if(!buildContact2()){ var _cn=0; var _civ=setInterval(function(){ if(buildContac
     var img=document.createElement('img');
     img.className='pf-about-photo'; img.src='./assets/about-photo.png';
     img.alt=''; img.setAttribute('aria-hidden','true'); img.decoding='async';
-    /* the photo lives inside the frame so his own fade ends exactly at the frame's edge */
-    frame.appendChild(img);
+    /* the photo sits in a masked wrapper inside the frame: the fade stays on the photo,
+       so the frame's own border reads as a closed box on all four sides */
+    var pwrap=document.createElement('div');
+    pwrap.className='pf-about-photo-wrap';
+    pwrap.appendChild(img);
+    frame.appendChild(pwrap);
     sec.insertBefore(frame,sec.firstChild);
     /* his layers are drawn on the artboard from x=0, so place the photo on that grid */
     function align(){
@@ -895,7 +899,7 @@ if(!buildContact2()){ var _cn=0; var _civ=setInterval(function(){ if(buildContac
       var motto=sec.querySelector('.pf-about-motto');
       if(motto&&motto.offsetParent){
         var pr=motto.offsetParent.getBoundingClientRect();
-        motto.style.setProperty('left',(146-(pr.left/z)).toFixed(1)+'px','important');
+        motto.style.setProperty('left',(150-(pr.left/z)).toFixed(1)+'px','important');
         motto.style.setProperty('top',(862+((r.top-pr.top)/z)).toFixed(1)+'px','important');
         motto.style.setProperty('width','calc(430px / var(--pfz))','important');
       }
