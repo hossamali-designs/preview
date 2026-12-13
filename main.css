@@ -4891,14 +4891,14 @@ body .pf .pf-work-card:focus-visible{
     line-height:calc(24px / var(--pfz))!important;
   }
   body .pf>section:has(.pf-about-grid) .file-text .file-p+.file-p{
-    margin-top:calc(16px / var(--pfz))!important;
+    margin-top:calc(22px / var(--pfz))!important;
   }
   body .pf>section:has(.pf-about-grid) .file-rows::before{
     font-size:calc(21px / var(--pfz))!important;
     margin-bottom:calc(6px / var(--pfz))!important;
   }
   body .pf>section:has(.pf-about-grid) .file-row{
-    min-height:calc(46px / var(--pfz))!important;
+    min-height:calc(56px / var(--pfz))!important;
   }
   body .pf>section:has(.pf-about-grid) .file-row .file-strong{
     font-size:calc(18px / var(--pfz))!important;
@@ -4917,9 +4917,15 @@ body .pf .pf-work-card:focus-visible{
   body .pf>section:has(.pf-about-grid) .pf-about-motto::after{
     content:""!important;position:absolute!important;
     left:calc(40px / var(--pfz))!important;top:calc(110px / var(--pfz))!important;
-    width:calc(330px / var(--pfz))!important;height:calc(46px / var(--pfz))!important;
-    background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMzAgNDYnPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0nZycgeDE9JzAnIHkxPScwJyB4Mj0nMScgeTI9JzAnPjxzdG9wIG9mZnNldD0nMCcgc3RvcC1jb2xvcj0nI2ZmMmYzZCcgc3RvcC1vcGFjaXR5PScuMTAnLz48c3RvcCBvZmZzZXQ9Jy4yOCcgc3RvcC1jb2xvcj0nI2ZmMmYzZCcgc3RvcC1vcGFjaXR5PScxJy8+PHN0b3Agb2Zmc2V0PScuNjInIHN0b3AtY29sb3I9JyNmZjczNzgnLz48c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyNmZjJmM2QnIHN0b3Atb3BhY2l0eT0nLjUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBkPSdNMyA0NCBDIDgwIDM0IDE3MCA4IDMwMiA0IEMgMTkwIDIwIDk1IDM2IDUgNDYgWicgZmlsbD0ndXJsKCNnKScvPjwvc3ZnPg==")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;
+    width:calc(288px / var(--pfz))!important;height:calc(44px / var(--pfz))!important;
+    background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMDAgNDYnPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0nZycgeDE9JzAnIHkxPScwJyB4Mj0nMScgeTI9JzAnPjxzdG9wIG9mZnNldD0nMCcgc3RvcC1jb2xvcj0nI2ZmMmYzZCcgc3RvcC1vcGFjaXR5PScuMTAnLz48c3RvcCBvZmZzZXQ9Jy4yOCcgc3RvcC1jb2xvcj0nI2ZmMmYzZCcgc3RvcC1vcGFjaXR5PScxJy8+PHN0b3Agb2Zmc2V0PScuNjInIHN0b3AtY29sb3I9JyNmZjczNzgnLz48c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyNmZjJmM2QnIHN0b3Atb3BhY2l0eT0nLjUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBkPSdNMyA0NCBDIDcwIDMyIDE1MCA2IDI3NiAzIEMgMTY1IDE4IDg1IDM0IDUgNDYgWicgZmlsbD0ndXJsKCNnKScvPjwvc3ZnPg==")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;
     filter:drop-shadow(0 0 calc(9px / var(--pfz)) rgba(242,49,62,.85))!important;
     pointer-events:none!important;z-index:0!important;
   }
+}
+
+
+/* ===== About: the copy runs the column's full measure, and the flourish is his length ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid) .file-text .file-p{max-width:100%!important}
 }
