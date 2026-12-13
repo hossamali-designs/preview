@@ -448,12 +448,27 @@
         if(d===0){ X=0; A=0; S=1; O=1; D=0; }
         else if(d===-1){ X=-geo.off; A=46; S=0.86; O=1; D=-240; }
         else if(d===1){ X=geo.off; A=-46; S=0.86; O=1; D=-240; }
-        else if(d<0){ X=-geo.off2; A=52; S=0.8; O=0.16; D=-460; }
-        else { X=geo.off2; A=-52; S=0.8; O=0.16; D=-460; }
-        s.style.transform='translate3d('+X+'px,0,'+D+'px) rotateY('+A+'deg) scale('+S+')';
-        s.style.opacity=O;
-        /* the centre must paint in front of the flankers whatever the plane does */
-        s.style.zIndex=(d===0?3:(Math.abs(d)===1?2:1));
+        else if(d<0){ X=-geo.off2; A=52; S=0.8; O=(d===-2?0.16:0); D=-460; }
+        else { X=geo.off2; A=-52; S=0.8; O=(d===2?0.16:0); D=-460; }
+        var tf='translate3d('+X+'px,0,'+D+'px) rotateY('+A+'deg) scale('+S+')';
+        var z=(d===0?3:(Math.abs(d)===1?2:1));
+        var prev=s.__cavd, jump=(prev!==undefined && Math.abs(d-prev)>1);
+        if(jump){
+          /* the panel swapped sides: put it there with no travel and fade it back in,
+             so nothing ever slides across the fan or lands on top of the centre */
+          s.style.transition='none';
+          s.style.transform=tf;
+          s.style.opacity='0';
+          s.style.zIndex=z;
+          void s.offsetWidth;
+          s.style.transition='';
+          (function(node,target){ requestAnimationFrame(function(){ node.style.opacity=target; }); })(s,O);
+        } else {
+          s.style.transform=tf;
+          s.style.opacity=O;
+          s.style.zIndex=z;
+        }
+        s.__cavd=d;
       }
     }
     function size(){
@@ -461,7 +476,7 @@
       var W=vp.clientWidth, P, H;
       lastW=W;
       if(phone){ P=Math.round(W*0.567); H=Math.round(P*0.805); }
-      else { P=Math.round(W*0.4417); H=Math.round(P/1.77); }
+      else { P=Math.round(W*0.52); H=Math.round(P/1.77); }
       wrap.classList.toggle('pf-cav-phone',phone);
       var gap=Math.round(H*0.016), reflH=Math.round(H*0.20);
       vp.style.height=(H+gap+reflH+10)+'px';

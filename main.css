@@ -1625,7 +1625,6 @@ body .pf .pf-cav-vp{
   transform-style:preserve-3d!important;overflow:visible!important;
   position:relative!important;z-index:0!important;
 }
-body .pf .pf-cav-slot{z-index:auto!important}
 body .pf .pf-cav-btn{z-index:60!important}
 
 /* ===== firmer scroll snap: every block pulls fully into place ===== */
@@ -4319,4 +4318,30 @@ body .pf #brands::before{
   /* 3. the footnote: bigger, indented to the heading, its own band under the last row */
   body .pf>.pf-work-anchor:first-of-type .pf-brands-foot{top:601px!important;height:44px!important}
   body .pf .pf-brands-foot .pf-brands-note{margin:0 0 0 16px!important;font-size:13px!important;line-height:20px!important;letter-spacing:2.08px!important}
+}
+
+
+/* ===== v104 latest projects: the heading comes up, the cards get bigger and never cross over each other,
+   the arrows become big transparent circles at each side, and the caption drops into its own band ===== */
+@media (min-width:900px){
+  body .pf>#work>.file-group{padding-top:64px!important}
+  body .pf>#work .pf-cav-vp{height:467px!important}
+  body .pf>#work .pf-cav-btn{
+    width:96px!important;height:96px!important;border-radius:50%!important;
+    border:1px solid rgba(255,255,255,.22)!important;background:transparent!important;
+    color:#fff!important;opacity:1!important;box-shadow:none!important;
+  }
+  body .pf>#work .pf-cav-btn:hover{border-color:rgba(255,255,255,.45)!important}
+  body .pf>#work .pf-cav-btn svg{width:30px!important;height:30px!important;stroke-width:1.4}
+  body .pf>#work .pf-cav-prev{left:60px!important;right:auto!important;top:140px!important}
+  body .pf>#work .pf-cav-next{right:60px!important;left:auto!important;top:140px!important}
+  body .pf>#work .pf-cav-dots{top:497px!important}
+  body .pf>#work .pf-cav-foot{top:498px!important;bottom:auto!important;left:90px!important;right:auto!important}
+}
+
+/* v104b: let the fan's own depth decide what covers what, so a panel comes forward
+   as it travels instead of snapping in front of the one it is passing */
+@media (min-width:900px){
+  body .pf>#work .pf-cav-vp{transform-style:preserve-3d!important}
+  body .pf>#work .pf-cav-slot{z-index:auto!important}
 }
