@@ -1,0 +1,33 @@
+name: stamp asset versions
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stamp-asset-versions
+  cancel-in-progress: false
+
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Stamp index.html with the content hash of each asset
+        run: python3 .github/scripts/stamp-versions.py
+      - name: Commit the stamped index.html if it changed
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "index.html already carries the current hashes"
+            exit 0
+          fi
+          git config user.name "instinct cache stamp"
+          git config user.email "cache-stamp@users.noreply.github.com"
+          git add index.html
+          git commit -m "stamp asset versions with content hashes [skip ci]"
+          git push origin HEAD:main
