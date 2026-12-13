@@ -3874,3 +3874,114 @@ body .pf .pf-hero::before{
     object-fit:contain!important;object-position:center center!important;
   }
 }
+
+/* ===== v64: hero, his five notes. Sizes and positions inside the column only,
+   and the avatar and mark taken from the original site's hero at 1920x1080:
+   its stage measures 593x593 at (1211,176) in the 1920 frame, and its mark sits
+   small on the avatar's left temple, about 38% down the stage. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-kicker{top:104px!important}
+  body .pf .pf-hero .pf-qa .pf-display,
+  body .pf .pf-hero .pf-qa h1{
+    font-size:92px!important;
+    line-height:1.02!important;
+    padding-right:0!important;
+    max-width:none!important;
+  }
+  body .pf .pf-hero .pf-intro{
+    font-size:17px!important;
+    line-height:28px!important;
+    color:rgba(255,255,255,.92)!important;
+    max-width:560px!important;
+    top:676px!important;
+  }
+  body .pf .pf-hero .pf-hero-actions .pf-btn{
+    min-height:56px!important;
+    padding:17px 34px!important;
+    font-size:17px!important;
+    line-height:22px!important;
+  }
+  body .pf .pf-hero .pf-hero-actions .pf-btn-primary{
+    box-shadow:0 10px 30px rgba(242,49,62,.32)!important;
+  }
+  body .pf .pf-hero .pf-hero-actions .pf-btn-ghost{
+    border:1px solid rgba(255,255,255,.34)!important;
+    background:rgba(255,255,255,.04)!important;
+  }
+  body .pf .pf-hero .pf-hero-actions{top:884px!important}
+  /* the avatar at the original's size and place */
+  body .pf .pf-hero .pf-avatar-stage{
+    left:1211px!important;top:176px!important;
+    width:593px!important;height:593px!important;
+  }
+  /* the mark small, on the avatar's left temple, as the original has it */
+  body .pf .pf-hero .pf-avatar-fx.pf-fx-mark{
+    left:-10px!important;right:auto!important;top:196px!important;
+    width:58px!important;height:88px!important;
+  }
+}
+
+/* ===== v65: avatar at the original site's size and place (593x593 at 1211,176 in
+   the 1920 frame), and the mark small on its left temple as the original has it. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-avatar-stage{
+    left:1211px!important;top:176px!important;right:auto!important;bottom:auto!important;
+    width:593px!important;height:593px!important;
+    max-width:593px!important;max-height:593px!important;
+  }
+  body .pf .pf-hero .pf-avatar-stage img.pf-fx-mark{
+    left:-10px!important;right:auto!important;top:196px!important;
+    width:58px!important;height:88px!important;
+    max-width:58px!important;max-height:88px!important;
+    translate:none!important;scale:none!important;
+    object-fit:contain!important;object-position:left top!important;
+  }
+}
+
+/* ===== v66: let the avatar image sit in its stage exactly as the original site
+   does (593 box, contain, no extra scale), and put the mark on the temple. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-avatar-stage .pf-avatar-img{
+    left:0!important;top:0!important;right:auto!important;bottom:auto!important;
+    width:100%!important;height:100%!important;
+    max-width:100%!important;max-height:100%!important;
+    scale:none!important;translate:none!important;transform:none!important;
+    object-fit:contain!important;object-position:center!important;
+  }
+  body .pf .pf-hero .pf-avatar-stage img.pf-fx-mark{
+    left:72px!important;right:auto!important;top:186px!important;
+    width:52px!important;height:78px!important;
+    max-width:52px!important;max-height:78px!important;
+  }
+}
+
+/* ===== v67: avatar image at 1:1 inside its stage, as the original renders it. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-avatar-stage img.pf-avatar-img{
+    left:0!important;top:0!important;right:auto!important;bottom:auto!important;
+    width:100%!important;height:100%!important;
+    max-width:100%!important;max-height:100%!important;
+    scale:none!important;translate:none!important;transform:none!important;
+    object-fit:contain!important;object-position:center center!important;
+  }
+}
+
+/* ===== v68: the intro paragraph at the original site's weight of presence
+   (its hero runs 20px/1.6), in white. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-intro{
+    font-size:19px!important;
+    line-height:31px!important;
+    font-weight:400!important;
+    color:rgba(255,255,255,.9)!important;
+    max-width:540px!important;
+    letter-spacing:-.01em!important;
+  }
+}
+
+/* ===== v69: mark nudged to sit at the hairline beside the brow, as the original. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-avatar-stage img.pf-fx-mark{
+    left:84px!important;top:196px!important;
+  }
+}
