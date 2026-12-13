@@ -4996,9 +4996,6 @@ body .pf .pf-work-card:focus-visible{
     border-radius:0!important;
     box-shadow:none!important;
   }
-  html body .pf .pf-cta .pf-c2-panel{
-    left:82px!important;right:82px!important;
-  }
 }
 
 /* ===== Contact cards, type and icons at the mockup's proportions. Measured on
@@ -5011,7 +5008,7 @@ body .pf .pf-work-card:focus-visible{
   body .pf .pf-c2-tile{height:72px!important;gap:12px!important}
   body .pf .pf-c2-tile-label{font-size:14.5px!important;line-height:1.2!important}
   body .pf .pf-c2-tile img{width:30px!important;height:30px!important;flex:0 0 30px!important}
-  body .pf .pf-c2-chip{height:50px!important;gap:11px!important}
-  body .pf .pf-c2-chip-label{font-size:12.5px!important;line-height:1.2!important}
-  body .pf .pf-c2-chip img{width:21px!important;height:21px!important;flex:0 0 21px!important}
+  body .pf .pf-c2-chip{height:50px!important;gap:10px!important;overflow:hidden!important}
+  html body .pf .pf-c2-chip .pf-c2-chip-label{font-size:12px!important;line-height:1.2!important;white-space:normal!important;min-width:0!important}
+  body .pf .pf-c2-chip img{width:20px!important;height:20px!important;flex:0 0 20px!important}
 }
