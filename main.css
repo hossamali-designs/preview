@@ -4204,7 +4204,7 @@ body .pf .pf-hero::before{
 @media (min-width:900px){
   body .pf .pf-hero .pf-qa{width:640px!important;max-width:640px!important}
   body .pf .pf-hero .pf-intro.pf-hero-in{top:500px!important}
-  body .pf .pf-hero .pf-hero-actions{top:637px!important;left:80px!important}
+  body .pf .pf-hero .pf-hero-actions{top:629px!important;left:80px!important}
 }
 
 @media (min-width:900px){
