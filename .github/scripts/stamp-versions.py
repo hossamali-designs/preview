@@ -25,7 +25,7 @@ def main() -> int:
         if not path.exists():
             continue
         digest = hashlib.sha256(path.read_bytes()).hexdigest()[:8]
-        pattern = r"\." + re.escape(asset) + r"\?v=[A-Za-z0-9._-]+"
+        pattern = r"\./" + re.escape(asset) + r"\?v=[A-Za-z0-9._-]+"
         text = re.sub(pattern, f"./{asset}?v={digest}", text)
     if text == original:
         print("versions already current")
