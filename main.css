@@ -4212,3 +4212,44 @@ body .pf{background-color:transparent!important}
     padding:23px 30px!important;
   }
 }
+
+/* ===== v98: the kicker comes down to sit close to the heading, and the whole text
+   block steps 40 artboard px to the left. Nothing is resized: the gap between the
+   kicker and the heading's cap goes from 114 artboard px to 26, and the left edge of
+   the kicker, heading, paragraph and buttons goes from 80 to 40. The block's right
+   edge follows it left (heading ink 997 -> 957, button row 984 -> 944). ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-kicker.pf-hero-in{
+    top:197px!important;left:40px!important;
+  }
+  body .pf .pf-hero .pf-qa{
+    left:40px!important;
+  }
+  body .pf .pf-hero .pf-intro.pf-hero-in{
+    left:40px!important;
+  }
+  body .pf .pf-hero .pf-hero-actions{
+    left:40px!important;
+  }
+}
+
+/* ===== v99: the top bar becomes the floating pill from his reference. Its ends are
+   fully rounded (radius = half the height), it is inset from the window edges instead
+   of touching them, and it keeps the logo on the left, the nav links across the middle
+   and the Let's Talk button on the right. The fill is a translucent near-black a shade
+   lighter than the page behind it, with a hairline edge, so it reads as a pill over his
+   background. ===== */
+@media (min-width:900px){
+  body .pf .pf-topbar{
+    top:20px!important;left:50%!important;right:auto!important;width:1840px!important;transform:translateX(-50%)!important;
+    height:78px!important;min-height:78px!important;max-height:78px!important;
+    padding:0 40px!important;
+    border-radius:39px!important;
+    background:rgba(21,17,18,.74)!important;
+    -webkit-backdrop-filter:saturate(140%) blur(18px)!important;
+    backdrop-filter:saturate(140%) blur(18px)!important;
+    border:1px solid rgba(255,255,255,.13)!important;
+    box-shadow:0 20px 48px rgba(0,0,0,.5)!important;
+  }
+  body .pf .pf-topbar .pf-nav .pf-nav-cv.pf-nav-talk{ right:46px!important }
+}
