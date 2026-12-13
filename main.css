@@ -4787,3 +4787,37 @@ body .pf .pf-work-card:focus-visible{
   body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:nth-child(3) .pf-step::after{animation-delay:5s!important}
   body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:nth-child(4) .pf-step::after{animation-delay:7.5s!important}
 }
+
+/* ===== v120 Creative process: the number sits dead centre in its circle, and the card
+   type and icons step up again, measured at the real on-screen size. ===== */
+@media (min-width:900px){
+  body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal::before{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    line-height:1!important;padding:0!important;box-sizing:border-box!important;
+    letter-spacing:0!important;text-align:center!important;font-variant-numeric:normal!important;
+    width:calc(64px / var(--pfz))!important;height:calc(64px / var(--pfz))!important;
+    font-size:calc(21px / var(--pfz))!important;
+  }
+
+  /* the cards: taller, with the type at a size that reads */
+  body .pf>section.file-group:has(.pf-process) .pf-step{
+    height:auto!important;min-height:calc(300px / var(--pfz))!important;max-height:none!important;
+    padding:calc(26px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-step::before{
+    width:calc(80px / var(--pfz))!important;height:calc(80px / var(--pfz))!important;
+    left:calc(26px / var(--pfz))!important;top:calc(26px / var(--pfz))!important;
+    -webkit-mask-size:calc(62px / var(--pfz)) calc(62px / var(--pfz))!important;
+    mask-size:calc(62px / var(--pfz)) calc(62px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-step-n{
+    margin:calc(112px / var(--pfz)) 0 0 0!important;
+    font-size:calc(26px / var(--pfz))!important;line-height:1!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-step-name{
+    font-size:calc(28px / var(--pfz))!important;line-height:1.15!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-step-detail{
+    font-size:calc(19px / var(--pfz))!important;line-height:1.4!important;
+  }
+}
