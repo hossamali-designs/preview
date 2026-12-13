@@ -4491,3 +4491,83 @@ body .pf .pf-work-card:focus-visible{
   body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid>*{overflow:visible!important}
   body .pf .pf-selected-work .pf-work-grid{overflow:visible!important}
 }
+
+/* ===== v110 selected work: Load More must not fight the fixed two-row frame. The grid
+   was locked to height 680 with grid-template-rows:1fr 1fr, so a third row had nowhere
+   to go: the two explicit rows collapsed to 0 and every card on screen shrank to a 2px
+   strip. The grid now sizes to its rows (333 each, same as the first six) and the
+   section and its block grow with it, so each Load More adds exactly one row per three
+   cards and leaves no empty band underneath. ===== */
+@media (min-width:900px){
+  html body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid{
+    height:auto!important;
+    grid-template-rows:none!important;
+    grid-auto-rows:333px!important;
+    align-items:stretch!important;
+  }
+  body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid>*{height:333px!important}
+  html body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-selected-work{
+    height:auto!important;min-height:0!important;max-height:none!important;
+  }
+  body .pf>.pf-work-anchor:has(.pf-selected-work){
+    height:auto!important;min-height:var(--pg,1080px)!important;overflow:visible!important;
+  }
+}
+
+
+/* ===== v112 selected work: the load-more button gives way to two arrows that match the
+   Latest Projects carousel, so both sections speak one language. The grid runs the full
+   1756 of content width, so the 96 circles sit in the page gutter and overlap the outer
+   cards by a couple of dozen pixels, transparent fill so the artwork reads through. ===== */
+@media (min-width:900px){
+  body .pf .pf-selected-work{position:relative!important}
+  body .pf .pf-selected-work .pf-sw-prev,body .pf .pf-selected-work .pf-sw-next{
+    position:absolute!important;z-index:20!important;
+    width:96px!important;height:96px!important;border-radius:50%!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    padding:0!important;margin:0!important;cursor:pointer!important;
+    border:1px solid rgba(255,255,255,.22)!important;
+    background:transparent!important;color:#fff!important;box-shadow:none!important;
+    transform:translateY(-50%)!important;
+    transition:border-color .25s ease,background .25s ease!important;
+  }
+  body .pf .pf-selected-work .pf-sw-prev{left:12px!important;right:auto!important}
+  body .pf .pf-selected-work .pf-sw-next{right:12px!important;left:auto!important}
+  body .pf .pf-selected-work .pf-sw-prev:hover,body .pf .pf-selected-work .pf-sw-next:hover{
+    border-color:rgba(255,255,255,.5)!important;background:rgba(255,255,255,.05)!important;
+  }
+  body .pf .pf-selected-work .pf-sw-prev svg,body .pf .pf-selected-work .pf-sw-next svg{
+    width:30px!important;height:30px!important;stroke-width:1.4;
+  }
+}
+
+/* ===== v113 selected work: the pager under the grid, in the same language as the dashes
+   under the Latest Projects carousel: quiet 26x3 rules, the current page in brand red,
+   sitting in the band the load-more button used to occupy. ===== */
+@media (min-width:900px){
+  body .pf .pf-selected-work .pf-sw-dots{
+    position:absolute!important;left:50%!important;right:auto!important;
+    transform:translateX(-50%)!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    gap:7px!important;z-index:8!important;margin:0!important;
+  }
+  body .pf .pf-selected-work .pf-sw-dots{gap:8px!important}
+  body .pf .pf-selected-work .pf-sw-dot{
+    width:26px!important;height:26px!important;border-radius:8px!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    background:transparent!important;border:1px solid rgba(255,255,255,.18)!important;
+    padding:0!important;margin:0!important;min-height:0!important;cursor:pointer!important;
+    font-family:"KMR Melange Grotesk",-apple-system,system-ui,sans-serif!important;
+    font-size:11px!important;line-height:1!important;font-weight:500!important;
+    letter-spacing:.02em!important;color:rgba(255,255,255,.42)!important;
+    transition:color .2s ease,border-color .2s ease,background .2s ease!important;
+  }
+  body .pf .pf-selected-work .pf-sw-dot:hover{
+    color:rgba(255,255,255,.85)!important;border-color:rgba(255,255,255,.4)!important;
+  }
+  body .pf .pf-selected-work .pf-sw-dot.on{
+    color:var(--pf-accent,#f2313e)!important;
+    border-color:rgba(242,49,62,.9)!important;
+    background:rgba(242,49,62,.1)!important;
+  }
+}

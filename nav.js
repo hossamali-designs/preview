@@ -353,24 +353,115 @@
       c.setAttribute('data-pfcard','1');
     }
 
-    /* six at a time, with Load More */
-    var shown=6;
-    var btn=document.querySelector('.pf-load-more');
-    if(!btn){
-      btn=document.createElement('button');
-      btn.type='button'; btn.className='pf-load-more';
-      btn.textContent='Load More Projects';
-      grid.parentNode.insertBefore(btn, grid.nextSibling);
-      btn.addEventListener('click',function(){
-        shown+=6;
-        paint();
+    /* six at a time, paged in place: the section keeps its one screen, the cards swap
+       where they stand, and the sets wrap so there is always another one to show */
+    var perPage=6;
+    var oldBtn=document.querySelector('.pf-load-more');
+    if(oldBtn) oldBtn.parentNode.removeChild(oldBtn);
+    var gridHost=grid.parentNode;
+    var prevBtn=document.querySelector('.pf-sw-prev'), nextBtn=document.querySelector('.pf-sw-next');
+    function makeArrow(cls,label,path,insert,ref){
+      var b=document.createElement('button');
+      b.type='button'; b.className='pf-cav-btn '+cls; b.setAttribute('aria-label',label);
+      b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
+      insert.insertBefore(b,ref);
+      return b;
+    }
+    if(!prevBtn) prevBtn=makeArrow('pf-sw-prev','Previous projects','M15 5l-7 7 7 7',gridHost,grid);
+    if(!nextBtn) nextBtn=makeArrow('pf-sw-next','Next projects','M9 5l7 7-7 7',gridHost,grid.nextSibling);
+    var swDots=document.querySelector('.pf-sw-dots');
+    if(!swDots){ swDots=document.createElement('div'); swDots.className='pf-sw-dots'; gridHost.appendChild(swDots); }
+    function buildDots(){
+      var n=nextBtn.__pfpages||1;
+      if(swDots.childNodes.length!==n){
+        swDots.innerHTML='';
+        for(var i=0;i<n;i++){
+          (function(ix){
+            var d=document.createElement('button');
+            d.type='button'; d.className='pf-sw-dot';
+            d.textContent=(ix+1<10?'0':'')+(ix+1);
+            d.setAttribute('aria-label','Projects, page '+(ix+1)+' of '+n);
+            d.addEventListener('click',function(){ nextBtn.__pfpage=ix; paint(); });
+            swDots.appendChild(d);
+          })(i);
+        }
+      }
+      var cur=nextBtn.__pfpage||0;
+      for(var i=0;i<swDots.childNodes.length;i++){ swDots.childNodes[i].classList.toggle('on', i===cur); }
+    }
+    function cellsOf(){ var o=[]; for(var k=0;k<cards.length;k++){ o.push(cards[k].closest('.pf-reveal')||cards[k]); } return o; }
+    function pageStart(){
+      var s=(nextBtn.__pfpage||0)*perPage;
+      if(s+perPage>cards.length) s=Math.max(0,cards.length-perPage);
+      return s;
+    }
+    function applyPage(){
+      var st=pageStart();
+      for(var k=0;k<cards.length;k++){
+        var vis=(k>=st && k<st+perPage);
+        cards[k].classList.toggle('pf-card-hidden',!vis);
+        if(vis){ var rv=cards[k].closest('.pf-reveal'); if(rv) rv.classList.add('pf-in'); }
+      }
+      buildDots();
+    }
+    function placeArrows(){
+      if(!prevBtn||!nextBtn) return;
+      var box=gridHost.getBoundingClientRect(), gr=grid.getBoundingClientRect();
+      var mid=gr.top-box.top+gr.height/2;
+      prevBtn.style.top=Math.round(mid)+'px';
+      nextBtn.style.top=Math.round(mid)+'px';
+      if(swDots) swDots.style.top=Math.round(gr.bottom-box.top+34)+'px';
+    }
+    function paint(instant){
+      var wrap=cellsOf();
+      var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(instant||reduce){
+        applyPage();
+        for(var i=0;i<wrap.length;i++){ wrap[i].style.transition=''; wrap[i].style.transitionDelay=''; wrap[i].style.opacity=''; wrap[i].style.transform=''; }
+        return;
+      }
+      var cur=[];
+      for(var k=0;k<cards.length;k++){ if(!cards[k].classList.contains('pf-card-hidden')) cur.push(wrap[k]); }
+      cur.forEach(function(el,i){
+        el.style.transition='opacity .11s ease, transform .11s ease';
+        el.style.transitionDelay=(i*18)+'ms';
+        el.style.opacity='0';
+        el.style.transform='translateY(-8px)';
       });
+      setTimeout(function(){
+        applyPage();
+        var nxt=[];
+        for(var k=0;k<cards.length;k++){ if(!cards[k].classList.contains('pf-card-hidden')) nxt.push(wrap[k]); }
+        nxt.forEach(function(el){
+          el.style.transition='none'; el.style.transitionDelay='0ms';
+          el.style.opacity='0'; el.style.transform='translateY(14px)';
+        });
+        void grid.offsetWidth;
+        nxt.forEach(function(el,i){
+          el.style.transition='opacity .19s cubic-bezier(.2,.7,.2,1), transform .19s cubic-bezier(.2,.7,.2,1)';
+          el.style.transitionDelay=(i*22)+'ms';
+          el.style.opacity='1';
+          el.style.transform='translateY(0)';
+        });
+        setTimeout(function(){
+          nxt.forEach(function(el){ el.style.transition=''; el.style.transitionDelay=''; el.style.opacity=''; el.style.transform=''; });
+        },320);
+      },200);
     }
-    function paint(){
-      for(var k=0;k<cards.length;k++){ cards[k].classList.toggle('pf-card-hidden',k>=shown); }
-      btn.style.display=(shown>=cards.length)?'none':'inline-flex';
+    if(!nextBtn.__pfpages){ nextBtn.__pfpages=Math.max(1,Math.ceil(cards.length/perPage)); nextBtn.__pfpage=0; }
+    function step(dir){
+      var n=nextBtn.__pfpages||1;
+      nextBtn.__pfpage=((nextBtn.__pfpage||0)+dir+n)%n;
+      paint();
     }
-    paint();
+    if(!nextBtn.__pfbound){
+      nextBtn.__pfbound=1;
+      prevBtn.addEventListener('click',function(){ step(-1); });
+      nextBtn.addEventListener('click',function(){ step(1); });
+      window.addEventListener('resize',placeArrows);
+    }
+    paint(true);
+    placeArrows();
   }
   function dropGalleryBtn(){
     var btns=[].slice.call(document.querySelectorAll('button,a'));
