@@ -532,16 +532,16 @@
 
 /* ===== Cavilo featured block: three panels in the DOM (left, centre, right), one image each ===== */
 (function(){
-  var IMGS=['./assets/sw-care-shower.jpg','./assets/sw-care-facial.jpg','./assets/sw-pura-cover.jpg','./assets/sw-pura-frangi.jpg','./assets/sw-sleek.jpg',
-            './assets/sw-care-nature.jpg','./assets/sw-care-radiance.jpg'];
+  var IMGS=['./assets/opt/sw-care-shower.webp','./assets/opt/sw-care-facial.webp','./assets/opt/sw-pura-cover.webp','./assets/opt/sw-pura-frangi.webp','./assets/sw-sleek.jpg',
+            './assets/opt/sw-care-nature.webp','./assets/opt/sw-care-radiance.webp'];
   /* per-image fit: the Sleek lineup must not be trimmed at all (its client block and
      copyright line sit near the edges), so it is contained on a background sampled from
      the artwork instead of being cropped; the rest are within a couple of percent of the
      panel shape and only lose empty studio background at the sides */
   var FIT={'./assets/sw-sleek.jpg':{fit:'contain',bg:'linear-gradient(180deg,#f1f1f1,#d2d2d2)'},
-           './assets/sw-pura-frangi.jpg':{fit:'cover',pos:'50% 58%'},
-           './assets/sw-care-nature.jpg':{fit:'contain',bg:'#f6f6f6'},
-           './assets/sw-care-radiance.jpg':{fit:'contain',bg:'#f7f6f5'}};
+           './assets/opt/sw-pura-frangi.webp':{fit:'cover',pos:'50% 58%'},
+           './assets/opt/sw-care-nature.webp':{fit:'contain',bg:'#f6f6f6'},
+           './assets/opt/sw-care-radiance.webp':{fit:'contain',bg:'#f7f6f5'}};
   var idx=0, timer=null, built=null, els=null;
   function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
   function build(){
@@ -704,8 +704,8 @@ function buildContact2(){
   panel.appendChild(el('div','pf-c2-glow'));
   panel.appendChild(el('div','pf-c2-divider'));
   var left=el('div','pf-c2-left');
-  var head=el('img','pf-c2-head'); head.src='./assets/avatar-idea.png'; head.alt='';
-  var bulb=el('img','pf-c2-bulb'); bulb.src='./assets/idea-lightbulb.png'; bulb.alt='';
+  var head=el('img','pf-c2-head'); head.src='./assets/opt/avatar-idea.webp'; head.alt='';
+  var bulb=el('img','pf-c2-bulb'); bulb.src='./assets/opt/idea-lightbulb.webp'; bulb.alt='';
   var kick=el('p','pf-c2-kicker','HAVE A PROJECT IN MIND?');
   var rule=el('span','pf-c2-rule');
   var title=el('h2','pf-c2-title'); title.innerHTML='Let\u2019s talk about your <em>next big idea.</em>';
@@ -866,7 +866,7 @@ if(!buildContact2()){ var _cn=0; var _civ=setInterval(function(){ if(buildContac
     sec.dataset.abl='1';
     var frame=document.createElement('div'); frame.className='pf-about-frame';
     var img=document.createElement('img');
-    img.className='pf-about-photo'; img.src='./assets/about-photo.png';
+    img.className='pf-about-photo'; img.src='./assets/opt/about-photo.webp';
     img.alt=''; img.setAttribute('aria-hidden','true'); img.decoding='async';
     /* the photo sits in a masked wrapper inside the frame: the fade stays on the photo,
        so the frame's own border reads as a closed box on all four sides */

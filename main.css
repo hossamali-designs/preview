@@ -3228,7 +3228,7 @@ body .pf>section:has(.pf-about-grid) .file-text .file-p{max-width:452px!importan
 /* ===== Contact, slice 1: panel + left column. Hidden until the panel is finished. ===== */
 body .pf .pf-contact2{display:block!important;position:absolute!important;left:0!important;top:0!important;width:1280px!important;height:720px!important}
 body .pf .pf-contact2{position:absolute!important;left:0!important;top:0!important;width:1280px!important;height:720px!important}
-body .pf .pf-c2-panel{position:absolute!important;left:58px!important;top:51px!important;width:1163px!important;height:576px!important;border-radius:24px!important;border:1px solid rgba(255,45,63,.28)!important;background:#000 url(./assets/contact-bg.png) center top/cover no-repeat!important;overflow:hidden!important}
+body .pf .pf-c2-panel{position:absolute!important;left:58px!important;top:51px!important;width:1163px!important;height:576px!important;border-radius:24px!important;border:1px solid rgba(255,45,63,.28)!important;background:#000 url(./assets/opt/contact-bg.webp) center top/cover no-repeat!important;overflow:hidden!important}
 body .pf .pf-c2-glow{display:none!important}
 body .pf .pf-c2-divider{position:absolute!important;left:472px!important;top:0!important;bottom:0!important;width:1px!important;background:rgba(255,255,255,.10)!important}
 body .pf .pf-c2-left{position:absolute!important;left:0!important;top:0!important;width:472px!important;height:576px!important}
@@ -4147,7 +4147,7 @@ body .pf>section.file-group:has(.pf-about-grid){height:var(--pg,720px)!important
   position:absolute;top:0;left:0;width:100vw;height:1080px;min-height:100vh;z-index:0;
   pointer-events:none;
   background-color:#000;
-  background-image:url(./assets/hero-sky.png);
+  background-image:url(./assets/opt/hero-sky.webp);
   background-repeat:no-repeat;
   background-size:cover;
   background-position:right center;
@@ -4839,7 +4839,7 @@ body .pf .pf-work-card:focus-visible{
    so the photo keeps its own baked fade and nothing about it is redrawn. ===== */
 @media (min-width:900px){
   body .pf>section:has(.pf-about-grid){
-    background-image:url(./assets/about-bg-new.png)!important;
+    background-image:url(./assets/opt/about-bg-new.webp)!important;
     background-size:cover!important;background-position:center!important;
     background-repeat:no-repeat,no-repeat!important;
     background-origin:border-box!important;background-clip:border-box!important;
