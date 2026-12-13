@@ -330,3 +330,5 @@ body .pf .pf-c2-nextrow .pf-c2-notsure{margin-left:10px!important}
   body .pf .pf-c2-field,body .pf .pf-c2-timeline{width:calc(100% - 96px)!important}
   body .pf .pf-c2-error{max-width:calc(100% - 96px)!important}
 }
+
+body .pf .pf-c2-next.is-send{min-width:190px!important}
