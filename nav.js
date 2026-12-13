@@ -531,11 +531,15 @@
       im.src=IMGS[i]; im.decoding='async';
       if(i===0){ im.alt='Cavilo campaign visual'; } else { im.alt=''; im.setAttribute('aria-hidden','true'); }
       var f=FIT[IMGS[i]];
-      if(f){ if(f.fit) im.style.objectFit=f.fit; if(f.pos) im.style.objectPosition=f.pos; if(f.bg) card.style.background=f.bg; }
+      if(f){ if(f.fit) im.style.setProperty('object-fit',f.fit,'important');
+             if(f.pos) im.style.setProperty('object-position',f.pos,'important');
+             if(f.bg) card.style.setProperty('background',f.bg,'important'); }
       card.appendChild(im);
       var refl=el('div','pf-cav-refl');
       var rm=el('img'); rm.src=IMGS[i]; rm.alt=''; rm.setAttribute('aria-hidden','true'); rm.decoding='async';
-      if(f){ if(f.fit) rm.style.objectFit=f.fit; if(f.pos) rm.style.objectPosition=f.pos; if(f.bg) refl.style.background=f.bg; }
+      if(f){ if(f.fit) rm.style.setProperty('object-fit',f.fit,'important');
+             if(f.pos) rm.style.setProperty('object-position',f.pos,'important');
+             if(f.bg) refl.style.setProperty('background',f.bg,'important'); }
       refl.appendChild(rm);
       s.appendChild(card); s.appendChild(refl);
       vp.appendChild(s); slots.push(s);
