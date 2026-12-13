@@ -4623,3 +4623,28 @@ body .pf .pf-work-card:focus-visible{
     height:auto!important;min-height:0!important;aspect-ratio:16/9;
   }
 }
+
+/* ===== v117 Skills & Tools: the heading matched to Selected Work, one vertical rhythm
+   between the blocks, and no supporting type below a readable floor. ===== */
+@media (min-width:900px){
+  body .pf>section.file-group:has(.pf-stats) .file-group-heading::before,
+  body .pf>section.file-group:has(.pf-stats) .file-group-heading::after{
+    font-size:calc(48px / var(--pfz));line-height:1.02;letter-spacing:-0.9px;
+  }
+  /* one rhythm: lay the blocks out in a column with a single gap, so nothing inherits
+     a stray margin from the block above it. A subhead still sits tight on its list. */
+  body .pf>section.file-group:has(.pf-stats){
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:28px!important;
+  }
+  html body .pf>section.file-group:has(.pf-stats) > *:nth-child(n){margin:0!important}
+
+  html body .pf>section.file-group:has(.pf-stats) > *:nth-child(n){margin:0!important}
+
+  body .pf>section.file-group:has(.pf-stats) .pf-statlabel{
+    font-size:calc(13px / var(--pfz))!important;letter-spacing:.06em!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-service-detail{
+    font-size:calc(14px / var(--pfz))!important;line-height:1.45!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-chip{font-size:calc(14px / var(--pfz))!important}
+}

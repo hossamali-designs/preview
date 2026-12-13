@@ -493,6 +493,20 @@
       nextBtn.addEventListener('click',function(){ step(1); });
       window.addEventListener('resize',function(){ layoutNav(); placeArrows(); });
     }
+    /* the skills blocks carry inline margins from the build, so the one rhythm has to
+       be written from script to outrank them */
+    function evenSkills(){
+      var sec=[].slice.call(document.querySelectorAll('.pf section')).filter(function(s){return s.querySelector('.pf-stats');})[0];
+      if(!sec) return;
+      sec.style.setProperty('display','flex','important');
+      sec.style.setProperty('flex-direction','column','important');
+      sec.style.setProperty('gap','28px','important');
+      [].slice.call(sec.children).forEach(function(c){ c.style.setProperty('margin','0','important'); });
+    }
+    evenSkills();
+    setTimeout(evenSkills,2500);
+    setTimeout(evenSkills,6000);
+    window.addEventListener('resize',evenSkills);
     paint(true);
     layoutNav();
     placeArrows();
