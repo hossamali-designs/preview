@@ -457,9 +457,17 @@
         else if(d<0){ X=-geo.off2; A=38; S=0.82; O=0.12; D=-360; }
         else { X=geo.off2; A=-38; S=0.82; O=0.12; D=-360; }
         s.style.transform='translate3d('+X+'px,0,'+D+'px) rotateY('+A+'deg) scale('+S+')';
-        s.style.opacity=O;
-        /* the centre must paint in front of the flankers whatever the plane does */
-        s.style.zIndex=(d===0?3:(Math.abs(d)===1?2:1));
+        /* Only the active panel and its two immediate neighbours belong on stage.
+           Keeping the other nine at low opacity created the ghosted pile seen in QA. */
+        var visible=Math.abs(d)<=1;
+        s.style.visibility=visible?'visible':'hidden';
+        s.style.pointerEvents=visible?'auto':'none';
+        s.setAttribute('aria-hidden',visible?'false':'true');
+        s.classList.toggle('is-center',d===0);
+        s.classList.toggle('is-side',Math.abs(d)===1);
+        s.style.opacity=visible?1:0;
+        /* Explicit stacking is reinforced by the scoped CSS classes below. */
+        s.style.zIndex=(d===0?3:(Math.abs(d)===1?2:0));
       }
     }
     function size(){
