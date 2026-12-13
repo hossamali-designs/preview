@@ -4200,3 +4200,15 @@ body .pf{background-color:transparent!important}
     font-size:113px!important;line-height:118px!important;letter-spacing:-2.27px!important;
   }
 }
+
+/* ===== v97: the button row stops on the same line as the heading. The row was the
+   widest part of the block (78 -> 1116) while the heading's ink ends at 997, so the
+   row's own horizontal padding comes in from 46 to 30 a side: 16 a side on four
+   buttons takes 128 off the row and its right edge lands on 988. The type size, the
+   vertical padding, the button height, the gap and the order are untouched, so the
+   buttons keep the same 1.35 scale as the rest of the block. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-hero-actions .pf-btn{
+    padding:23px 30px!important;
+  }
+}
