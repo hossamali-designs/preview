@@ -4929,3 +4929,11 @@ body .pf .pf-work-card:focus-visible{
 @media (min-width:900px){
   body .pf>section:has(.pf-about-grid) .file-text .file-p{max-width:100%!important}
 }
+
+
+/* ===== About: air above Work Experience, taken from the slack at the section's foot ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid) .file-rows{
+    margin-top:calc(52px / var(--pfz))!important;
+  }
+}
