@@ -258,3 +258,42 @@ body .pf .pf-hero .pf-avatar-stage::before {
     min-height:86px!important;font-size:24px!important;
   }
 }
+
+
+/* ===== QA repair: Cavilo must render exactly three solid cards ===== */
+@media (min-width:900px){
+  body .pf .pf-cav-clip{
+    overflow:hidden!important;
+    contain:none!important;
+    transform:none!important;
+  }
+  body .pf .pf-cav-vp{
+    perspective:1800px!important;
+    perspective-origin:50% 45%!important;
+    transform-style:preserve-3d!important;
+    overflow:visible!important;
+  }
+  body .pf .pf-cav-slot{
+    backface-visibility:hidden!important;
+    transition:transform .85s cubic-bezier(.22,.72,.2,1),opacity .85s ease!important;
+  }
+  body .pf .pf-cav-slot.is-center{
+    z-index:3!important;
+    opacity:1!important;
+  }
+  body .pf .pf-cav-slot.is-side{
+    z-index:2!important;
+    opacity:1!important;
+  }
+  body .pf .pf-cav-card{
+    overflow:hidden!important;
+    background:#100e0f!important;
+    border:1px solid rgba(255,255,255,.16)!important;
+    box-shadow:0 20px 58px rgba(0,0,0,.48)!important;
+  }
+  body .pf .pf-cav-refl{opacity:.28!important}
+  body .pf .pf-cav-btn{
+    z-index:8!important;
+    top:calc(var(--ph,360px)/2 - var(--bs,58px)/2)!important;
+  }
+}
