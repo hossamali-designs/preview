@@ -3985,3 +3985,10 @@ body .pf .pf-hero::before{
     left:84px!important;top:196px!important;
   }
 }
+
+/* ===== v70: the paragraph sits just under the heading, the way the original does.
+   There the intro box starts 69px below the heading's box (327 -> 396 of a 918 hero);
+   here the heading box ends at 494, so 563. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-intro{top:563px!important}
+}
