@@ -4730,8 +4730,8 @@ body .pf .pf-work-card:focus-visible{
 
   /* the 3D head: top right, beside the heading, and alive */
   body .pf>section.file-group:has(.pf-process) .pf-process-avatar{
-    left:calc(1400px / var(--pfz))!important;
-    top:calc(-96px / var(--pfz))!important;
+    left:calc(671px / var(--pfz))!important;
+    top:calc(-135px / var(--pfz))!important;
     width:calc(351px / var(--pfz))!important;height:calc(351px / var(--pfz))!important;
     transform:perspective(900px) translate3d(0,var(--pfav,0px),0)
       rotateX(var(--pfax,0deg)) rotateY(var(--pfay,0deg))!important;
@@ -4748,34 +4748,34 @@ body .pf .pf-work-card:focus-visible{
     margin-top:calc(220px / var(--pfz))!important;
   }
   body .pf>section.file-group:has(.pf-process) .pf-process::before{
-    top:calc(-90px / var(--pfz))!important;
+    top:calc(-99px / var(--pfz))!important;
   }
   body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal::before{
-    top:calc(-113px / var(--pfz))!important;
-    width:calc(46px / var(--pfz))!important;height:calc(46px / var(--pfz))!important;
-    font-size:calc(13px / var(--pfz))!important;
+    top:calc(-131px / var(--pfz))!important;
+    width:calc(64px / var(--pfz))!important;height:calc(64px / var(--pfz))!important;
+    font-size:calc(21px / var(--pfz))!important;
   }
 
   /* the cards: taller, roomier, and readable */
   body .pf>section.file-group:has(.pf-process) .pf-step{
-    height:calc(240px / var(--pfz))!important;
-    min-height:calc(240px / var(--pfz))!important;
-    max-height:calc(240px / var(--pfz))!important;
+    height:calc(268px / var(--pfz))!important;
+    min-height:calc(268px / var(--pfz))!important;
+    max-height:calc(268px / var(--pfz))!important;
     padding:calc(24px / var(--pfz))!important;
   }
   body .pf>section.file-group:has(.pf-process) .pf-step::before{
-    left:calc(24px / var(--pfz))!important;top:calc(22px / var(--pfz))!important;
-    width:calc(38px / var(--pfz))!important;height:calc(38px / var(--pfz))!important;
+    left:calc(24px / var(--pfz))!important;top:calc(24px / var(--pfz))!important;
+    width:calc(60px / var(--pfz))!important;height:calc(60px / var(--pfz))!important;
   }
   body .pf>section.file-group:has(.pf-process) .pf-step-n{
-    margin:calc(74px / var(--pfz)) 0 0 0!important;
-    font-size:calc(17px / var(--pfz))!important;
+    margin:calc(92px / var(--pfz)) 0 0 0!important;
+    font-size:calc(22px / var(--pfz))!important;
   }
   body .pf>section.file-group:has(.pf-process) .pf-step-name{
-    font-size:calc(18px / var(--pfz))!important;
+    font-size:calc(22px / var(--pfz))!important;line-height:1.15!important;
   }
   body .pf>section.file-group:has(.pf-process) .pf-step-detail{
-    font-size:calc(13.5px / var(--pfz))!important;line-height:1.5!important;
+    font-size:calc(16px / var(--pfz))!important;line-height:1.45!important;
   }
 
   /* the lighting passes round the four cards in 10s instead of 16s */
