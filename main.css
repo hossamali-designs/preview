@@ -4411,3 +4411,17 @@ body .pf #brands::before{
   }
   body .pf>#work .pf-cav-refl img{filter:blur(1.2px) saturate(.9)!important;opacity:.95!important}
 }
+
+/* ===== v108 latest projects: the panels take another step up, and the whole fan block
+   is re-balanced around them. Panel width is set in nav.js (0.615 of the track, so
+   787x445 at 1920); here the block that holds them grows, the caption band and the
+   dots drop to make room, and the arrows re-centre on the taller panels. The
+   reflection keeps its full fall-off at 19% of the panel height. ===== */
+@media (min-width:900px){
+  body .pf>#work .pf-reveal:has(>.pf-work-stage){margin-top:30px!important}
+  body .pf>#work .pf-cav-vp{height:547px!important}
+  body .pf>#work .pf-cav-prev,body .pf>#work .pf-cav-next{top:174px!important}
+  body .pf>#work .pf-cav-dots{top:557px!important}
+  body .pf>#work .pf-cav-foot{top:558px!important}
+  body .pf>#work .pf-cav-refl{height:19%!important}
+}
