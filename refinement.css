@@ -13,3 +13,12 @@ body .pf #brands .pf-brands-foot .pf-bpager-count,
 body .pf #brands .pf-bpager-count {
   display: none !important;
 }
+
+/* Match the question-mark accent to the agreed 62 x 94 artboard size. */
+@media (min-width: 900px) {
+  body .pf .pf-hero .pf-avatar-stage img.pf-fx-mark {
+    width: 62px !important;
+    height: 94px !important;
+    max-height: 94px !important;
+  }
+}
