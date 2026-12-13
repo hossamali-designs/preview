@@ -4962,10 +4962,12 @@ body .pf .pf-work-card:focus-visible{
   body .pf>section:has(.pf-faq) .file-group-heading{
     font-size:calc(60px / var(--pfz))!important;
     line-height:calc(63px / var(--pfz))!important;
-    margin-top:calc(-210px / var(--pfz))!important;
+    margin-top:0!important;
   }
   body .pf>section:has(.pf-faq) .pf-faq{
-    margin-top:calc(-140px / var(--pfz))!important;
+    margin-top:0!important;
+    padding-top:calc(56px / var(--pfz))!important;
+    padding-bottom:calc(56px / var(--pfz))!important;
   }
   body .pf>section:has(.pf-faq) .pf-faq-item{
     min-height:calc(112px / var(--pfz))!important;
