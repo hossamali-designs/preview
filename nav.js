@@ -569,19 +569,49 @@ function buildContact2(){
     prog.appendChild(col);
   });
   right.appendChild(prog);
-  right.appendChild(el('h3','pf-c2-h3','What do you need?'));
-  right.appendChild(el('p','pf-c2-sub','Choose one or more to get started.'));
+  var stepLabel=right.querySelector('.pf-c2-step');
+  var stage1=el('div','pf-c2-view is-active');
+  stage1.appendChild(el('h3','pf-c2-h3','What do you need?'));
+  stage1.appendChild(el('p','pf-c2-sub','Choose one or more to get started.'));
   var tiles=el('div','pf-c2-tiles');
   [['advertising-campaign','Advertising Campaign'],['product-visuals','Product Visuals'],['photo-manipulation','Photo Manipulation'],['3d-cgi','3D & CGI'],['branding','Branding'],['something-else','Something Else']].forEach(function(t){
-    var tile=el('button','pf-c2-tile'); tile.type='button';
+    var tile=el('button','pf-c2-tile'); tile.type='button'; tile.setAttribute('aria-pressed','false');
     var i=el('img'); i.src='./assets/icons/'+t[0]+'.svg'; i.alt='';
     tile.appendChild(i); tile.appendChild(el('span','pf-c2-tile-label',t[1]));
     tile.appendChild(el('span','pf-c2-tick','\u2713'));
-    tile.addEventListener('click',function(){ tile.classList.toggle('is-on'); });
+    tile.addEventListener('click',function(){ var on=tile.classList.toggle('is-on'); tile.setAttribute('aria-pressed',on?'true':'false'); });
     tiles.appendChild(tile);
   });
-  right.appendChild(tiles);
+  stage1.appendChild(tiles); right.appendChild(stage1);
+
+  var stage2=el('div','pf-c2-view');
+  stage2.appendChild(el('h3','pf-c2-h3','Tell me about your project.'));
+  stage2.appendChild(el('p','pf-c2-sub','A few details will help me understand the goal.'));
+  var details=el('textarea','pf-c2-field'); details.rows=5; details.maxLength=1200;
+  details.placeholder='What are you building, and what should it achieve?'; stage2.appendChild(details);
+  right.appendChild(stage2);
+
+  var stage3=el('div','pf-c2-view');
+  stage3.appendChild(el('h3','pf-c2-h3','What is your timeline?'));
+  stage3.appendChild(el('p','pf-c2-sub','Choose the timing that feels right.'));
+  var timeline=el('div','pf-c2-timeline');
+  ['ASAP','Within 2-4 weeks','Within 1-3 months','Flexible'].forEach(function(label){
+    var opt=el('button','pf-c2-tile pf-c2-time',label); opt.type='button'; opt.setAttribute('aria-pressed','false');
+    opt.addEventListener('click',function(){ timeline.querySelectorAll('.pf-c2-time').forEach(function(x){x.classList.remove('is-on');x.setAttribute('aria-pressed','false');}); opt.classList.add('is-on');opt.setAttribute('aria-pressed','true'); });
+    timeline.appendChild(opt);
+  });
+  stage3.appendChild(timeline); right.appendChild(stage3);
+
+  var stage4=el('div','pf-c2-view');
+  stage4.appendChild(el('h3','pf-c2-h3','How can I reach you?'));
+  stage4.appendChild(el('p','pf-c2-sub','Your details will be included with the project brief.'));
+  var contactFields=el('div','pf-c2-fields');
+  var nameField=el('input','pf-c2-field'); nameField.type='text'; nameField.placeholder='Your name'; nameField.autocomplete='name';
+  var emailField=el('input','pf-c2-field'); emailField.type='email'; emailField.placeholder='Your email'; emailField.autocomplete='email';
+  contactFields.appendChild(nameField); contactFields.appendChild(emailField); stage4.appendChild(contactFields); right.appendChild(stage4);
+  var stages=[stage1,stage2,stage3,stage4], currentStep=0;
   var nextrow=el('div','pf-c2-nextrow');
+  var backbtn=el('button','pf-c2-back','Back'); backbtn.type='button'; backbtn.hidden=true; nextrow.appendChild(backbtn);
   var nextbtn=el('button','pf-c2-next'); nextbtn.type='button';
   nextbtn.appendChild(el('span',null,'Next Step'));
   var arrow=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -592,6 +622,33 @@ function buildContact2(){
   path.setAttribute('stroke-linecap','round'); path.setAttribute('stroke-linejoin','round');
   arrow.appendChild(path); nextbtn.appendChild(arrow);
   nextrow.appendChild(nextbtn);
+  var error=el('p','pf-c2-error'); error.setAttribute('role','alert'); right.appendChild(error);
+  function renderStep(){
+    stages.forEach(function(v,i){v.classList.toggle('is-active',i===currentStep);});
+    stepLabel.textContent='STEP '+(currentStep+1)+' OF 4';
+    prog.querySelectorAll('.pf-c2-progcol').forEach(function(col,i){col.classList.toggle('is-on',i===currentStep);col.classList.toggle('is-done',i<currentStep);});
+    backbtn.hidden=currentStep===0;
+    nextbtn.querySelector('span').textContent=currentStep===3?'Send via WhatsApp':'Next Step';
+    error.textContent='';
+  }
+  backbtn.addEventListener('click',function(){if(currentStep>0){currentStep--;renderStep();}});
+  nextbtn.addEventListener('click',function(){
+    error.textContent='';
+    if(currentStep===0&&!tiles.querySelector('.pf-c2-tile.is-on')){error.textContent='Choose at least one project type to continue.';return;}
+    if(currentStep===1&&details.value.trim().length<10){error.textContent='Please add a little more detail about your project.';details.focus();return;}
+    if(currentStep===2&&!timeline.querySelector('.pf-c2-time.is-on')){error.textContent='Choose a timeline to continue.';return;}
+    if(currentStep===3){
+      if(!nameField.value.trim()){error.textContent='Please enter your name.';nameField.focus();return;}
+      if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(emailField.value.trim())){error.textContent='Please enter a valid email address.';emailField.focus();return;}
+      var selected=Array.from(tiles.querySelectorAll('.pf-c2-tile.is-on')).map(function(x){return x.querySelector('.pf-c2-tile-label').textContent;});
+      var chosen=timeline.querySelector('.pf-c2-time.is-on').textContent;
+      var message='Hi Hossam! I would like to discuss a project.\\n\\nProject type: '+selected.join(', ')+'\\nProject details: '+details.value.trim()+'\\nTimeline: '+chosen+'\\nName: '+nameField.value.trim()+'\\nEmail: '+emailField.value.trim();
+      window.open('https://wa.me/201289656044?text='+encodeURIComponent(message),'_blank','noopener');
+      return;
+    }
+    currentStep++;renderStep();
+  });
+  renderStep();
   var notsure=el('a','pf-c2-notsure',"Not sure? Let's talk directly.");
   notsure.href='https://wa.me/201289656044?text=Hi+Hossam%2C+I+saw+your+portfolio+and+I%27d+love+to+discuss+a+project.';
   notsure.target='_blank'; notsure.rel='noopener';
