@@ -4003,3 +4003,105 @@ body .pf .pf-hero::before{
     max-width:593px!important;max-height:593px!important;
   }
 }
+
+/* =====================================================================
+   v80  HERO LAYOUT LAYER
+   The hero stops inheriting its geometry. Every child below is placed in
+   artboard pixels, which the page's single scale factor (zoom on .pf)
+   turns into device pixels at every width. Selectors are element-named
+   and one step more specific than the rules they replace, so nothing
+   left over from the earlier passes can win. Nothing outside .pf-hero
+   is touched.
+   Coordinates are the original site's hero at 1920x1080.
+   ===================================================================== */
+@media (min-width:900px){
+
+  /* kicker  original: left 115, top 109, 17px/23.8, tracking 2.04, weight 600 */
+  body .pf .pf-hero .pf-kicker.pf-hero-in{
+    position:absolute!important;
+    left:115px!important;top:109px!important;right:auto!important;
+    width:auto!important;max-width:none!important;height:auto!important;
+    margin:0!important;padding:0!important;
+    font-size:17px!important;line-height:23.8px!important;
+    letter-spacing:2.04px!important;font-weight:600!important;
+  }
+
+  /* heading block  original: left 115, top 219, width 1068 */
+  body .pf .pf-hero .pf-qa{
+    position:absolute!important;
+    left:115px!important;top:219px!important;right:auto!important;
+    width:1068px!important;max-width:1068px!important;height:auto!important;
+    margin:0!important;padding:0!important;
+  }
+  /* heading type  original: 84px / 87.36 / -1.68. Set on the spans, which is
+     where the old 60px rule sits, so the block's own font-size can't mask it. */
+  body .pf .pf-hero .pf-qa .pf-display,
+  body .pf .pf-hero .pf-qa .pf-display .pf-line,
+  body .pf .pf-hero .pf-qa .pf-display .pf-line > span,
+  body .pf .pf-hero .pf-qa .pf-display span,
+  body .pf .pf-hero .pf-qa .pf-display em,
+  body .pf .pf-hero .pf-qa .pf-display em span{
+    font-size:84px!important;
+    line-height:87.36px!important;
+    letter-spacing:-1.68px!important;
+    font-weight:400!important;
+  }
+  body .pf .pf-hero .pf-qa .pf-display{
+    position:relative!important;width:100%!important;max-width:none!important;
+    margin:0!important;padding:0!important;
+  }
+
+  /* paragraph  original: left 115, top 471, width 467, 20px/32 */
+  body .pf .pf-hero .pf-intro.pf-hero-in{
+    position:absolute!important;
+    left:115px!important;top:471px!important;right:auto!important;
+    width:467px!important;max-width:467px!important;height:auto!important;
+    margin:0!important;padding:0!important;
+    font-size:20px!important;line-height:32px!important;
+    letter-spacing:-.14px!important;font-weight:400!important;
+    color:rgba(255,255,255,.9)!important;
+  }
+
+  /* avatar stage  original: 593x593 at 1211,140 (588 in its own 1905px page,
+     scaled to this 1920 frame), head filling it with contain */
+  body .pf .pf-hero .pf-avatar-stage{
+    position:absolute!important;
+    left:1211px!important;top:140px!important;right:auto!important;bottom:auto!important;
+    width:593px!important;height:593px!important;
+    max-width:593px!important;max-height:593px!important;
+    margin:0!important;transform:none!important;translate:none!important;
+  }
+  body .pf .pf-hero .pf-avatar-stage img.pf-avatar-img{
+    position:absolute!important;
+    left:0!important;top:0!important;right:auto!important;bottom:auto!important;
+    width:100%!important;height:100%!important;
+    max-width:100%!important;max-height:100%!important;
+    scale:none!important;translate:none!important;transform:none!important;
+    object-fit:contain!important;object-position:center center!important;
+  }
+
+  /* question mark  original: a box one stage wide sitting 42% left and 12% up
+     from the stage, so the glyph floats above the hair, slightly left of the
+     head's centre line. */
+  body .pf .pf-hero .pf-avatar-stage img.pf-fx-mark{
+    position:absolute!important;
+    left:-249px!important;top:-71px!important;right:auto!important;bottom:auto!important;
+    width:593px!important;height:593px!important;
+    max-width:593px!important;max-height:593px!important;
+    opacity:1!important;scale:none!important;translate:none!important;transform:none!important;
+    object-fit:contain!important;object-position:center center!important;
+  }
+}
+
+/* ===== v81: the heading flows as one line-block the way the original does (its
+   em and the spans inside it are inline), and the mark is sized to the glyph the
+   original paints: 97x148 at (1402,80) of the artboard, stage-relative 191,-60. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-qa .pf-display em{display:inline!important}
+  body .pf .pf-hero .pf-qa .pf-display em span{display:inline!important}
+  body .pf .pf-hero .pf-avatar-stage img.pf-fx-mark{
+    left:191px!important;top:-60px!important;
+    width:97px!important;height:148px!important;
+    max-width:97px!important;max-height:148px!important;
+  }
+}
