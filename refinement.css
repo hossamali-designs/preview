@@ -22,3 +22,42 @@ body .pf #brands .pf-bpager-count {
     max-height: 94px !important;
   }
 }
+
+/* Hero reference pass: preserve the red orbital artwork in hero-bg.png;
+   remove only the detached avatar glow layer. */
+@media (min-width: 900px) {
+  body .pf .pf-hero {
+    position: relative !important;
+    overflow: hidden !important;
+  }
+  body .pf .pf-hero::before {
+    background-image: url("./assets/hero-bg.png") !important;
+    background-repeat: no-repeat !important;
+    background-position: left top !important;
+    background-size: 100% 100% !important;
+  }
+  body .pf .pf-hero .pf-avatar-stage::before {
+    content: none !important;
+    display: none !important;
+  }
+  body .pf .pf-hero .pf-avatar-stage {
+    z-index: 2 !important;
+    overflow: visible !important;
+  }
+  body .pf .pf-hero .pf-avatar-stage .pf-avatar-parallax,
+  body .pf .pf-hero .pf-avatar-stage .pf-avatar-tilt,
+  body .pf .pf-hero .pf-avatar-stage .pf-avatar-idle {
+    overflow: visible !important;
+  }
+  body .pf .pf-hero .pf-avatar-stage img.pf-fx-mark {
+    width: 62px !important;
+    height: 94px !important;
+    max-width: none !important;
+    max-height: 94px !important;
+    object-fit: contain !important;
+    translate: none !important;
+    top: -19% !important;
+    left: 47% !important;
+    right: auto !important;
+  }
+}
