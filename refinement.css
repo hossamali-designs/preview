@@ -20,8 +20,7 @@ body .pf #brands .pf-bpager-count {
 
 /* Latest Projects / Cavilo: remove the old numeric pager without affecting
    the carousel controls, keyboard interaction, or autoplay. */
-body .pf .pf-cav-count,
-body .pf .pf-cav-bar {
+body .pf .pf-cav-count {
   display: none !important;
 }
 
