@@ -4272,3 +4272,37 @@ body .pf{background-color:transparent!important}
     top:755px!important;left:24px!important;
   }
 }
+
+/* ===== v101: the Brands section sits on the page's own background. Its own backdrop
+   (a red arc image plus a dark scrim, painted on #brands::before) is removed outright,
+   so nothing bleeds in at the sides and there is no edge where it used to stop. The
+   hero's background is a different layer and is untouched. ===== */
+body .pf #brands::before{
+  display:none!important;content:none!important;background:none!important;
+}
+
+/* ===== v102: the 50+ counter in the Brands header row, in the gap between the heading
+   block and the right-hand paragraph. Red display-face number with the plus sitting on
+   its cap height, and the label in the same serif in soft off-white, left-aligned under
+   the number. ===== */
+@media (min-width:900px){
+  body .pf #brands .pf-brands-statcell .pf-brands-stat{
+    display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+    margin:0!important;padding:0!important;gap:0!important;position:relative!important;
+  }
+  body .pf #brands .pf-brands-stat-num{
+    display:flex!important;align-items:flex-start!important;gap:12px!important;
+    font-family:var(--ds-font-display)!important;font-weight:400!important;
+    font-size:100px!important;line-height:1!important;letter-spacing:-.02em!important;
+    color:var(--pf-accent,#ff2d3f)!important;font-variant-numeric:tabular-nums!important;
+    white-space:nowrap!important;
+  }
+  body .pf #brands .pf-brands-stat-plus{
+    font-size:.86em!important;line-height:1!important;position:relative!important;top:-4px!important;font-weight:400!important;
+  }
+  body .pf #brands .pf-brands-stat-label{
+    font-family:var(--ds-font-display)!important;font-size:30px!important;line-height:1.1!important;
+    letter-spacing:-.01em!important;color:var(--ds-ink,#f4efec)!important;
+    margin-top:-14px!important;white-space:nowrap!important;
+  }
+}

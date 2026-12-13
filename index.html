@@ -14,7 +14,7 @@
     var host = sky.parentNode;
     var hr = hero.getBoundingClientRect(), cr = host.getBoundingClientRect();
     var top = hr.top - cr.top + host.scrollTop;
-    var h = Math.max(hr.height, innerHeight - hr.top);
+    var h = Math.max(hr.height, innerHeight - top);
     sky.style.top = Math.round(top) + 'px';
     sky.style.height = Math.round(h) + 'px';
   }
@@ -33,6 +33,77 @@
   addEventListener('scroll', size, true);
   var pf = document.querySelector('.pf');
   if (pf && window.MutationObserver) new MutationObserver(size).observe(pf, { attributes: true, attributeFilter: ['style'] });
+})();
+</script>
+<script>
+/* Brands header: the 50+ counter in the gap between the heading block and the
+   paragraph. It counts 0 -> 50 once, when it comes into view. */
+(function () {
+  var TARGET = 50, DURATION = 1600;
+  var started = false, tries = 0, ticking = false;
+  function build() {
+    var cell = document.querySelector('.pf-brands-statcell');
+    if (!cell) return false;
+    if (cell.querySelector('.pf-brands-stat')) return true;
+    var stat = document.createElement('div');
+    stat.className = 'pf-brands-statcell-inner pf-brands-stat';
+    stat.innerHTML = '<span class="pf-brands-stat-num"><span class="pf-brands-stat-digits">0</span><span class="pf-brands-stat-plus">+</span></span><span class="pf-brands-stat-label">brands &amp; counting.</span>';
+    cell.innerHTML = '';
+    cell.appendChild(stat);
+    return true;
+  }
+  function run() {
+    if (started) return;
+    var digits = document.querySelector('.pf-brands-stat-digits');
+    if (!digits) return;
+    started = true;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      digits.textContent = String(TARGET);
+      return;
+    }
+    var t0 = null;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / DURATION);
+      var eased = 1 - Math.pow(1 - p, 3);
+      digits.textContent = String(Math.round(TARGET * eased));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function inView() {
+    var cell = document.querySelector('.pf-brands-statcell');
+    if (!cell) return false;
+    var r = cell.getBoundingClientRect();
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    return r.top < h * 0.85 && r.bottom > 0;
+  }
+  function check() {
+    ticking = false;
+    if (started) return;
+    if (!document.querySelector('.pf-brands-stat')) build();
+    if (inView()) run();
+  }
+  function onScroll() {
+    if (ticking || started) return;
+    ticking = true;
+    if (window.requestAnimationFrame) requestAnimationFrame(check); else setTimeout(check, 100);
+  }
+  function watch() {
+    var cell = document.querySelector('.pf-brands-statcell');
+    if (!cell) { if (tries++ < 100) setTimeout(watch, 150); return; }
+    build();
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        if (!cell.querySelector('.pf-brands-stat')) build();
+      }).observe(cell, { childList: true });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    window.addEventListener('resize', onScroll);
+    check();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
+  else watch();
 })();
 </script>
 </body></html>
