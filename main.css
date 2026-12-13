@@ -4253,3 +4253,22 @@ body .pf{background-color:transparent!important}
   }
   body .pf .pf-topbar .pf-nav .pf-nav-cv.pf-nav-talk{ right:46px!important }
 }
+
+/* ===== v100: the whole hero text block translates - up 56 artboard px and left 24.
+   Nothing inside it is resized or re-spaced: kicker, heading, paragraph and buttons
+   each keep their own offsets, so every gap inside the block is exactly as it was.
+   The three heading line breaks are untouched. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-kicker.pf-hero-in{
+    top:141px!important;left:24px!important;
+  }
+  body .pf .pf-hero .pf-qa{
+    top:202px!important;left:24px!important;
+  }
+  body .pf .pf-hero .pf-intro.pf-hero-in{
+    top:581px!important;left:24px!important;
+  }
+  body .pf .pf-hero .pf-hero-actions{
+    top:755px!important;left:24px!important;
+  }
+}
