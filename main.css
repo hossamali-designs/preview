@@ -4306,3 +4306,17 @@ body .pf #brands::before{
     margin-top:-14px!important;white-space:nowrap!important;
   }
 }
+
+/* ===== v103 brands: the line beside the 50 goes, the card gutters tighten, the footnote gets its own space ===== */
+@media (min-width:900px){
+  /* 1. no vertical rule: neither the top row's ::after nor the stat cell's own border */
+  body .pf .pf-brands-top::after{content:none!important;display:none!important}
+  body .pf .pf-brands-top .pf-brands-statcell{border-left:0!important;left:472px!important}
+  /* 2. tighter gutters, cards and rows untouched in size */
+  body .pf .pf-brandmarquee{gap:16px!important}
+  body .pf .pf-brandrow{margin:0!important}
+  body .pf .pf-brandrow .pf-brandtrack{gap:8px!important}
+  /* 3. the footnote: bigger, indented to the heading, its own band under the last row */
+  body .pf>.pf-work-anchor:first-of-type .pf-brands-foot{top:601px!important;height:44px!important}
+  body .pf .pf-brands-foot .pf-brands-note{margin:0 0 0 16px!important;font-size:13px!important;line-height:20px!important;letter-spacing:2.08px!important}
+}
