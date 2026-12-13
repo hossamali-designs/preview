@@ -4345,3 +4345,56 @@ body .pf #brands::before{
   body .pf>#work .pf-cav-vp{transform-style:preserve-3d!important}
   body .pf>#work .pf-cav-slot{z-index:auto!important}
 }
+
+/* ===== v105 latest projects: nothing clips the fan. The old shell was 338 tall with
+   overflow:hidden and contain:paint, so it cut the last 38px off every panel (no rounded
+   bottom corners) and swallowed the reflection completely; the black strip under the fan
+   was just the page background showing through that cut. The shell keeps its 338 height
+   so the dots and the caption band stay where he put them, but it no longer paints a
+   clip: the panels and their mirrors render at full height, in flow, over the page. ===== */
+@media (min-width:900px){
+  body .pf>#work .pf-cav-clip{
+    overflow:visible!important;contain:none!important;
+    -webkit-mask-image:none!important;mask-image:none!important;
+    clip-path:none!important;
+  }
+  body .pf>#work .pf-cav{overflow:visible!important;contain:none!important}
+  body .pf>#work .pf-work-stage.pf-cav-on{overflow:visible!important;contain:none!important}
+  body .pf>#work .pf-cav-vp{overflow:visible!important;contain:none!important}
+  /* the mirror reads as a soft fall-off under each panel, as on his reference */
+  body .pf>#work .pf-cav-refl{height:21%!important;top:calc(100% + var(--cavg,6px))!important}
+}
+
+/* ===== v106 latest projects: the footnote leaves the section's bottom-left corner and
+   sits on the right of the caption band, level with the CAVILO block and on the page's
+   right line (the header pill's right edge, 40 artboard in from the edge). The three
+   lines beside the wordmark come up in size and contrast so they read at arm's length
+   next to the big CAVILO mark, in the same order and hierarchy. ===== */
+@media (min-width:900px){
+  body .pf>#work .file-caption{
+    position:absolute!important;
+    left:auto!important;right:40px!important;
+    top:833px!important;bottom:auto!important;
+    margin:0!important;padding:0!important;
+    text-align:right!important;
+    max-width:340px!important;
+    font-size:12.5px!important;line-height:1.5!important;
+    color:rgba(255,255,255,.7)!important;
+  }
+  body .pf>#work .pf-cav-details{
+    gap:10px!important;padding-left:40px!important;min-height:92px!important;
+    border-left-color:rgba(255,255,255,.26)!important;
+  }
+  body .pf>#work .pf-cav-details .pf-cav-cat{
+    font-size:15px!important;line-height:1.35!important;letter-spacing:.14em!important;
+    color:rgba(255,255,255,.9)!important;
+  }
+  body .pf>#work .pf-cav-details .pf-cav-tag{
+    font-size:21px!important;line-height:1.3!important;
+    color:#f4efec!important;
+  }
+  body .pf>#work .pf-cav-details .pf-cav-view{
+    font-size:14px!important;line-height:1.3!important;letter-spacing:.14em!important;
+    margin:8px 0 0!important;font-weight:600!important;
+  }
+}
