@@ -4848,17 +4848,16 @@ body .pf .pf-work-card:focus-visible{
   /* the frame: a thin red-tinted box that fades out to the right */
   body .pf>section:has(.pf-about-grid) .pf-about-frame{
     position:absolute!important;z-index:1!important;pointer-events:none!important;
-    left:calc(146px / var(--pfz) - var(--abl,0px))!important;top:calc(86px / var(--pfz))!important;
-    width:calc(480px / var(--pfz))!important;height:calc(623px / var(--pfz))!important;
+    width:calc(500px / var(--pfz))!important;height:calc(678px / var(--pfz))!important;
     border:calc(1px / var(--pfz)) solid rgba(242,49,62,.75)!important;
-    border-radius:calc(26px / var(--pfz))!important;
+    border-radius:calc(26px / var(--pfz))!important;overflow:hidden!important;
     -webkit-mask-image:linear-gradient(90deg,#000 60%,rgba(0,0,0,.45) 86%,transparent 100%);
     mask-image:linear-gradient(90deg,#000 60%,rgba(0,0,0,.45) 86%,transparent 100%);
   }
   /* his photo layer, exactly as delivered, at artboard size */
   body .pf>section:has(.pf-about-grid) .pf-about-photo{
-    position:absolute!important;z-index:2!important;pointer-events:none!important;
-    display:block!important;object-fit:fill!important;
+    position:absolute!important;display:block!important;object-fit:fill!important;
+    pointer-events:none!important;max-width:none!important;max-height:none!important;
   }
   body .pf>section:has(.pf-about-grid) .pf-about-grid{position:relative!important;z-index:3!important}
 

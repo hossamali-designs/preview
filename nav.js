@@ -177,12 +177,17 @@
     for(var i=0;i<links.length;i++){links[i].classList.toggle('is-active',links[i].getAttribute('href')==='#'+id);}
   }
   function followScroll(){
-    var sc=scroller(), base=sc?sc.getBoundingClientRect().top:0, h=sc?sc.clientHeight:window.innerHeight;
-    var line=base+h*0.28, cur=ACTIVE[0], best=-1e9;
-    /* the nav order is not the document order, so take the section nearest above the line */
+    var sc=scroller(), h=sc?sc.clientHeight:window.innerHeight;
+    var top=sc?sc.getBoundingClientRect().top:0;
+    var st=sc?sc.scrollTop:(window.pageYOffset||document.documentElement.scrollTop||0);
+    var line=st+h*0.28, cur=ACTIVE[0], best=-1e9;
+    /* measure each section inside the scroller's own content, so a sticky header at the
+       viewport top cannot win the comparison for the whole page */
     for(var i=0;i<ACTIVE.length;i++){
-      var el=document.getElementById(ACTIVE[i]); if(!el) continue;
-      var t=el.getBoundingClientRect().top;
+      /* #top is the sticky header, whose rect never moves; measure the hero instead */
+      var el=ACTIVE[i]==='top'?document.querySelector('.pf-hero'):document.getElementById(ACTIVE[i]);
+      if(!el) continue;
+      var t=el.getBoundingClientRect().top-top+st;
       if(t<=line && t>best){ best=t; cur=ACTIVE[i]; }
     }
     setActive(cur);
@@ -863,8 +868,9 @@ if(!buildContact2()){ var _cn=0; var _civ=setInterval(function(){ if(buildContac
     var img=document.createElement('img');
     img.className='pf-about-photo'; img.src='./assets/about-photo.png';
     img.alt=''; img.setAttribute('aria-hidden','true'); img.decoding='async';
+    /* the photo lives inside the frame so his own fade ends exactly at the frame's edge */
+    frame.appendChild(img);
     sec.insertBefore(frame,sec.firstChild);
-    sec.insertBefore(img,frame.nextSibling);
     /* his layers are drawn on the artboard from x=0, so place the photo on that grid */
     function align(){
       var pf=document.querySelector('.pf');
@@ -876,16 +882,21 @@ if(!buildContact2()){ var _cn=0; var _civ=setInterval(function(){ if(buildContac
       var leftArt=(r.left/z);
       sec.style.setProperty('--abl',leftArt.toFixed(1)+'px');
       if(img){
-        img.style.left=(35-leftArt).toFixed(1)+'px';
-        img.style.top=(10-bT).toFixed(1)+'px';
-        img.style.width='calc(1508px / var(--pfz))';
-        img.style.height='calc(848px / var(--pfz))';
+        /* his photo at its natural size, on the artboard grid */
+        img.style.left='calc(-141px / var(--pfz))';
+        img.style.top='calc(-185px / var(--pfz))';
+        img.style.width='calc(1920px / var(--pfz))';
+        img.style.height='calc(1080px / var(--pfz))';
+      }
+      if(frame){
+        frame.style.setProperty('left',(140-leftArt).toFixed(1)+'px','important');
+        frame.style.setProperty('top',(184-bT).toFixed(1)+'px','important');
       }
       var motto=sec.querySelector('.pf-about-motto');
       if(motto&&motto.offsetParent){
         var pr=motto.offsetParent.getBoundingClientRect();
         motto.style.setProperty('left',(146-(pr.left/z)).toFixed(1)+'px','important');
-        motto.style.setProperty('top',(855+((r.top-pr.top)/z)).toFixed(1)+'px','important');
+        motto.style.setProperty('top',(862+((r.top-pr.top)/z)).toFixed(1)+'px','important');
         motto.style.setProperty('width','calc(430px / var(--pfz))','important');
       }
     }
