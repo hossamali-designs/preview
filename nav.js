@@ -885,7 +885,7 @@ if(!buildContact2()){ var _cn=0; var _civ=setInterval(function(){ if(buildContac
       if(motto&&motto.offsetParent){
         var pr=motto.offsetParent.getBoundingClientRect();
         motto.style.setProperty('left',(146-(pr.left/z)).toFixed(1)+'px','important');
-        motto.style.setProperty('top',(855-(pr.top/z)).toFixed(1)+'px','important');
+        motto.style.setProperty('top',(855+((r.top-pr.top)/z)).toFixed(1)+'px','important');
         motto.style.setProperty('width','calc(430px / var(--pfz))','important');
       }
     }
