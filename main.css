@@ -4937,3 +4937,81 @@ body .pf .pf-work-card:focus-visible{
     margin-top:calc(52px / var(--pfz))!important;
   }
 }
+
+
+/* ===== About: the eyebrow reads at a glance, and its dash sits on the cap height ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid) .pf-about::before{
+    font-size:calc(14px / var(--pfz))!important;
+    line-height:calc(20px / var(--pfz))!important;
+    letter-spacing:calc(2.6px / var(--pfz))!important;
+    font-weight:700!important;
+    color:#fff!important;
+  }
+  body .pf>section:has(.pf-about-grid) .pf-about::after{
+    height:calc(2px / var(--pfz))!important;
+    width:calc(30px / var(--pfz))!important;
+    top:calc(-93px / var(--pfz))!important;
+  }
+}
+
+
+/* ===== Questions: heading to the section size, rows bigger, and the section's
+   dead band split above and below so the block fills the height ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-faq) .file-group-heading{
+    font-size:calc(60px / var(--pfz))!important;
+    line-height:calc(63px / var(--pfz))!important;
+    margin-top:calc(-210px / var(--pfz))!important;
+  }
+  body .pf>section:has(.pf-faq) .pf-faq{
+    margin-top:calc(-140px / var(--pfz))!important;
+  }
+  body .pf>section:has(.pf-faq) .pf-faq-item{
+    min-height:calc(112px / var(--pfz))!important;
+  }
+  body .pf>section:has(.pf-faq) .pf-faq-q{
+    font-size:calc(22px / var(--pfz))!important;
+    padding:calc(34px / var(--pfz)) calc(2px / var(--pfz))!important;
+  }
+  body .pf>section:has(.pf-faq) .pf-faq-a,
+  body .pf>section:has(.pf-faq) .pf-faq-a-in{
+    font-size:calc(19px / var(--pfz))!important;
+    line-height:calc(28px / var(--pfz))!important;
+  }
+  body .pf>section:has(.pf-faq) .pf-faq-icon{
+    font-size:calc(26px / var(--pfz))!important;
+  }
+}
+
+/* ===== Contact: one card, not two. section.pf-cta carried its own gradient
+   background, 1.15px border and 24px radius around the panel, so it read as a
+   big card sitting behind the panel he marked. Strip the outer shell and let the
+   panel be the only container, set on the page's 82px gutter so the section still
+   lines up with the sections above it. ===== */
+@media (min-width:900px){
+  html body .pf .pf-cta{
+    background:none!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+  }
+  html body .pf .pf-cta .pf-c2-panel{
+    left:82px!important;right:82px!important;
+  }
+}
+
+/* ===== Contact cards, type and icons at the mockup's proportions. Measured on
+   his capture (image-6081bf63.jpg, 1600x901): option card 90 file px tall with an
+   18px label (0.20) and a 37px icon (0.41); badge 63 file px with a 15.5px label
+   and a 27px icon. The block is scaled 1.5, so these are the layout values that
+   land on the capture's proportions. ===== */
+@media (min-width:900px){
+  body .pf .pf-c2-tiles{width:600px!important;gap:13px 12px!important}
+  body .pf .pf-c2-tile{height:72px!important;gap:12px!important}
+  body .pf .pf-c2-tile-label{font-size:14.5px!important;line-height:1.2!important}
+  body .pf .pf-c2-tile img{width:30px!important;height:30px!important;flex:0 0 30px!important}
+  body .pf .pf-c2-chip{height:50px!important;gap:11px!important}
+  body .pf .pf-c2-chip-label{font-size:12.5px!important;line-height:1.2!important}
+  body .pf .pf-c2-chip img{width:21px!important;height:21px!important;flex:0 0 21px!important}
+}
