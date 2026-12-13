@@ -4141,3 +4141,74 @@ body .pf .pf-hero::before{
     animation:none!important;
   }
 }
+
+/* ===== v86: text column in by 35 artboard px (115 -> 80), heading widened by the
+   same 35 so it wraps identically, and the backdrop shifted 60px left with a 5%
+   scale so it still reaches every edge. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-kicker.pf-hero-in{left:80px!important}
+  body .pf .pf-hero .pf-qa{left:80px!important;width:1103px!important;max-width:1103px!important}
+  body .pf .pf-hero .pf-intro.pf-hero-in{left:80px!important}
+
+  body .pf .pf-hero::before{
+    background-size:105% auto!important;
+    background-position:-60px center!important;
+  }
+}
+
+/* ===== v87: the backdrop covers the whole viewport, not just the artboard.
+   The artboard is scaled by min(w/1920, h/1080), so on any window that is not
+   16:9 the artboard is shorter or narrower than the viewport and a band shows.
+   The backdrop is now sized to the viewport in artboard units (100vw / --pfz,
+   100vh / --pfz), centred on the hero, so it always reaches all four edges. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero::before{
+    left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+    width:calc(100vw / var(--pfz))!important;
+    height:calc(100vh / var(--pfz))!important;
+    transform:translate(-50%,-50%)!important;
+    background-size:106% auto!important;
+    background-position:calc(50% - 40px) center!important;
+    background-repeat:no-repeat!important;
+    -webkit-mask-image:none!important;
+    mask-image:none!important;
+  }
+}
+
+/* ===== v88: heading back to its three-line form, column narrowed, and the backdrop
+   sized to the real viewport via the zoom factor the page now exposes. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-qa{width:560px!important;max-width:560px!important}
+  body .pf .pf-hero .pf-qa .pf-display em{display:inline!important}
+  body .pf .pf-hero .pf-qa .pf-display em span{display:block!important}
+
+  body .pf .pf-hero::before{
+    width:calc(100vw / var(--heroz, 1))!important;
+    height:calc(100vh / var(--heroz, 1))!important;
+    background-size:cover!important;
+    background-position:center center!important;
+  }
+}
+/* ===== v89: the button row sits directly under the paragraph, in the same column.
+   Styling untouched; position only. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-hero-actions{
+    left:80px!important;
+    top:608px!important;
+  }
+}
+
+/* ===== v90: column wide enough for the heading's longest line (the three breaks come
+   from the heading's own two-part markup), paragraph 20px under it, buttons 65px under
+   the paragraph's last line. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-qa{width:640px!important;max-width:640px!important}
+  body .pf .pf-hero .pf-intro.pf-hero-in{top:500px!important}
+  body .pf .pf-hero .pf-hero-actions{top:637px!important;left:80px!important}
+}
+
+@media (min-width:900px){
+  body .pf .pf-hero .pf-qa{width:700px!important;max-width:700px!important}
+}
+
+
