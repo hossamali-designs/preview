@@ -4720,3 +4720,70 @@ body .pf .pf-work-card:focus-visible{
     padding-right:0!important;
   }
 }
+
+/* ===== v119 Creative process: bigger cards sitting lower, the timeline clear of them,
+   the 3D head over to the top right where the annotation put it and moving, and a
+   brisker pass of the lighting across the four cards. ===== */
+@media (min-width:900px){
+  /* the head sits higher in the block */
+  body .pf>section.file-group:has(.pf-process){padding-top:calc(92px / var(--pfz))!important}
+
+  /* the 3D head: top right, beside the heading, and alive */
+  body .pf>section.file-group:has(.pf-process) .pf-process-avatar{
+    left:calc(1400px / var(--pfz))!important;
+    top:calc(-96px / var(--pfz))!important;
+    width:calc(351px / var(--pfz))!important;height:calc(351px / var(--pfz))!important;
+    transform:perspective(900px) translate3d(0,var(--pfav,0px),0)
+      rotateX(var(--pfax,0deg)) rotateY(var(--pfay,0deg))!important;
+    transform-origin:50% 78%!important;
+    will-change:transform;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-motion .pf-process-avatar.pf-pa-in .pf-pa-float,
+  body .pf>section.file-group:has(.pf-process) .pf-process-avatar .pf-pa-float{
+    animation:pf-pa-float 5.6s ease-in-out .6s infinite!important;
+  }
+
+  /* the timeline: the number row gets real air above the cards */
+  body .pf>section.file-group:has(.pf-process) .pf-process{
+    margin-top:calc(220px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-process::before{
+    top:calc(-90px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal::before{
+    top:calc(-113px / var(--pfz))!important;
+    width:calc(46px / var(--pfz))!important;height:calc(46px / var(--pfz))!important;
+    font-size:calc(13px / var(--pfz))!important;
+  }
+
+  /* the cards: taller, roomier, and readable */
+  body .pf>section.file-group:has(.pf-process) .pf-step{
+    height:calc(240px / var(--pfz))!important;
+    min-height:calc(240px / var(--pfz))!important;
+    max-height:calc(240px / var(--pfz))!important;
+    padding:calc(24px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-step::before{
+    left:calc(24px / var(--pfz))!important;top:calc(22px / var(--pfz))!important;
+    width:calc(38px / var(--pfz))!important;height:calc(38px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-step-n{
+    margin:calc(74px / var(--pfz)) 0 0 0!important;
+    font-size:calc(17px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-step-name{
+    font-size:calc(18px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-step-detail{
+    font-size:calc(13.5px / var(--pfz))!important;line-height:1.5!important;
+  }
+
+  /* the lighting passes round the four cards in 10s instead of 16s */
+  body .pf>section.file-group:has(.pf-process) .pf-step::after{
+    animation-duration:10s!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:nth-child(1) .pf-step::after{animation-delay:0s!important}
+  body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:nth-child(2) .pf-step::after{animation-delay:2.5s!important}
+  body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:nth-child(3) .pf-step::after{animation-delay:5s!important}
+  body .pf>section.file-group:has(.pf-process) .pf-process>.pf-reveal:nth-child(4) .pf-step::after{animation-delay:7.5s!important}
+}

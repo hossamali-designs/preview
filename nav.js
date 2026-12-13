@@ -807,3 +807,44 @@ if(!buildContact2()){ var _cn=0; var _civ=setInterval(function(){ if(buildContac
   else hideStraySelectedWorkHeading();
   setTimeout(hideStraySelectedWorkHeading, 1500);
 })();
+
+/* Creative process: the 3D head drifts with the scroll and leans toward the pointer,
+   so it moves like the rest of the page instead of standing still. */
+(function(){
+  function bind(){
+    var proc=document.querySelector('.pf-process');
+    if(!proc) return;
+    var sec=proc.closest('section'); if(!sec) return;
+    var av=sec.querySelector('.pf-process-avatar'); if(!av) return;
+    if(av.dataset.pfm==='1') return;
+    av.dataset.pfm='1';
+    var raf=0;
+    function drift(){
+      raf=0;
+      var r=sec.getBoundingClientRect();
+      var vh=window.innerHeight||1;
+      var p=((vh/2)-(r.top+r.height/2))/(r.height||1);
+      if(p>1) p=1; if(p<-1) p=-1;
+      av.style.setProperty('--pfav',(p*26).toFixed(1)+'px');
+    }
+    function queue(){ if(!raf) raf=requestAnimationFrame(drift); }
+    drift();
+    window.addEventListener('scroll',queue,{passive:true});
+    document.addEventListener('scroll',queue,{passive:true,capture:true});
+    window.addEventListener('resize',queue);
+    sec.addEventListener('pointermove',function(e){
+      if(e.pointerType==='touch') return;
+      var r=av.getBoundingClientRect();
+      var dx=(e.clientX-(r.left+r.width/2))/r.width;
+      var dy=(e.clientY-(r.top+r.height/2))/r.height;
+      av.style.setProperty('--pfay',(dx*7).toFixed(2)+'deg');
+      av.style.setProperty('--pfax',(-dy*5).toFixed(2)+'deg');
+    });
+    sec.addEventListener('pointerleave',function(){
+      av.style.setProperty('--pfay','0deg');
+      av.style.setProperty('--pfax','0deg');
+    });
+  }
+  bind();
+  setTimeout(bind,1200); setTimeout(bind,3000); setTimeout(bind,6000);
+})();
