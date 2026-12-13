@@ -37,3 +37,29 @@ body .pf .pf-hero .pf-avatar-stage::before {
   background: none !important;
   animation: none !important;
 }
+
+
+/* Contact: the foreground panel is the section itself, not an inset card.
+   Remove the redundant frame behind it and let the single panel fill the
+   complete 1280x720 design canvas (the existing section scale maps it to screen). */
+@media (min-width: 900px) {
+  body .pf > section:has(.pf-contact2) {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+  }
+
+  body .pf .pf-c2-panel {
+    left: 0 !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background-position: center center !important;
+    background-size: cover !important;
+  }
+}
