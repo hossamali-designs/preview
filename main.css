@@ -4629,15 +4629,13 @@ body .pf .pf-work-card:focus-visible{
 @media (min-width:900px){
   body .pf>section.file-group:has(.pf-stats) .file-group-heading::before,
   body .pf>section.file-group:has(.pf-stats) .file-group-heading::after{
-    font-size:calc(48px / var(--pfz));line-height:1.02;letter-spacing:-0.9px;
+    font-size:calc(60px / var(--pfz));line-height:1.05;letter-spacing:-0.9px;
   }
   /* one rhythm: lay the blocks out in a column with a single gap, so nothing inherits
      a stray margin from the block above it. A subhead still sits tight on its list. */
   body .pf>section.file-group:has(.pf-stats){
     display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:28px!important;
   }
-  html body .pf>section.file-group:has(.pf-stats) > *:nth-child(n){margin:0!important}
-
   html body .pf>section.file-group:has(.pf-stats) > *:nth-child(n){margin:0!important}
 
   body .pf>section.file-group:has(.pf-stats) .pf-statlabel{
