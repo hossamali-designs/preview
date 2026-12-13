@@ -3992,3 +3992,14 @@ body .pf .pf-hero::before{
 @media (min-width:900px){
   body .pf .pf-hero .pf-intro{top:563px!important}
 }
+
+/* ===== v73: the avatar stage on the original's size and place. The original's
+   hero stage measures 593x593 at (1211,140) in the 1920x1080 frame; the head
+   inside it fills the box with object-fit contain, as it does here. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-avatar-stage{
+    left:1211px!important;top:140px!important;right:auto!important;bottom:auto!important;
+    width:593px!important;height:593px!important;
+    max-width:593px!important;max-height:593px!important;
+  }
+}
