@@ -849,3 +849,50 @@ if(!buildContact2()){ var _cn=0; var _civ=setInterval(function(){ if(buildContac
   bind();
   setTimeout(bind,1200); setTimeout(bind,3000); setTimeout(bind,6000);
 })();
+
+/* About: his portrait and his background arrive as two files, so they are placed as
+   two layers over the section instead of one flattened image. */
+(function(){
+  function build(){
+    var grid=document.querySelector('.pf-about-grid');
+    if(!grid) return;
+    var sec=grid.closest('section');
+    if(!sec||sec.dataset.abl==='1') return;
+    sec.dataset.abl='1';
+    var frame=document.createElement('div'); frame.className='pf-about-frame';
+    var img=document.createElement('img');
+    img.className='pf-about-photo'; img.src='./assets/about-photo.png';
+    img.alt=''; img.setAttribute('aria-hidden','true'); img.decoding='async';
+    sec.insertBefore(frame,sec.firstChild);
+    sec.insertBefore(img,frame.nextSibling);
+    /* his layers are drawn on the artboard from x=0, so place the photo on that grid */
+    function align(){
+      var pf=document.querySelector('.pf');
+      var z=parseFloat(getComputedStyle(pf).zoom)||1;
+      var r=sec.getBoundingClientRect();
+      var padL=parseFloat(getComputedStyle(sec).paddingLeft)||0;
+      var padT=parseFloat(getComputedStyle(sec).paddingTop)||0;
+      var bT=parseFloat(getComputedStyle(sec).borderTopWidth)||0;
+      var leftArt=(r.left/z);
+      sec.style.setProperty('--abl',leftArt.toFixed(1)+'px');
+      if(img){
+        img.style.left=(35-leftArt).toFixed(1)+'px';
+        img.style.top=(10-bT).toFixed(1)+'px';
+        img.style.width='calc(1508px / var(--pfz))';
+        img.style.height='calc(848px / var(--pfz))';
+      }
+      var motto=sec.querySelector('.pf-about-motto');
+      if(motto&&motto.offsetParent){
+        var pr=motto.offsetParent.getBoundingClientRect();
+        motto.style.setProperty('left',(146-(pr.left/z)).toFixed(1)+'px','important');
+        motto.style.setProperty('top',(855-(pr.top/z)).toFixed(1)+'px','important');
+        motto.style.setProperty('width','calc(430px / var(--pfz))','important');
+      }
+    }
+    align();
+    window.addEventListener('resize',align);
+    setTimeout(align,1500); setTimeout(align,4000); setTimeout(align,7000);
+  }
+  build();
+  setTimeout(build,1200); setTimeout(build,3000); setTimeout(build,6000);
+})();

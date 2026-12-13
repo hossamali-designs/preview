@@ -4834,3 +4834,46 @@ body .pf .pf-work-card:focus-visible{
     min-height:calc(320px / var(--pfz))!important;
   }
 }
+
+/* ===== v122 About: his portrait and his background as two separate layers, composited
+   so the photo keeps its own baked fade and nothing about it is redrawn. ===== */
+@media (min-width:900px){
+  body .pf>section:has(.pf-about-grid){
+    background-image:url(./assets/about-bg-new.png)!important;
+    background-size:cover!important;background-position:center!important;
+    background-repeat:no-repeat,no-repeat!important;
+    background-origin:border-box!important;background-clip:border-box!important;
+    position:relative!important;overflow:hidden!important;
+  }
+  /* the frame: a thin red-tinted box that fades out to the right */
+  body .pf>section:has(.pf-about-grid) .pf-about-frame{
+    position:absolute!important;z-index:1!important;pointer-events:none!important;
+    left:calc(146px / var(--pfz) - var(--abl,0px))!important;top:calc(86px / var(--pfz))!important;
+    width:calc(480px / var(--pfz))!important;height:calc(623px / var(--pfz))!important;
+    border:calc(1px / var(--pfz)) solid rgba(242,49,62,.75)!important;
+    border-radius:calc(26px / var(--pfz))!important;
+    -webkit-mask-image:linear-gradient(90deg,#000 60%,rgba(0,0,0,.45) 86%,transparent 100%);
+    mask-image:linear-gradient(90deg,#000 60%,rgba(0,0,0,.45) 86%,transparent 100%);
+  }
+  /* his photo layer, exactly as delivered, at artboard size */
+  body .pf>section:has(.pf-about-grid) .pf-about-photo{
+    position:absolute!important;z-index:2!important;pointer-events:none!important;
+    display:block!important;object-fit:fill!important;
+  }
+  body .pf>section:has(.pf-about-grid) .pf-about-grid{position:relative!important;z-index:3!important}
+
+  /* the glow is in his background file now, so the drawn duplicates come out */
+  body .pf>section:has(.pf-about-grid) .pf-about-person::before,
+  body .pf>section:has(.pf-about-grid) .pf-about-person::after{display:none!important}
+  body .pf>section:has(.pf-about-grid) .pf-about-card{display:none!important}
+
+  /* the quote under the portrait, as in his reference */
+  body .pf>section:has(.pf-about-grid) .pf-about-motto{
+    left:calc(79px / var(--pfz))!important;top:calc(567px / var(--pfz))!important;
+    width:calc(430px / var(--pfz))!important;
+    font-size:calc(36px / var(--pfz))!important;line-height:calc(45px / var(--pfz))!important;
+  }
+  body .pf>section:has(.pf-about-grid) .pf-about-motto::before{
+    font-size:calc(52px / var(--pfz))!important;top:calc(-4px / var(--pfz))!important;
+  }
+}
