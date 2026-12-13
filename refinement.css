@@ -240,3 +240,21 @@ body .pf .pf-hero .pf-avatar-stage::before {
   body .pf .pf-c2-contacts{max-width:100%!important;flex-wrap:wrap!important}
   body .pf .pf-c2-email{max-width:100%!important;overflow-wrap:anywhere!important}
 }
+
+
+/* Section balance refinements based on the supplied 16:9 references. */
+@media (min-width:900px){
+  body .pf>section.file-group:has(.pf-process){
+    padding-top:145px!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-process{
+    margin-top:150px!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-step{
+    min-height:140px!important;box-sizing:border-box!important;
+    display:flex!important;flex-direction:column!important;justify-content:center!important;
+  }
+  body .pf>section.file-group:has(.pf-faq) .pf-faq-q{
+    min-height:86px!important;font-size:24px!important;
+  }
+}
