@@ -4821,3 +4821,16 @@ body .pf .pf-work-card:focus-visible{
     font-size:calc(19px / var(--pfz))!important;line-height:1.4!important;
   }
 }
+
+/* ===== v121 Creative process: the card number is a mark in the card, not a footnote ===== */
+@media (min-width:900px){
+  body .pf>section.file-group:has(.pf-process) .pf-step-n{
+    margin:calc(116px / var(--pfz)) 0 0 0!important;
+    font-size:calc(35px / var(--pfz))!important;line-height:1!important;
+    font-weight:600!important;letter-spacing:.02em!important;
+    color:#ff2f3d!important;
+  }
+  body .pf>section.file-group:has(.pf-process) .pf-step{
+    min-height:calc(320px / var(--pfz))!important;
+  }
+}
