@@ -4646,3 +4646,77 @@ body .pf .pf-work-card:focus-visible{
   }
   body .pf>section.file-group:has(.pf-stats) .pf-chip{font-size:calc(14px / var(--pfz))!important}
 }
+
+/* ===== v118 Skills & Tools: bigger service cards and tool pills, and the section ends
+   where its content ends instead of carrying a dead band under the pills. ===== */
+@media (min-width:900px){
+  /* CORE SERVICES: full-width rows, taller cards, bigger icon and type */
+  body .pf>section.file-group:has(.pf-stats) .pf-services{
+    gap:calc(16px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-services>.pf-reveal:last-child{
+    grid-column:1 / -1!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-service{
+    height:calc(88px / var(--pfz))!important;
+    padding:calc(14px / var(--pfz)) calc(60px / var(--pfz)) calc(14px / var(--pfz)) calc(88px / var(--pfz))!important;
+    border-radius:calc(14px / var(--pfz))!important;
+    justify-content:center!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-service::before{
+    width:calc(56px / var(--pfz))!important;height:calc(56px / var(--pfz))!important;
+    left:calc(16px / var(--pfz))!important;border-radius:calc(14px / var(--pfz))!important;
+    background-size:calc(40px / var(--pfz)) calc(40px / var(--pfz)),cover!important;
+    background-position:center,center!important;background-repeat:no-repeat,no-repeat!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-service::after{
+    width:calc(30px / var(--pfz))!important;height:calc(30px / var(--pfz))!important;
+    right:calc(20px / var(--pfz))!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-service-name{
+    font-size:calc(18px / var(--pfz))!important;line-height:1.25!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-service-detail{
+    font-size:calc(16px / var(--pfz))!important;line-height:1.4!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-statlabel{
+    font-size:calc(15px / var(--pfz))!important;
+  }
+
+  /* TOOLS & WORKFLOW: wider, taller pills with a bigger logo and label */
+  body .pf>section.file-group:has(.pf-stats) .pf-tools{gap:calc(14px / var(--pfz))!important}
+  body .pf>section.file-group:has(.pf-stats) .pf-chip{
+    height:calc(46px / var(--pfz))!important;
+    padding:0 calc(28px / var(--pfz)) 0 calc(62px / var(--pfz))!important;
+    border-radius:calc(23px / var(--pfz))!important;
+    font-size:calc(16px / var(--pfz))!important;
+    display:inline-flex!important;align-items:center!important;
+  }
+  body .pf>section.file-group:has(.pf-stats) .pf-chip::before{
+    width:calc(30px / var(--pfz))!important;height:calc(30px / var(--pfz))!important;
+    left:calc(14px / var(--pfz))!important;border-radius:calc(7px / var(--pfz))!important;
+    background-size:calc(30px / var(--pfz)) calc(30px / var(--pfz))!important;
+  }
+
+  /* the section is as tall as what it holds */
+  body .pf>section.file-group:has(.pf-stats){
+    height:auto!important;min-height:0!important;max-height:none!important;
+    padding-bottom:calc(40px / var(--pfz))!important;
+  }
+}
+
+/* ===== v118b the 360° line: the number and its sentence carry the section, on one line ===== */
+@media (min-width:900px){
+  body .pf>section.file-group:has(.pf-stats) .pf-capability{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    gap:calc(18px / var(--pfz))!important;
+    font-size:calc(28px / var(--pfz))!important;line-height:1.25!important;
+    color:var(--ds-ink,#f4efec)!important;font-weight:500!important;
+  }
+  /* the 360 mark is his own exported artwork used as a mask, so it scales by its box */
+  body .pf>section.file-group:has(.pf-stats) .pf-capability-num{
+    width:calc(122px / var(--pfz))!important;height:calc(64px / var(--pfz))!important;
+    -webkit-mask-size:calc(116px / var(--pfz)) auto!important;mask-size:calc(116px / var(--pfz)) auto!important;
+    padding-right:0!important;
+  }
+}
