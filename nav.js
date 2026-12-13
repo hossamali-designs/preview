@@ -406,11 +406,17 @@
     }
     function placeArrows(){
       if(!prevBtn||!nextBtn) return;
+      /* rects come back in screen pixels, already multiplied by the artboard zoom,
+         while top on these buttons is written in artboard pixels: divide the
+         measurement back out or everything sits high on any width below 1920 */
+      var pfEl=document.querySelector('.pf');
+      var z=pfEl?(parseFloat(getComputedStyle(pfEl).zoom)||1):1;
+      if(!(z>0)) z=1;
       var box=gridHost.getBoundingClientRect(), gr=grid.getBoundingClientRect();
-      var mid=gr.top-box.top+gr.height/2;
+      var mid=(gr.top-box.top+gr.height/2)/z;
       prevBtn.style.top=Math.round(mid)+'px';
       nextBtn.style.top=Math.round(mid)+'px';
-      if(swDots) swDots.style.top=Math.round(gr.bottom-box.top+34)+'px';
+      if(swDots) swDots.style.top=Math.round((gr.bottom-box.top+34)/z)+'px';
     }
     function paint(instant){
       var wrap=cellsOf();
@@ -479,8 +485,13 @@
 
 /* ===== Cavilo featured block: three panels in the DOM (left, centre, right), one image each ===== */
 (function(){
-  var IMGS=['./cavilo-care-cover.jpg','./assets/7J43T2OG.webp','./assets/T4V3IM5T.webp','./assets/ZXOGWZ7B.webp','./assets/FI26RT3M.webp','./assets/CARE11XX.webp',
-            './assets/cavba01.webp','./assets/cavba02.webp','./assets/cavba03.webp','./assets/cavba04.webp','./assets/cavba06.webp','./assets/cavcare01.webp'];
+  var IMGS=['./assets/sw-care-shower.jpg','./assets/sw-care-facial.jpg','./assets/sw-pura-cover.jpg','./assets/sw-pura-frangi.jpg','./assets/sw-sleek.jpg'];
+  /* per-image fit: the Sleek lineup must not be trimmed at all (its client block and
+     copyright line sit near the edges), so it is contained on a background sampled from
+     the artwork instead of being cropped; the rest are within a couple of percent of the
+     panel shape and only lose empty studio background at the sides */
+  var FIT={'./assets/sw-sleek.jpg':{fit:'contain',bg:'linear-gradient(180deg,#f1f1f1,#d2d2d2)'},
+           './assets/sw-pura-frangi.jpg':{fit:'cover',pos:'50% 58%'}};
   var idx=0, timer=null, built=null, els=null;
   function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
   function build(){
@@ -495,9 +506,12 @@
       var im=el('img');
       im.src=IMGS[i]; im.decoding='async';
       if(i===0){ im.alt='Cavilo campaign visual'; } else { im.alt=''; im.setAttribute('aria-hidden','true'); }
+      var f=FIT[IMGS[i]];
+      if(f){ if(f.fit) im.style.objectFit=f.fit; if(f.pos) im.style.objectPosition=f.pos; if(f.bg) card.style.background=f.bg; }
       card.appendChild(im);
       var refl=el('div','pf-cav-refl');
       var rm=el('img'); rm.src=IMGS[i]; rm.alt=''; rm.setAttribute('aria-hidden','true'); rm.decoding='async';
+      if(f){ if(f.fit) rm.style.objectFit=f.fit; if(f.pos) rm.style.objectPosition=f.pos; if(f.bg) refl.style.background=f.bg; }
       refl.appendChild(rm);
       s.appendChild(card); s.appendChild(refl);
       vp.appendChild(s); slots.push(s);
