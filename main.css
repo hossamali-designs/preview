@@ -3834,3 +3834,43 @@ body .pf .pf-hero::before{
     height:calc(var(--pg,1080px) - 400px)!important;
   }
 }
+
+/* ===== v61: hero, per his three notes =====
+   1. the background is fitted to the frame instead of covered and cropped, so the
+      whole glow is inside the picture with its aspect kept;
+   2. the text column is distributed through the height of its box instead of
+      stacking in the top third, at the sizes it already has;
+   3. the character is placed inside the glow. */
+@media (min-width:900px){
+  body .pf .pf-hero::before{
+    top:calc(-1 * var(--pgpad,76px))!important;
+    left:0!important;right:auto!important;bottom:auto!important;
+    width:100%!important;
+    height:var(--pg,1080px)!important;
+    background-size:contain!important;
+    background-position:center center!important;
+    background-repeat:no-repeat!important;
+  }
+  body .pf .pf-hero .pf-kicker{top:150px!important}
+  body .pf .pf-hero .pf-qa{top:196px!important}
+  body .pf .pf-hero .pf-intro{top:690px!important}
+  body .pf .pf-hero .pf-hero-actions{top:900px!important}
+}
+
+@media (min-width:900px){
+  /* the character sits inside the glow circle: centred on the circle at (1390,535)
+     of the artboard, at a size that stays within it */
+  body .pf .pf-hero .pf-avatar-stage{
+    position:absolute!important;
+    grid-area:auto!important;
+    left:1120px!important;top:225px!important;
+    width:540px!important;height:540px!important;
+    max-width:none!important;margin:0!important;
+    transform:none!important;
+    place-self:auto!important;
+  }
+  body .pf .pf-hero .pf-avatar-stage .pf-avatar-img{
+    width:100%!important;height:100%!important;
+    object-fit:contain!important;object-position:center center!important;
+  }
+}
