@@ -3164,7 +3164,7 @@ body .pf .pf-work-stage.pf-cav-on{transform:translateZ(0)}
   body .pf .pf-hero .pf-avatar-stage img.pf-avatar-img{scale:1.23!important;translate:0 50px!important}
   body .pf .pf-hero .pf-display{font-size:70px!important}
   body .pf .pf-hero img.pf-swash{position:relative!important;translate:55px -18px!important}
-  body .pf .pf-hero .pf-avatar-stage img.pf-fx-mark{opacity:1!important;translate:236px 31px!important;scale:none!important;transform:none!important;width:62px!important;height:94px!important;max-height:94px!important;max-width:none!important;object-fit:contain!important;object-position:left top!important}
+  body .pf .pf-hero .pf-avatar-stage img.pf-fx-mark{width:62px!important;height:94px!important;max-height:94px!important;max-width:none!important;object-fit:contain!important;object-position:left top!important}
   body .pf .pf-hero .pf-hero-picker{position:absolute!important;left:77px!important;top:720px!important;margin:0!important;width:1126px!important}
 }
 
@@ -3933,7 +3933,7 @@ body .pf .pf-hero::before{
     left:-10px!important;right:auto!important;top:196px!important;
     width:58px!important;height:88px!important;
     max-width:58px!important;max-height:88px!important;
-    translate:none!important;scale:none!important;
+    
     object-fit:contain!important;object-position:left top!important;
   }
 }
@@ -4088,7 +4088,6 @@ body .pf .pf-hero::before{
     left:-249px!important;top:-71px!important;right:auto!important;bottom:auto!important;
     width:593px!important;height:593px!important;
     max-width:593px!important;max-height:593px!important;
-    opacity:1!important;scale:none!important;translate:none!important;transform:none!important;
     object-fit:contain!important;object-position:center center!important;
   }
 }
@@ -4103,5 +4102,42 @@ body .pf .pf-hero::before{
     left:191px!important;top:-60px!important;
     width:97px!important;height:148px!important;
     max-width:97px!important;max-height:148px!important;
+  }
+}
+
+/* ===== v83: the hero art fills the artboard edge to edge. The artwork is
+   1920x1156 for a 1920x1080 block, so it is drawn at full width and the extra
+   38px top and bottom is cropped evenly, with no mask fading the edges out. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero::before{
+    inset:0!important;
+    top:0!important;left:0!important;right:0!important;bottom:0!important;
+    width:100%!important;height:100%!important;
+    background-image:url(./assets/hero-bg.png)!important;
+    background-size:cover!important;
+    background-position:center center!important;
+    background-repeat:no-repeat!important;
+    -webkit-mask-image:none!important;
+    mask-image:none!important;
+  }
+}
+
+/* ===== v84: when the app turns an avatar effect on, it renders. The trigger and
+   the state machine are the original's; this only makes sure the visible half of
+   the pair actually paints, so the three states read the same as they do there. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-avatar-stage img.pf-avatar-fx.pf-fx-on{
+    opacity:1!important;
+    transform:scale(1) translateY(0)!important;
+  }
+}
+
+/* ===== v85: the fx images are repainted by the parallax loop, which restarts
+   their opacity transition before it can finish, so they never appear. Drop the
+   transition; the state change is instant and the app's own timing still rules. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-avatar-stage img.pf-avatar-fx{
+    transition:none!important;
+    animation:none!important;
   }
 }
