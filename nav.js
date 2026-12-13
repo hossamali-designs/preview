@@ -410,6 +410,12 @@
       refl.appendChild(rm);
       s.appendChild(card); s.appendChild(refl);
       vp.appendChild(s); slots.push(s);
+      (function(slotIndex, slot){
+        slot.addEventListener('click',function(){
+          if(slotIndex!==idx) go(slotIndex);
+          stopAuto();
+        });
+      })(i,s);
     }
     var dots=el('div','pf-cav-dots');
     IMGS.forEach(function(_,i){ var d=el('button','pf-cav-dot'); d.type='button'; d.setAttribute('aria-label','Panel '+(i+1));
@@ -473,7 +479,7 @@
       for(var i=0;i<slots.length;i++){
         slots[i].style.width=P+'px'; slots[i].style.height=H+'px'; slots[i].style.left=mid+'px';
       }
-      geo.off=Math.round(P*(phone?0.42:0.55)); geo.off2=Math.round(P*(phone?0.98:1.04));
+      geo.off=Math.round(P*(phone?0.42:0.62)); geo.off2=Math.round(P*(phone?0.98:1.12));
       var bs=Math.max(40,Math.round(W*(phone?0.115:0.046)));
       prev.style.setProperty('--bs',bs+'px'); next.style.setProperty('--bs',bs+'px');
       prev.style.top=Math.round(H/2-bs/2)+'px'; next.style.top=Math.round(H/2-bs/2)+'px';
