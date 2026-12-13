@@ -4156,3 +4156,47 @@ body .pf>section.file-group:has(.pf-about-grid){height:var(--pg,720px)!important
 body{background-color:#000}
 main.file-card{background-color:transparent!important}
 body .pf{background-color:transparent!important}
+
+/* ===== v96: the hero text block scaled up 1.35 as one block, anchored at its own
+   top-left corner (80, 109), so every proportion inside it is unchanged: the kicker,
+   the heading's three lines, the paragraph and the four buttons all grow together and
+   the gaps between them grow with them. The block's top and its left edge do not move;
+   it extends down and to the right. ===== */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-kicker{
+    font-size:23px!important;line-height:32px!important;letter-spacing:2.75px!important;
+  }
+  body .pf .pf-hero .pf-qa{
+    top:258px!important;left:80px!important;width:1000px!important;max-width:1000px!important;
+  }
+  body .pf .pf-hero .pf-qa .pf-display{
+    font-size:113px!important;line-height:118px!important;letter-spacing:-2.27px!important;
+  }
+  body .pf .pf-hero .pf-intro.pf-hero-in{
+    top:637px!important;left:80px!important;width:630px!important;max-width:630px!important;
+    font-size:27px!important;line-height:43px!important;
+  }
+  body .pf .pf-hero .pf-hero-actions{
+    top:811px!important;left:80px!important;gap:11px!important;
+  }
+  body .pf .pf-hero .pf-hero-actions .pf-btn{
+    font-size:23px!important;line-height:30px!important;
+    padding:23px 46px!important;min-height:76px!important;height:76px!important;
+  }
+  body .pf .pf-hero .pf-hero-actions .pf-btn::before,
+  body .pf .pf-hero .pf-hero-actions .pf-btn::after{width:21px!important;height:21px!important}
+}
+
+/* v96b: the heading's own spans carry their own font-size rules, so the scale has to be
+   set on them too, not only on the block around them. */
+@media (min-width:900px){
+  body .pf .pf-hero .pf-qa .pf-display,
+  body .pf .pf-hero .pf-qa .pf-display .pf-line,
+  body .pf .pf-hero .pf-qa .pf-display .pf-line span,
+  body .pf .pf-hero .pf-qa .pf-display em,
+  body .pf .pf-hero .pf-qa .pf-display em span,
+  body .pf .pf-hero .pf-qa .pf-display span span,
+  body .pf .pf-hero .pf-qa .pf-display h1 span span{
+    font-size:113px!important;line-height:118px!important;letter-spacing:-2.27px!important;
+  }
+}
