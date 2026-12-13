@@ -4425,3 +4425,69 @@ body .pf #brands::before{
   body .pf>#work .pf-cav-foot{top:558px!important}
   body .pf>#work .pf-cav-refl{height:19%!important}
 }
+
+/* ===== v109 selected work: the heading joins the same type system as the sections
+   above it (measured against Latest Projects: eyebrow 23.04/1.4 at .16em, title 60 at
+   1.05, both weight 500/400), the intro paragraph comes up to a readable size and
+   contrast, the load-more button grows into a real button with a bright label, and each
+   card gets a red glow on hover that follows its own rounded shape. ===== */
+@media (min-width:900px){
+  body .pf .pf-selected-work .file-group-head .file-group-label{
+    font-size:calc(23.04px / var(--pfz))!important;
+    line-height:1.4!important;
+    letter-spacing:.16em!important;
+    font-weight:500!important;
+    color:#fff!important;
+    margin:0 0 -6px 0!important;
+  }
+  body .pf .pf-selected-work .file-group-head .file-group-heading{
+    font-size:calc(60px / var(--pfz))!important;
+    line-height:1.05!important;
+    letter-spacing:-.9px!important;
+    font-weight:400!important;
+    color:#f4efec!important;
+    margin:0!important;
+  }
+  /* the intro paragraph: bigger and lifted off the black */
+  body .pf .pf-selected-work .file-group-head .pf-work-intro{
+    font-size:calc(15px / var(--pfz))!important;
+    line-height:1.55!important;
+    letter-spacing:0!important;
+    color:rgba(255,255,255,.88)!important;
+  }
+  /* load more: a real button, and a label you can read */
+  body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-load-more{
+    height:44px!important;min-height:44px!important;
+    margin:8px auto 0!important;padding:0 40px!important;
+    font-size:calc(16px / var(--pfz))!important;line-height:1!important;
+    font-weight:500!important;letter-spacing:.06em!important;
+    color:#fff!important;
+    background:rgba(242,49,62,.16)!important;
+    border:1px solid rgba(242,49,62,.72)!important;
+  }
+  body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-load-more:hover{
+    background:rgba(242,49,62,.3)!important;border-color:#f2313e!important;
+    box-shadow:0 0 18px 2px rgba(242,49,62,.35)!important;
+  }
+}
+/* the red glow: a ring of light that hugs the card's own radius on hover */
+body .pf .pf-work-card{
+  transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease!important;
+}
+body .pf .pf-work-card:hover,
+body .pf .pf-work-card:focus-visible{
+  border-color:rgba(242,49,62,.9)!important;
+  box-shadow:
+    0 0 0 1px rgba(242,49,62,.7),
+    0 0 18px 2px rgba(242,49,62,.6),
+    0 0 44px 10px rgba(242,49,62,.38),
+    0 0 90px 26px rgba(242,49,62,.2),
+    inset 0 0 26px rgba(242,49,62,.18)!important;
+}
+
+/* the grid cell wrappers were clipping the card's outer glow, so the highlight only ever
+   showed as a red hairline. Let the cells paint past their box so the glow blooms. */
+@media (min-width:900px){
+  body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid>*{overflow:visible!important}
+  body .pf .pf-selected-work .pf-work-grid{overflow:visible!important}
+}
