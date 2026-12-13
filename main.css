@@ -4604,3 +4604,22 @@ body .pf .pf-work-card:focus-visible{
     width:34px!important;height:34px!important;border-radius:9px!important;font-size:12px!important;
   }
 }
+
+/* ===== v116 selected work on phones: the desktop grid pins six rows to a fixed
+   height, which collapsed the first two cards to nothing and left a long dead band
+   under the grid. Let the rows size themselves and the section follow its content. ===== */
+@media (max-width:899px){
+  html body .pf>.pf-work-anchor:has(.pf-selected-work){
+    height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+  }
+  html body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-selected-work{
+    height:auto!important;min-height:0!important;max-height:none!important;padding-bottom:26px!important;
+  }
+  html body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid{
+    height:auto!important;grid-template-rows:none!important;grid-auto-rows:auto!important;
+    align-items:stretch!important;margin-top:20px!important;
+  }
+  html body .pf>.pf-work-anchor:has(.pf-selected-work) .pf-work-grid>*{
+    height:auto!important;min-height:0!important;aspect-ratio:16/9;
+  }
+}

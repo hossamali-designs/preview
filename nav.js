@@ -421,20 +421,27 @@
     }
     /* below the desktop artboard the circles do not fit in the gutter, so the same
        two buttons and the numbered indicator become one control row under the grid */
-    var navRow=null;
     function layoutNav(){
+      /* this build can run many times on the page's own timers, so work from what is
+         in the document rather than a variable: reuse the row that holds the buttons
+         and throw away any empty leftovers from an earlier pass */
       var narrow=window.matchMedia('(max-width:899px)').matches;
+      var mine=null;
+      [].slice.call(document.querySelectorAll('.pf-sw-nav')).forEach(function(r){
+        if(r.contains(prevBtn)||r.contains(nextBtn)){ mine=r; }
+        else if(r.parentNode){ r.parentNode.removeChild(r); }
+      });
       if(narrow){
-        if(!navRow){ navRow=document.createElement('div'); navRow.className='pf-sw-nav'; }
-        if(prevBtn.parentNode!==navRow){
-          navRow.appendChild(prevBtn); if(swDots) navRow.appendChild(swDots); navRow.appendChild(nextBtn);
-          gridHost.appendChild(navRow);
+        if(!mine){ mine=document.createElement('div'); mine.className='pf-sw-nav'; }
+        if(prevBtn.parentNode!==mine){
+          mine.appendChild(prevBtn); if(swDots) mine.appendChild(swDots); mine.appendChild(nextBtn);
         }
-      } else if(navRow && navRow.parentNode){
+        if(mine.parentNode!==gridHost) gridHost.appendChild(mine);
+      } else if(mine && mine.parentNode){
         gridHost.insertBefore(prevBtn,grid);
         gridHost.insertBefore(nextBtn,grid.nextSibling);
         if(swDots) gridHost.appendChild(swDots);
-        navRow.parentNode.removeChild(navRow);
+        mine.parentNode.removeChild(mine);
         placeArrows();
       }
     }
