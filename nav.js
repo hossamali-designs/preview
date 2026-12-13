@@ -864,17 +864,11 @@ if(!buildContact2()){ var _cn=0; var _civ=setInterval(function(){ if(buildContac
     var sec=grid.closest('section');
     if(!sec||sec.dataset.abl==='1') return;
     sec.dataset.abl='1';
-    var frame=document.createElement('div'); frame.className='pf-about-frame';
     var img=document.createElement('img');
     img.className='pf-about-photo'; img.src='./assets/opt/about-photo.webp';
     img.alt=''; img.setAttribute('aria-hidden','true'); img.decoding='async';
-    /* the photo sits in a masked wrapper inside the frame: the fade stays on the photo,
-       so the frame's own border reads as a closed box on all four sides */
-    var pwrap=document.createElement('div');
-    pwrap.className='pf-about-photo-wrap';
-    pwrap.appendChild(img);
-    frame.appendChild(pwrap);
-    sec.insertBefore(frame,sec.firstChild);
+    /* no frame and no clip: his photo sits on the artboard and keeps its own baked fade */
+    sec.insertBefore(img,sec.firstChild);
     /* his layers are drawn on the artboard from x=0, so place the photo on that grid */
     function align(){
       var pf=document.querySelector('.pf');
@@ -886,20 +880,26 @@ if(!buildContact2()){ var _cn=0; var _civ=setInterval(function(){ if(buildContac
       var leftArt=(r.left/z);
       sec.style.setProperty('--abl',leftArt.toFixed(1)+'px');
       if(img){
-        /* his photo at its natural size, on the artboard grid */
-        img.style.left='calc(-141px / var(--pfz))';
-        img.style.top='calc(-185px / var(--pfz))';
+        /* his photo at its natural size, anchored to the section's own origin so the
+           letterbox on wide windows cannot shift it */
+        img.style.setProperty('left','0px','important');
+        img.style.setProperty('top',(-bT).toFixed(1)+'px','important');
         img.style.width='calc(1920px / var(--pfz))';
         img.style.height='calc(1080px / var(--pfz))';
       }
-      if(frame){
-        frame.style.setProperty('left',(140-leftArt).toFixed(1)+'px','important');
-        frame.style.setProperty('top',(184-bT).toFixed(1)+'px','important');
+      /* his background as a window-wide layer, because the artboard is letterboxed */
+      var root=document.getElementById('root');
+      if(root){
+        var bg=document.getElementById('pf-aboutbg');
+        if(!bg){ bg=document.createElement('div'); bg.id='pf-aboutbg'; bg.setAttribute('aria-hidden','true'); root.insertBefore(bg,root.firstChild); }
+        var rr=root.getBoundingClientRect();
+        bg.style.setProperty('top',(r.top-rr.top+root.scrollTop).toFixed(1)+'px','important');
+        bg.style.setProperty('height',r.height.toFixed(1)+'px','important');
       }
       var motto=sec.querySelector('.pf-about-motto');
       if(motto&&motto.offsetParent){
         var pr=motto.offsetParent.getBoundingClientRect();
-        motto.style.setProperty('left',(150-(pr.left/z)).toFixed(1)+'px','important');
+        motto.style.setProperty('left',(150-((pr.left-r.left)/z)).toFixed(1)+'px','important');
         motto.style.setProperty('top',(862+((r.top-pr.top)/z)).toFixed(1)+'px','important');
         motto.style.setProperty('width','calc(430px / var(--pfz))','important');
       }
