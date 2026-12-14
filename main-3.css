@@ -324,7 +324,6 @@ body .pf .pf-dialog.pf-lightbox{
   width:min(1160px,60vw)!important;
   max-width:min(1160px,60vw)!important;
   overflow:visible!important;
-  background:#101010!important;
 }
 body .pf .pf-lightbox-figure{
   display:flex!important;flex-direction:column!important;
@@ -332,9 +331,6 @@ body .pf .pf-lightbox-figure{
   max-height:calc(100vh - 32px)!important;overflow:visible!important;
 }
 body .pf .pf-gallery-top{top:2px!important;right:2px!important;left:auto!important}
-/* the backdrop goes flat near-black like the reference, so the row reads as
-   cut by the frame rather than sitting on a lighter panel */
-body:has(.pf-lightbox) .pf-dialog.pf-lightbox::backdrop{background:#0d0d0d!important;backdrop-filter:none!important}
 
 
 /* the brand name sits above the row, like the reference */
@@ -349,7 +345,14 @@ body .pf .pf-gx-head .pf-lightbox-name{
 }
 
 /* the row: equal 4:5 cards, the active one centred, the rest either side */
-body .pf .pf-gx-row{position:absolute!important;inset:0!important;pointer-events:none!important;overflow:hidden!important}
+body .pf .pf-gx-row{
+  position:absolute!important;inset:0!important;pointer-events:none!important;overflow:hidden!important;
+  /* the neighbours dissolve into the background instead of ending on a hard
+     line: transparent at both frame edges, fully opaque well before the centre
+     card starts, so the active card is never dimmed */
+  -webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,1) 15%,rgba(0,0,0,1) 85%,rgba(0,0,0,0) 100%)!important;
+  mask-image:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,1) 15%,rgba(0,0,0,1) 85%,rgba(0,0,0,0) 100%)!important;
+}
 body .pf .pf-gx-card{
   position:absolute!important;left:50%!important;top:50%!important;
   border-radius:24px!important;overflow:hidden!important;background:#0f0b0c!important;
