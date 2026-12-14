@@ -614,8 +614,9 @@
     });
 
     at = Math.max(0, srcs.indexOf(liveSrc(lb)));
+    measure(media);
     order(lb);
-    layout(media);
+    layout();
     paint();
     arrows(lb);
   }
@@ -632,7 +633,7 @@
       srcs = [].map.call(row.children, function (k) { return k.firstChild.getAttribute('src'); });
       at = Math.max(0, srcs.indexOf(liveSrc(lb)));
       paint();
-      layout(row.parentElement);
+      measure(row.parentElement);
     }
     kids.forEach(function (k) {
       var im = k.firstChild;
@@ -642,40 +643,52 @@
     });
   }
 
-  /* equal 4:5 cards: the height decides the size, the row is centred on the
-     viewport and runs past both edges, so the neighbours are cut by the frame */
-  function layout(media) {
+  /* Every card is its own size: the image's own ratio, fitted once into the
+     box the gallery leaves, and then never touched again. A card keeps that
+     size whatever role it plays, so a step only ever moves transforms - which
+     is also why the motion is identical in every album, whatever the ratios. */
+  function measure(media) {
     if (!row || !media) return;
-    var H = media.clientHeight;
-    if (!H) return;
-    var cardH = Math.round(H * 0.96);
-    var cardW = Math.round(cardH * 0.8);
-    var gap = Math.round(cardW * 0.08);
+    var W = media.clientWidth, H = media.clientHeight;
+    if (!W || !H) return;
+    var maxW = Math.round(W * 0.68), maxH = Math.round(H * 0.92);
     for (var i = 0; i < row.children.length; i++) {
-      var k = row.children[i];
-      if (k.style.width !== cardW + 'px') { k.style.width = cardW + 'px'; k.style.height = cardH + 'px'; }
+      var k = row.children[i], r = ratio(k);
+      var w = maxW, h = w / r;
+      if (h > maxH) { h = maxH; w = h * r; }
+      w = Math.round(w); h = Math.round(h);
+      if (k.style.width !== w + 'px') { k.style.width = w + 'px'; k.style.height = h + 'px'; }
     }
-    place(cardW, gap);
+    place();
   }
 
-  function place(cardW, gap) {
+  function layout() { place(); }
+
+  function place() {
     if (!row) return;
     var n = row.children.length;
+    var ci = at < 0 ? 0 : at;
+    var cw = parseFloat(row.children[ci].style.width) || 0;
+    if (!cw) return;
+    var gap = Math.round(cw * 0.08);
     for (var i = 0; i < n; i++) {
       var k = row.children[i];
-      var d = i - at;
+      var w = parseFloat(k.style.width) || cw;
+      var d = i - ci;
       if (d > n / 2) d -= n;
       if (d < -n / 2) d += n;
-      var x = 0, op = 1;
+      var x = 0, op = 1, sc = 1;
       if (d === 0) { x = 0; op = 1; }
       else if (Math.abs(d) === 1) {
-        x = (d < 0 ? -1 : 1) * Math.round(cardW + gap); /* right beside the active card */
+        sc = 0.9;
+        x = (d < 0 ? -1 : 1) * Math.round(cw / 2 + gap + (w * sc) / 2);
         op = 0.5;
       } else {
-        x = (d < 0 ? -1 : 1) * Math.round(cardW * 2 + gap * 2);
+        sc = 0.9;
+        x = (d < 0 ? -1 : 1) * Math.round(cw / 2 + gap + w * sc * 1.7);
         op = 0;
       }
-      var t = 'translate(-50%,-50%) translate3d(' + x + 'px,0,0)';
+      var t = 'translate(-50%,-50%) translate3d(' + x + 'px,0,0) scale(' + sc + ')';
       if (k.style.transform !== t) k.style.transform = t;
       if (k.style.opacity !== String(op)) k.style.opacity = String(op);
       k.style.zIndex = d === 0 ? '3' : (Math.abs(d) === 1 ? '2' : '1');
@@ -723,7 +736,7 @@
     var i = srcs.indexOf(liveSrc(lb));
     if (i < 0) i = 0;
     if (i !== at) { at = i; paint(); grow(row.children[at]); }
-    layout(row.parentElement);
+    layout();
     arrows(lb);
   }
 
@@ -747,6 +760,8 @@
   setInterval(tick, 120);
   window.addEventListener('resize', function () {
     var lb = document.querySelector('.pf-lightbox');
-    if (lb) sync(lb);
+    if (!lb) return;
+    if (row) measure(row.parentElement);
+    sync(lb);
   });
 })();
