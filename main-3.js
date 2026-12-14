@@ -562,7 +562,7 @@
       var im = document.createElement('img');
       im.src = srcs[i];
       im.alt = '';
-      im.loading = i < 3 ? 'eager' : 'lazy';
+      im.loading = 'eager';
       c.appendChild(im);
       d.appendChild(c);
     }
@@ -605,8 +605,9 @@
         var t = lb.querySelector('.pf-gallery-nav .pf-' + which);
         if (t) t.click();
       });
-      media.appendChild(btn);
+      lb.appendChild(btn);
     });
+    placeArrows(lb);
     var cnt0 = lb.querySelector('.pf-lightbox-count');
     var cap = lb.querySelector('.pf-lightbox-caption');
     if (cnt0 && cap && !cap.contains(cnt0)) cap.appendChild(cnt0);
@@ -619,6 +620,7 @@
       if (nav) nav.click();
     });
     size(media);
+    orderByRatio(lb);
   }
 
   /* the info block is measured first and its height is reserved, so the deck
@@ -642,29 +644,87 @@
     return (im && im.naturalWidth && im.naturalHeight) ? im.naturalWidth / im.naturalHeight : 1.5;
   }
 
-  function fitBoxes(media, maxW, maxH) {
+  /* Every card is exactly its own image ratio: nothing is cropped, nothing is
+     letterboxed inside a box of a different shape. The centre card is sized
+     from the space the info block leaves, and the two neighbours are pushed out
+     until their outer edge meets the gallery edge, so both peeks are the same
+     width whatever shape the neighbours are. */
+  function fitBoxes(media) {
     if (!deck) return;
     var kids = deck.children, n = kids.length;
     if (!n) return;
+    var W = media.clientWidth;
+    if (!W) return;
+    var maxH = budget(media, false).maxH;
     var ci = idx < 0 ? 0 : idx;
-    /* the centre card takes its own ratio inside the region */
     var cr = ratioOf(kids[ci]);
-    var cw = maxW, ch = cw / cr;
-    if (ch > maxH) { ch = maxH; cw = ch * cr; }
-    /* the neighbours share one width taken from the centre card, so the stack
-       reads even on both sides whatever their own ratios are */
-    var nw = Math.round(cw * 0.86);
+    var cw = Math.round(W * 0.76), ch = cw / cr;
+    if (ch > maxH) { ch = maxH; cw = Math.round(ch * cr); }
+    ch = Math.round(ch);
+    var gap = Math.round(W * 0.022);
     for (var i = 0; i < n; i++) {
-      var w, h;
+      var k = kids[i], r = ratioOf(k), w, h, x = 0;
       if (i === ci) { w = cw; h = ch; }
       else {
-        var r = ratioOf(kids[i]);
-        w = nw;
-        h = Math.min(maxH, w / r);
+        /* a neighbour is a step under the centre card and keeps its own shape,
+           so the row reads as one card with two beside it, never the reverse */
+        h = Math.round(ch * 0.94);
+        w = Math.round(h * r);
       }
-      kids[i].style.width = Math.round(w) + 'px';
-      kids[i].style.height = Math.round(h) + 'px';
+      k.style.width = w + 'px';
+      k.style.height = h + 'px';
+      var d = i - ci;
+      if (d > n / 2) d -= n;
+      if (d < -n / 2) d += n;
+      if (d !== 0) {
+        var want = cw / 2 + gap + w / 2;   /* inner edge just clear of the centre card */
+        var edge = Math.max(0, W / 2 - w / 2); /* outer edge flush with the gallery edge */
+        x = (d < 0 ? -1 : 1) * Math.round(Math.min(want, edge));
+      }
+      k.style.transform = 'translate(-50%,-50%) translate3d(' + x + 'px,0,0)';
     }
+  }
+
+  /* the arrows live inside the dialog (it is the top layer, so nothing can
+     cover them) and are placed in px just outside its left and right edges, at
+     its mid height: mirrored by construction, so neither can ever be off-screen
+     or hidden behind a card. */
+  function placeArrows(lb) {
+    if (!lb) return;
+    var size = 68, gap = 12, off = -(size + gap);
+    var ar = lb.querySelectorAll('.pf-deck-arrow');
+    for (var i = 0; i < ar.length; i++) {
+      var a = ar[i];
+      a.style.width = size + 'px';
+      a.style.height = size + 'px';
+      a.style.marginTop = (-size / 2) + 'px';
+      if (a.classList.contains('pf-deck-prev')) { a.style.left = off + 'px'; a.style.right = 'auto'; }
+      else { a.style.right = off + 'px'; a.style.left = 'auto'; }
+    }
+  }
+
+  /* The row has to read as one set, so the deck is ordered by aspect ratio:
+     squares sit by squares, rectangles by rectangles, portraits by portraits.
+     Three cards of nearly the same shape are what keeps the visible row even. */
+  function orderByRatio(lb) {
+    if (!deck) return;
+    var kids = [].slice.call(deck.children);
+    if (kids.length < 2) return;
+    var left = kids.length, done = false;
+    function apply() {
+      if (done) return;
+      done = true;
+      kids.sort(function (a, b) { return ratioOf(a) - ratioOf(b); });
+      for (var i = 0; i < kids.length; i++) deck.appendChild(kids[i]);
+      srcs = [].map.call(deck.children, function (c) { return c.firstChild.getAttribute('src'); });
+      if (lb && lb.isConnected) render(lb);
+    }
+    kids.forEach(function (k) {
+      var im = k.firstChild;
+      function fin() { if (--left <= 0) apply(); }
+      if (im.naturalWidth && im.naturalHeight) fin();
+      else { im.addEventListener('load', fin, { once: true }); im.addEventListener('error', fin, { once: true }); }
+    });
   }
 
   function size(media) {
@@ -681,9 +741,8 @@
       media.style.setProperty('--dw', dw + 'px');
       return;
     }
-    var phone = window.matchMedia('(max-width:899px)').matches;
-    var bd = budget(media, phone);
-    fitBoxes(media, bd.maxW, bd.maxH);
+    fitBoxes(media);
+    placeArrows(media.closest('.pf-lightbox'));
   }
 
   function step(d) {
@@ -701,6 +760,7 @@
       if (dd < -n / 2) dd += n;
       kids[i].className = 'pf-deck-card ' + (dd === 0 ? 'pf-deck-c' : dd === 1 ? 'pf-deck-r' : dd === -1 ? 'pf-deck-l' : dd > 1 ? 'pf-deck-fr' : 'pf-deck-fl');
     }
+    if (deck.parentElement && !deck.parentElement.classList.contains('pf-deck-phone')) fitBoxes(deck.parentElement);
     var cnt = deck.parentElement.querySelector('.pf-deck-count');
     if (cnt) cnt.textContent = (idx + 1) + ' / ' + n;
   }
