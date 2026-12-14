@@ -228,3 +228,12 @@ body .pf .pf-nav-talk>*{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){
   body .pf .pf-nav-talk::before{animation:none!important}
 }
+
+/* The cards now share the heading's width, so their labels get less room:
+   a touch smaller, tighter gaps and a little more height keeps every label on
+   two lines instead of three. */
+html body .pf .pf-c2-chips{gap:6px!important}
+html body .pf .pf-c2-chip{height:54px!important;padding-left:8px!important;padding-right:8px!important}
+html body .pf .pf-c2-chip .pf-c2-chip-label{font-size:11.5px!important;line-height:1.25!important}
+html body .pf .pf-c2-chip img{width:17px!important;height:17px!important;flex:0 0 17px!important}
+html body .pf .pf-c2-chip{gap:8px!important}
