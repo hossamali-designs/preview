@@ -467,3 +467,29 @@
   var n = 0;
   var iv = setInterval(function () { if (arm() || ++n > 120) clearInterval(iv); }, 250);
 })();
+
+/* Work carousel: the stage carries a 1.12 scale from main-3.css. The caption is
+   counter-scaled by JS so it keeps the exact left edge and type size it had
+   before the cards grew; the dots are centred, so CSS alone holds them. */
+(function () {
+  var S = 1.12;
+  function fix() {
+    var cav = document.querySelector('#work .pf-cav');
+    if (!cav) return false;
+    var foot = cav.querySelector('.pf-cav-foot');
+    if (!foot || !foot.offsetWidth) return false;
+    var cx = cav.clientWidth / 2;
+    var x = foot.offsetLeft, w = foot.offsetWidth;
+    var t = (x + w / 2 - cx) * (1 / S - 1);
+    foot.style.transformOrigin = '50% 0';
+    foot.style.transform = 'translateX(' + t.toFixed(2) + 'px) scale(' + (1 / S) + ')';
+    return true;
+  }
+  function loop() {
+    if (fix()) return;
+    var n = 0, iv = setInterval(function () { if (fix() || ++n > 120) clearInterval(iv); }, 250);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loop);
+  else loop();
+  window.addEventListener('resize', function () { setTimeout(fix, 120); });
+})();
