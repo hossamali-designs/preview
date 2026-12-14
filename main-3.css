@@ -15,6 +15,7 @@ body:has(.pf-lightbox) .pf-sky { display: none !important; }
 body:has(.pf-lightbox),
 body:has(.pf-lightbox) .pf,
 body:has(.pf-lightbox) .file-card,
+body:has(.pf-lightbox) #root,
 body:has(.pf-lightbox) .pf-lightbox {
   scrollbar-width: none;
   -ms-overflow-style: none;
