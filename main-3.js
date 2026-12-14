@@ -601,6 +601,8 @@
         c.setAttribute('data-copy', String(copy));
         var im = document.createElement('img');
         im.src = src; im.alt = ''; im.loading = 'eager';
+        im.addEventListener('load', soonMeasure);
+        im.addEventListener('error', soonMeasure);
         c.appendChild(im);
         tr.appendChild(c);
       });
@@ -668,7 +670,7 @@
     if (!row || !track || !media) return;
     var W = media.clientWidth, H = media.clientHeight;
     if (!W || !H) return;
-    var maxW = Math.round(W * 0.94), maxH = Math.round(H * 0.96);
+    var maxW = Math.round(W * 0.98), maxH = Math.round(H * 0.98);
     /* One area for the whole album, and it is the largest area every image in
        that album can hold inside the frame: a 16:9 shot comes out wide and
        short, a 4:5 shot narrow and tall, and all of them carry the same weight.
@@ -682,7 +684,7 @@
     }
     if (!isFinite(A) || A <= 0) return;
     for (var j = 0; j < n; j++) {
-      var w = Math.round(Math.sqrt(A * rs[j])), h = Math.round(Math.sqrt(A / rs[j]));
+      var w = Math.round(Math.sqrt(A * rs[j])), h = Math.round(w / rs[j]);
       var gap = Math.round(w * 0.08) + 'px';
       for (var c = 0; c < 3; c++) {
         var k = track.children[c * n + j];
@@ -808,15 +810,49 @@
     if (bgB.style.width !== w) { bgB.style.width = w; bgB.style.height = h; }
   }
 
+  /* The deck fills the screen it is given. Sizes are set in the page's own
+     layout pixels - the artboard is zoomed, so a percentage of the viewport
+     inside it would come out smaller than the screen - and everything in the
+     block (cards, arrows, title, caption) scales off the row's height so the
+     hierarchy stays the same at any size. */
+  function frame(lb) {
+    var z = zoomOf();
+    var W = window.innerWidth / z, H = window.innerHeight / z;
+    var fig = lb.querySelector('.pf-lightbox-figure');
+    var w = Math.round(W * 0.98), h = Math.round(H * 0.98);
+    if (lb.getAttribute('data-gx-w') !== String(w)) {
+      lb.setAttribute('data-gx-w', String(w));
+      /* the dialog's width is set !important in main-3.css, so the inline
+         values have to carry the same weight */
+      lb.style.setProperty('width', w + 'px', 'important');
+      lb.style.setProperty('max-width', w + 'px', 'important');
+      lb.style.setProperty('height', h + 'px', 'important');
+      lb.style.setProperty('max-height', h + 'px', 'important');
+    }
+    if (fig && fig.getAttribute('data-gx-h') !== String(h)) {
+      fig.setAttribute('data-gx-h', String(h));
+      fig.style.setProperty('width', w + 'px', 'important');
+      fig.style.setProperty('max-width', 'none', 'important');
+      fig.style.setProperty('height', h + 'px', 'important');
+      fig.style.setProperty('max-height', 'none', 'important');
+    }
+    var media = row ? row.parentElement : null;
+    var mh = media ? media.clientHeight : 0;
+    if (fig && mh) fig.style.setProperty('--pf-gx-ts', Math.round(mh * 0.05) + 'px');
+    return mh;
+  }
+
   function arrows(lb) {
     if (!lb || !row) return;
     sizeBg();
     var z = zoomOf();
+    var mh = frame(lb);
     var dlg = lb.getBoundingClientRect();
     var media = row.parentElement.getBoundingClientRect();
-    var size = 68, pad = 22;
+    var size = Math.round(mh * 0.14), pad = Math.round(mh * 0.045);
     var midY = (media.top + media.height / 2 - dlg.top) / z;
-    var off = -(size + pad);
+    /* the deck fills the screen now, so the arrows ride just inside the frame */
+    var off = pad;
     var ar = lb.querySelectorAll('.pf-gx-arrow');
     for (var i = 0; i < ar.length; i++) {
       var a = ar[i];
@@ -835,6 +871,18 @@
     if (i !== at) { at = i; paint(); bgTo(srcs[i]); }
     layout();
     arrows(lb);
+  }
+
+  var reMeasure = null;
+  /* an image that had not decoded when the deck was built would otherwise keep
+     the box it was given then, and a box that is not the picture's own shape is
+     exactly what crops it. Every late arrival re-measures the album. */
+  function soonMeasure() {
+    if (reMeasure) clearTimeout(reMeasure);
+    reMeasure = setTimeout(function () {
+      reMeasure = null;
+      if (row && row.isConnected) measure(row.parentElement);
+    }, 80);
   }
 
   function soon(lb) {
