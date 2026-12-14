@@ -493,3 +493,34 @@
   else loop();
   window.addEventListener('resize', function () { setTimeout(fix, 120); });
 })();
+
+/* A refresh should land at the top of the page. Clicking Let's Talk or a nav
+   link writes a hash (#contact), and a reload then kept that hash and jumped
+   back down to that section. On a reload only, drop the hash and go to the top;
+   a link opened with a hash on purpose still lands where it points. */
+(function () {
+  function scroller() {
+    var e = document.querySelector('.pf-hero');
+    while (e && e !== document.body) {
+      var cs = getComputedStyle(e);
+      if (/(auto|scroll)/.test(cs.overflowY) && e.scrollHeight > e.clientHeight + 4) return e;
+      e = e.parentElement;
+    }
+    return null;
+  }
+  function toTop() {
+    var sc = scroller();
+    if (sc) sc.scrollTop = 0;
+    if (window.scrollY) window.scrollTo(0, 0);
+  }
+  try {
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var reload = nav && nav.type === 'reload';
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (reload) {
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      toTop();
+      [60, 200, 600, 1400, 2600].forEach(function (t) { setTimeout(toTop, t); });
+    }
+  } catch (e) {}
+})();
