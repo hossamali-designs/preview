@@ -281,11 +281,27 @@
     }
   }
 
+  /* ---- the Email pill and the "Email me at" line ----
+     A mailto: link opens a blank page on a machine with no mail client set up,
+     which is what happened on his. Send both to Gmail's compose window instead,
+     addressed and ready to type in. */
+  var MAIL = 'https://mail.google.com/mail/?view=cm&fs=1&to=hoossamaly44@gmail.com';
+
+  function useGmail(right) {
+    var links = right.querySelectorAll('a[href^="mailto:"]');
+    for (var i = 0; i < links.length; i++) {
+      links[i].setAttribute('href', MAIL);
+      links[i].setAttribute('target', '_blank');
+      links[i].setAttribute('rel', 'noopener');
+    }
+  }
+
   /* ---- build ---- */
 
   function init(right) {
     wired = right;
     right.setAttribute('data-c3step', '1');
+    useGmail(right);
 
     var nextrow = right.querySelector('.pf-c2-nextrow');
     var next = right.querySelector('.pf-c2-next');
