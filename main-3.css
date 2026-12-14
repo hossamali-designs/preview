@@ -197,3 +197,10 @@ html body .pf .pf-hero .pf-avatar-stage img.pf-avatar-fx.pf-fx-on{
 .pf-c2-pills{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .pf-c2-pills .pf-c2-tile{padding:0 11px;box-sizing:border-box}
 .pf-c2-pills .pf-c2-tile-label{line-height:1.2}
+
+/* ===== Contact left panel: the avatar sat 48px clear of the heading block under
+   it, so it read as a separate object. Bring it down 20; the bulb keeps its own
+   offset from the head and travels with it, and both keep their air from the
+   panel's top edge. ===== */
+body .pf .pf-c2-head{top:65px!important}
+body .pf .pf-c2-bulb{top:36px!important}
