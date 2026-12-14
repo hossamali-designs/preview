@@ -296,6 +296,44 @@
     }
   }
 
+  /* ---- the left column's own grid ----
+     The heading's text edges are the column's edges: the red dash sits right
+     after "HAVE A PROJECT IN MIND?", and the three cards below share the
+     heading's left and right edges. Measured from the live text, so it stays
+     true if the copy or the font changes. */
+  function alignLeftColumn(right) {
+    if (window.innerWidth < 900) return;
+    var panel = right.parentNode;
+    if (!panel || !panel.querySelector) return;
+    var title = panel.querySelector('.pf-c2-title');
+    var chips = panel.querySelector('.pf-c2-chips');
+    var kick = panel.querySelector('.pf-c2-kicker');
+    var rule = panel.querySelector('.pf-c2-rule');
+    if (!panel || !title || !chips) return;
+    var pr = panel.getBoundingClientRect();
+    var sc = pr.width / parseFloat(getComputedStyle(panel).width);
+    if (!sc || !isFinite(sc)) return;
+    var minL = Infinity, maxR = -Infinity;
+    var w = document.createTreeWalker(title, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      if (!n.textContent || !n.textContent.trim()) continue;
+      var rg = document.createRange();
+      rg.selectNodeContents(n);
+      var rr = rg.getBoundingClientRect();
+      if (!rr.width) continue;
+      if (rr.left < minL) minL = rr.left;
+      if (rr.right > maxR) maxR = rr.right;
+    }
+    if (!isFinite(minL) || maxR <= minL) return;
+    chips.style.setProperty('left', ((minL - pr.left) / sc).toFixed(1) + 'px', 'important');
+    chips.style.setProperty('right', 'auto', 'important');
+    chips.style.setProperty('width', ((maxR - minL) / sc).toFixed(1) + 'px', 'important');
+    if (kick && rule) {
+      var kr = kick.getBoundingClientRect();
+      rule.style.setProperty('left', (((kr.right - pr.left) / sc) + 16).toFixed(1) + 'px', 'important');
+    }
+  }
+
   /* ---- build ---- */
 
   function init(right) {
@@ -375,6 +413,13 @@
     }
 
     setStep(right, 1);
+
+    alignLeftColumn(right);
+    setTimeout(function () { alignLeftColumn(right); }, 400);
+    setTimeout(function () { alignLeftColumn(right); }, 1600);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { alignLeftColumn(right); });
+    window.addEventListener('resize', function () { alignLeftColumn(right); });
+
     return true;
   }
 
