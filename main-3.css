@@ -326,12 +326,12 @@ body .pf .pf-deck-card{
   transform:translate(-50%,-50%);
   transform-style:preserve-3d;backface-visibility:hidden;
   transition:width .5s cubic-bezier(.34,1.2,.5,1),height .5s cubic-bezier(.34,1.2,.5,1),
-             transform .62s cubic-bezier(.34,1.4,.5,1),opacity .3s ease;
+             transform .62s cubic-bezier(.34,1.4,.5,1),opacity .46s ease;
   pointer-events:auto;cursor:pointer;
 }
 body .pf .pf-deck-card img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;border-radius:0}
 body .pf .pf-deck-c{opacity:1;z-index:3;cursor:default}
-body .pf .pf-deck-l,body .pf .pf-deck-r{opacity:.74;z-index:2}
+body .pf .pf-deck-l,body .pf .pf-deck-r{opacity:.42;z-index:2}
 body .pf .pf-deck-fl,body .pf .pf-deck-fr{opacity:0;z-index:1}
 @media (prefers-reduced-motion:reduce){
   body .pf .pf-deck-card{transition:opacity .2s linear!important}
