@@ -525,16 +525,29 @@
   } catch (e) {}
 })();
 
-/* Brand gallery, rebuilt from scratch Dec 14 2026 to the carousel reference:
-   one row of equal 4:5 cards, 8% gaps, centred on the viewport and running past
-   both edges so the neighbours are cut by the frame, the brand name above the
-   row and the campaign block below it. The row spills outside the dialog on
-   purpose. On a change the side cards fade out and the incoming card grows in.
-   Nothing from the previous gallery build is reused. */
+/* Brand gallery deck, rebuilt Dec 14 2026 (third pass).
+   One sliding strip: three copies of the album so the active card always has a
+   neighbour on each side, the active card centred, every other card dimmed and
+   never scaled. A card's box is its own picture's shape at the album's one
+   shared area, so a landscape card is wide and short, a portrait one narrow and
+   tall, none of them cropped, none of them shrunk to fit a fixed frame. The deck
+   is never held back while it waits for pictures: it is built and shown at once
+   and a card's box is corrected the moment its picture reports its real size. */
 (function () {
-  var row = null, track = null, srcs = [], at = -1, bgA = null, bgB = null, bgOn = null;
-  var colorCache = {};
-  var lastCi = null, lastOff = 0;
+  var stage = null, track = null, srcs = [], at = -1, n = 0;
+  var cardW = [], cardH = [], gap = 0;
+  var sizes = {}, colors = {};
+  var bgA = null, bgB = null, bgOn = null;
+  var lastOff = null, pinnedFor = '';
+  var COPY = 3;
+
+  function zoom() {
+    var pf = document.querySelector('.pf');
+    var v = pf ? parseFloat(getComputedStyle(pf).zoom) : 1;
+    return (v > 0) ? v : 1;
+  }
+  function vpW() { return Math.round(window.innerWidth / zoom()); }
+  function vpH() { return Math.round(window.innerHeight / zoom()); }
 
   function liveSrc(lb) {
     var i = lb.querySelector('.pf-lightbox-media > img');
@@ -546,27 +559,36 @@
     return !!(al && getComputedStyle(al).display !== 'none' && m && getComputedStyle(m).display === 'none');
   }
 
-  function ratio(el) {
-    var im = el.firstChild;
-    return (im && im.naturalWidth && im.naturalHeight) ? im.naturalWidth / im.naturalHeight : 1.25;
+  /* the ratio of a picture, or 0 while it is still unknown */
+  function ratioOf(src) {
+    var s = sizes[src];
+    return (s && s[0] && s[1]) ? (s[0] / s[1]) : 0;
   }
 
-  function zoomOf() {
-    var pf = document.querySelector('.pf');
-    var z = pf ? parseFloat(getComputedStyle(pf).zoom) : 1;
-    return (z > 0) ? z : 1;
+  function noteSize(src, im) {
+    if (!im || !im.naturalWidth || !im.naturalHeight) return false;
+    var had = sizes[src];
+    if (had && had[0] === im.naturalWidth && had[1] === im.naturalHeight) return false;
+    sizes[src] = [im.naturalWidth, im.naturalHeight];
+    return true;
+  }
+
+  function reset() {
+    stage = null; track = null; at = -1; n = 0;
+    cardW = []; cardH = []; gap = 0;
+    bgA = null; bgB = null; bgOn = null; lastOff = null; pinnedFor = '';
   }
 
   function build(lb) {
-    /* the phone gallery is a different layout and keeps the album it has today */
-    if (onPhone(lb)) { row = null; return; }
+    /* the phone gallery is its own layout and keeps the album it has today */
+    if (onPhone(lb)) { reset(); return; }
     var media = lb.querySelector('.pf-lightbox-media');
     var fig = media && media.closest('.pf-lightbox-figure');
     if (!media || !fig) return;
     srcs = [].map.call(lb.querySelectorAll('.pf-album-img'), function (i) { return i.getAttribute('src'); });
-    if (srcs.length < 2) { row = null; return; }
+    if (!srcs.length) return;
 
-    /* the brand name above the row */
+    /* the brand name above the strip */
     var cap = lb.querySelector('.pf-lightbox-caption');
     var name = cap && cap.querySelector('.pf-lightbox-name');
     var head = lb.querySelector('.pf-gx-head');
@@ -574,45 +596,279 @@
     if (name && name.parentElement !== head) head.appendChild(name);
     if (head.parentElement !== fig) fig.insertBefore(head, media);
 
-    /* the blurred artwork backdrop: two layers that cross-fade */
-    var capEl = lb.querySelector('.pf-lightbox-caption');
-    if (capEl) { capEl.removeAttribute('data-gx-h'); capEl.style.removeProperty('height'); }
+    /* the bloom behind the deck: two layers that cross-fade */
     if (!bgA) {
       bgA = document.createElement('div'); bgA.className = 'pf-gx-bg';
       bgB = document.createElement('div'); bgB.className = 'pf-gx-bg';
       var first = srcs[Math.max(0, srcs.indexOf(liveSrc(lb)))];
-      bgA.style.backgroundImage = glowFor(first);
-      bgB.style.backgroundImage = glowFor(first);
+      bgA.style.backgroundImage = glow(first);
+      bgB.style.backgroundImage = glow(first);
       bgA.classList.add('on');
       bgOn = bgA;
-      fig.insertBefore(bgB, fig.firstChild);
-      fig.insertBefore(bgA, fig.firstChild);
+      lb.insertBefore(bgB, lb.firstChild);
+      lb.insertBefore(bgA, lb.firstChild);
       sizeBg();
     }
 
-    /* one row of equal cards */
-    var r = document.createElement('div');
-    r.className = 'pf-gx-row';
-    var tr = document.createElement('div');
-    tr.className = 'pf-gx-track';
-    for (var copy = 0; copy < 3; copy++) {
-      srcs.forEach(function (src, i) {
-        var c = document.createElement('div');
-        c.className = 'pf-gx-card';
-        c.setAttribute('data-i', String(i));
-        c.setAttribute('data-copy', String(copy));
+    /* one strip of three copies */
+    var old = media.querySelector('.pf-gx-row');
+    if (old) old.parentNode.removeChild(old);
+    var row = document.createElement('div');
+    row.className = 'pf-gx-row';
+    track = document.createElement('div');
+    track.className = 'pf-gx-track';
+    var c, i;
+    for (c = 0; c < COPY; c++) {
+      for (i = 0; i < srcs.length; i++) {
+        var card = document.createElement('div');
+        card.className = 'pf-gx-card';
+        card.setAttribute('data-i', String(i));
+        card.setAttribute('data-c', String(c));
         var im = document.createElement('img');
-        im.src = src; im.alt = ''; im.loading = 'eager';
-        c.appendChild(im);
-        tr.appendChild(c);
-      });
+        im.alt = '';
+        im.__pfEager = 1;
+        im.src = srcs[i];
+        im.loading = 'eager';
+        im.decoding = 'async';
+        card.appendChild(im);
+        track.appendChild(card);
+      }
     }
-    r.appendChild(tr);
-    media.appendChild(r);
-    row = r;
-    track = tr;
+    row.appendChild(track);
+    media.appendChild(row);
+    stage = media;
+    n = srcs.length;
+    at = Math.max(0, srcs.indexOf(liveSrc(lb)));
+    lastOff = null;
 
-    /* arrows, in the dialog, placed in px at the screen edges */
+    /* every picture says its real size as soon as it has one, and the strip is
+       measured again: the deck was already on screen, it only gets its shapes */
+    var ims = track.querySelectorAll('img');
+    for (i = 0; i < ims.length; i++) {
+      (function (im) {
+        var src = im.getAttribute('src');
+        function got() { if (noteSize(src, im)) { measure(); place(); arrows(lb); } }
+        if (im.complete && im.naturalWidth) got();
+        im.addEventListener('load', got);
+      })(ims[i]);
+    }
+    /* a copy that sits off the screen still has to report: ask for it directly */
+    srcs.forEach(function (s) {
+      if (ratioOf(s)) return;
+      var probe = new Image();
+      probe.__pfEager = 1;
+      probe.onload = function () { if (noteSize(s, probe)) { measure(); place(); arrows(lb); } };
+      probe.src = s;
+    });
+
+    row.addEventListener('click', function (e) {
+      var card = e.target.closest && e.target.closest('.pf-gx-card');
+      if (!card || !track) return;
+      var k = +card.getAttribute('data-i');
+      if (k === at) return;
+      var d = k - at;
+      if (d > n / 2) d -= n;
+      if (d < -n / 2) d += n;
+      var nav = lb.querySelector(d > 0 ? '.pf-gallery-nav .pf-next' : '.pf-gallery-nav .pf-prev');
+      if (nav) { for (var s = 0; s < Math.abs(d); s++) nav.click(); }
+      soon(lb);
+    });
+
+    srcs.forEach(avgColor);
+    frame(lb);
+    measure();
+    place();
+    paint();
+    arrows(lb);
+  }
+
+  /* the dialog is the window: exactly the screen, in the artboard's own units,
+     with the brand name and the campaign block pinned and the stage taking what
+     is left, so the block under the strip can never move */
+  function frame(lb) {
+    var W = vpW(), H = vpH();
+    lb.style.setProperty('width', W + 'px', 'important');
+    lb.style.setProperty('max-width', 'none', 'important');
+    lb.style.setProperty('height', H + 'px', 'important');
+    lb.style.setProperty('max-height', 'none', 'important');
+    var fig = lb.querySelector('.pf-lightbox-figure');
+    if (fig) {
+      fig.style.setProperty('width', W + 'px', 'important');
+      fig.style.setProperty('height', H + 'px', 'important');
+      fig.style.setProperty('max-width', 'none', 'important');
+      fig.style.setProperty('max-height', 'none', 'important');
+    }
+    lb.style.setProperty('--pf-gx-ts', Math.round(H * 0.040) + 'px');
+
+    var head = lb.querySelector('.pf-gx-head');
+    var cap = lb.querySelector('.pf-lightbox-caption');
+    var key = W + 'x' + H + ':' + (cap ? cap.textContent.length : 0);
+    if (pinnedFor !== key) {
+      pinnedFor = key;
+      if (head) head.style.removeProperty('height');
+      if (cap) cap.style.removeProperty('height');
+      var z = zoom();
+      if (head) {
+        var hh = Math.ceil(head.getBoundingClientRect().height / z);
+        if (hh > 0) head.style.setProperty('height', hh + 'px', 'important');
+      }
+      if (cap) {
+        var ch = Math.ceil(cap.getBoundingClientRect().height / z);
+        if (ch > 0) cap.style.setProperty('height', ch + 'px', 'important');
+      }
+    }
+  }
+
+  /* one area for the whole album: the largest area every picture in it can hold
+     inside the stage. A wide shot comes out wide and short, a tall one narrow and
+     tall, and all of them carry the same weight. Nothing is clamped afterwards. */
+  function measure() {
+    if (!stage || !track || !n) return;
+    var W = stage.clientWidth, H = stage.clientHeight;
+    if (!W || !H) return;
+    var maxW = Math.round(W * 0.90), maxH = Math.round(H * 0.92);
+    var A = Infinity, rs = [], known = 0, i;
+    for (i = 0; i < n; i++) {
+      var r = ratioOf(srcs[i]);
+      if (r) known++; else r = known ? rs[0] : 0;
+      rs.push(r);
+    }
+    /* nothing measured yet: one card of the stage's own shape until a picture lands */
+    for (i = 0; i < n; i++) { if (!rs[i]) rs[i] = 1.25; }
+    for (i = 0; i < n; i++) A = Math.min(A, maxH * maxH * rs[i], (maxW * maxW) / rs[i]);
+    if (!isFinite(A) || A <= 0) return;
+    gap = Math.round(W * 0.028);
+    for (i = 0; i < n; i++) {
+      cardW[i] = Math.round(Math.sqrt(A * rs[i]));
+      cardH[i] = Math.round(Math.sqrt(A / rs[i]));
+    }
+    var all = track.children;
+    for (i = 0; i < all.length; i++) {
+      var k = i % n, el = all[i];
+      var w = cardW[k] + 'px', h = cardH[k] + 'px';
+      if (el.style.width !== w) el.style.width = w;
+      if (el.style.height !== h) el.style.height = h;
+      el.style.marginRight = gap + 'px';
+    }
+  }
+
+  /* the strip slides as one piece until the active card's middle is the stage's
+     middle; the others only lose brightness, they never change size */
+  function place() {
+    if (!track || !n || at < 0) return;
+    var ci = n + at, off = 0, i;
+    for (i = 0; i < ci; i++) off += (cardW[i % n] || 0) + gap;
+    off += (cardW[at] || 0) / 2;
+    var all = track.children;
+    for (i = 0; i < all.length; i++) {
+      var d = ((i - ci) % n + n) % n;
+      if (d > n / 2) d -= n;
+      var a = Math.abs(d);
+      var op = a === 0 ? '1' : (a === 1 ? '0.5' : (a === 2 ? '0.26' : '0'));
+      if (all[i].style.opacity !== op) all[i].style.opacity = op;
+      all[i].style.zIndex = a === 0 ? '3' : (a === 1 ? '2' : '1');
+    }
+    var t = 'translate3d(' + (-Math.round(off)) + 'px,-50%,0)';
+    if (track.style.transform !== t) track.style.transform = t;
+    if (lastOff !== null && Math.abs(off - lastOff) > 1) glowShift(off - lastOff);
+    lastOff = off;
+  }
+
+  /* the bloom starts where the arriving card is and eases to the middle with the
+     same curve as the strip, so it travels with the artwork */
+  function glowShift(px) {
+    if (!bgOn || !px) return;
+    var dx = Math.round(px * zoom());
+    bgOn.style.setProperty('transition', 'none', 'important');
+    bgOn.style.transform = 'translate3d(' + dx + 'px,0,0)';
+    void bgOn.offsetWidth;
+    bgOn.style.removeProperty('transition');
+    bgOn.style.transform = 'translate3d(0,0,0)';
+  }
+
+  function bgTo(src) {
+    if (!bgA || !bgB || !bgOn) return;
+    var off = (bgOn === bgA) ? bgB : bgA;
+    off.style.backgroundImage = glow(src);
+    off.classList.add('on');
+    bgOn.classList.remove('on');
+    bgOn = off;
+  }
+
+  function glowFor(rgb) {
+    var top = Math.max(rgb[0], rgb[1], rgb[2]) || 1;
+    var k = Math.min(1, 128 / top);
+    rgb = [Math.round(rgb[0] * k), Math.round(rgb[1] * k), Math.round(rgb[2] * k)];
+    var c = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',';
+    return 'radial-gradient(ellipse 50% 50% at 50% 50%,' +
+      c + '.92) 0%,' + c + '.46) 34%,' + c + '.16) 62%,' + c + '0) 88%)';
+  }
+
+  function glow(src) { return glowFor(avgColor(src)); }
+
+  function swatch(im) {
+    var c = document.createElement('canvas');
+    c.width = 8; c.height = 8;
+    var x = c.getContext('2d');
+    x.drawImage(im, 0, 0, 8, 8);
+    var d = x.getImageData(0, 0, 8, 8).data, r = 0, g = 0, b = 0, k = 0;
+    for (var i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; k++; }
+    return [Math.round(r / k), Math.round(g / k), Math.round(b / k)];
+  }
+
+  function avgColor(src) {
+    if (colors[src]) return colors[src];
+    var fallback = [46, 38, 42];
+    var dom = document.querySelector('.pf-gx-card img[src="' + src + '"]');
+    if (dom && dom.naturalWidth) {
+      try { colors[src] = swatch(dom); return colors[src]; } catch (e) {}
+    }
+    var probe = new Image();
+    probe.__pfEager = 1;
+    probe.onload = function () {
+      try {
+        colors[src] = swatch(probe);
+        if (bgOn && srcs[at] === src) bgOn.style.backgroundImage = glow(src);
+      } catch (e) {}
+    };
+    probe.src = src;
+    return fallback;
+  }
+
+  function paint() {
+    if (!n) return;
+    var cnt = document.querySelector('.pf-lightbox-count');
+    if (cnt) cnt.textContent = (at + 1) + ' / ' + n;
+  }
+
+  function sizeBg() {
+    if (!bgA) return;
+    var w = vpW() + 'px', h = vpH() + 'px';
+    if (bgA.style.width !== w) { bgA.style.width = w; bgA.style.height = h; }
+    if (bgB.style.width !== w) { bgB.style.width = w; bgB.style.height = h; }
+  }
+
+  function arrows(lb) {
+    if (!lb || !stage) return;
+    sizeBg();
+    var z = zoom();
+    var sr = stage.getBoundingClientRect(), dr = lb.getBoundingClientRect();
+    var size = Math.round(sr.height * 0.13);
+    var midY = (sr.top + sr.height / 2 - dr.top) / z;
+    var pad = Math.round(vpW() * 0.028);
+    var ar = lb.querySelectorAll('.pf-gx-arrow');
+    for (var i = 0; i < ar.length; i++) {
+      var a = ar[i];
+      a.style.width = size + 'px';
+      a.style.height = size + 'px';
+      a.style.top = Math.round(midY - size / 2) + 'px';
+      if (a.classList.contains('pf-gx-prev')) { a.style.left = pad + 'px'; a.style.right = 'auto'; }
+      else { a.style.right = pad + 'px'; a.style.left = 'auto'; }
+    }
+  }
+
+  function makeArrows(lb) {
+    if (lb.querySelector('.pf-gx-arrow')) return;
     ['prev', 'next'].forEach(function (w) {
       var btn = document.createElement('button');
       btn.type = 'button';
@@ -627,285 +883,29 @@
       });
       lb.appendChild(btn);
     });
-
-    r.addEventListener('click', function (e) {
-      var c = e.target.closest && e.target.closest('.pf-gx-card');
-      if (!c || !row) return;
-      var i = +c.getAttribute('data-i');
-      if (i === at) return;
-      var n = srcs.length, d = i - at;
-      if (d > n / 2) d -= n;
-      if (d < -n / 2) d += n;
-      var nav = lb.querySelector(d > 0 ? '.pf-gallery-nav .pf-next' : '.pf-gallery-nav .pf-prev');
-      if (nav) { for (var k = 0; k < Math.abs(d); k++) nav.click(); }
-      soon(lb);
-    });
-
-    at = Math.max(0, srcs.indexOf(liveSrc(lb)));
-    srcs.forEach(avgColor);
-    /* A box measured before its picture has decoded is the wrong shape, and a
-       wrong shape is what crops or letterboxes a card. The deck stays hidden
-       until every image in the album is ready, then it is measured once. */
-    row.style.visibility = 'hidden';
-    whenReady(lb, function () {
-      row.style.visibility = '';
-      measure(media);
-      order(lb);
-      layout();
-      paint();
-      arrows(lb);
-    });
-  }
-
-  function whenReady(lb, done) {
-    var ims = lb.querySelectorAll('.pf-gx-card img'), left = ims.length, fired = false;
-    function go() { if (!fired && --left <= 0) { fired = true; done(); } }
-    if (!left) { done(); return; }
-    for (var i = 0; i < ims.length; i++) {
-      if (ims[i].complete && ims[i].naturalWidth) go();
-      else { ims[i].addEventListener('load', go); ims[i].addEventListener('error', go); }
-    }
-  }
-
-  /* The album keeps the order React already has: it is the order the counter
-     counts in, it never changes, and no step or wrap can reshuffle it. Cards are
-     never re-sorted, re-keyed or re-ordered after the deck is built. */
-  function order(lb) {
-    if (!row) return;
-    var first = [].slice.call(track.children, 0, srcs.length);
-    srcs = first.map(function (k) { return k.firstChild.getAttribute('src'); });
-    at = Math.max(0, srcs.indexOf(liveSrc(lb)));
-    paint();
-    measure(row.parentElement);
-  }
-
-  /* Every card is its own size: the image's own ratio, fitted once into the
-     box the gallery leaves, and then never touched again. A card keeps that
-     size whatever role it plays, so a step only ever moves transforms - which
-     is also why the motion is identical in every album, whatever the ratios. */
-  function measure(media) {
-    if (!row || !track || !media) return;
-    var W = media.clientWidth, H = media.clientHeight;
-    if (!W || !H) return;
-    var maxW = Math.round(W * 0.94), maxH = Math.round(H * 0.94);
-    /* One area for the whole album, and it is the largest area every image in
-       that album can hold inside the frame: a 16:9 shot comes out wide and
-       short, a 4:5 shot narrow and tall, and all of them carry the same weight.
-       Nothing is ever clamped afterwards, so no card can come out smaller than
-       its neighbours and nothing is ever scaled or cropped. */
-    var n = srcs.length, A = Infinity, rs = [];
-    for (var i = 0; i < n; i++) {
-      var r = ratio(track.children[i]);
-      rs.push(r);
-      A = Math.min(A, maxH * maxH * r, (maxW * maxW) / r);
-    }
-    if (!isFinite(A) || A <= 0) return;
-    for (var j = 0; j < n; j++) {
-      var w = Math.round(Math.sqrt(A * rs[j])), h = Math.round(Math.sqrt(A / rs[j]));
-      var gap = Math.round(w * 0.08) + 'px';
-      for (var c = 0; c < 3; c++) {
-        var k = track.children[c * n + j];
-        if (!k) continue;
-        if (k.style.width !== w + 'px') { k.style.width = w + 'px'; k.style.height = h + 'px'; }
-        k.style.marginRight = gap;
-      }
-    }
-    place();
-  }
-
-  function layout() {
-    if (!row) return;
-    var k0 = track && track.children[0];
-    if (!k0 || !k0.style.width) { measure(row.parentElement); return; }
-    place();
-  }
-
-  function place() {
-    if (!row || !track) return;
-    var n = srcs.length;
-    if (!n) return;
-    var cards = track.children, ci = n + (at < 0 ? 0 : at), off = 0;
-    for (var i = 0; i < cards.length; i++) {
-      var w = parseFloat(cards[i].style.width) || 0;
-      var gap = parseFloat(cards[i].style.marginRight) || 0;
-      if (i < ci) off += w + gap;
-      else if (i === ci) off += w / 2;
-      /* brightness only: a card keeps its own box and is never scaled */
-      var d = ((i - ci) % n + n) % n;
-      if (d > n / 2) d -= n;
-      var a = Math.abs(d);
-      var op = a === 0 ? 1 : (a === 1 ? 0.55 : (a === 2 ? 0.28 : 0));
-      if (cards[i].style.opacity !== String(op)) cards[i].style.opacity = String(op);
-      cards[i].style.zIndex = a === 0 ? '3' : (a === 1 ? '2' : '1');
-    }
-    var t = 'translate3d(' + (-Math.round(off)) + 'px,-50%,0)';
-    if (track.style.transform !== t) track.style.transform = t;
-    if (lastCi !== ci) {
-      if (lastCi !== null) glowShift(off - lastOff);
-      lastCi = ci;
-    }
-    lastOff = off;
-  }
-
-  /* The bloom starts where the arriving card is and eases to the middle with the
-     same curve as the strip, so it travels with the artwork rather than sitting
-     still under it. */
-  function glowShift(px) {
-    if (!bgOn || !px) return;
-    var z = zoomOf(), dx = Math.round(px / z);
-    /* the layer's transition is set !important in main-3.css, so the start
-       position has to be pinned with an !important override and then released */
-    bgOn.style.setProperty('transition', 'none', 'important');
-    bgOn.style.transform = 'translate3d(' + dx + 'px,0,0)';
-    void bgOn.offsetWidth;
-    bgOn.style.removeProperty('transition');
-    bgOn.style.transform = 'translate3d(0,0,0)';
-  }
-
-  /* the backdrop follows the active image, fading from the old one to the new
-     with the same timing as the cards */
-  function bgTo(src) {
-    if (!bgA || !bgB || !bgOn) return;
-    var off = (bgOn === bgA) ? bgB : bgA;
-    off.style.backgroundImage = glowFor(src);
-    off.classList.add('on');
-    bgOn.classList.remove('on');
-    bgOn = off;
-  }
-
-  /* a soft bloom of the artwork's own colour, not a blurred copy of the image */
-  function glowFor(src) {
-    var rgb = avgColor(src), top = Math.max(rgb[0], rgb[1], rgb[2]) || 1;
-    var k = Math.min(1, 128 / top);
-    rgb = [Math.round(rgb[0] * k), Math.round(rgb[1] * k), Math.round(rgb[2] * k)];
-    var c = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',';
-    return 'radial-gradient(ellipse 50% 50% at 50% 50%,' +
-      c + '.92) 0%,' + c + '.46) 34%,' + c + '.16) 62%,' + c + '0) 88%)';
-  }
-
-  function swatch(im) {
-    var c = document.createElement('canvas');
-    c.width = 8; c.height = 8;
-    var x = c.getContext('2d');
-    x.drawImage(im, 0, 0, 8, 8);
-    var d = x.getImageData(0, 0, 8, 8).data, r = 0, g = 0, b = 0, k = 0;
-    for (var i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; k++; }
-    return [Math.round(r / k), Math.round(g / k), Math.round(b / k)];
-  }
-
-  function avgColor(src) {
-    if (colorCache[src]) return colorCache[src];
-    var fallback = [46, 38, 42];
-    var dom = document.querySelector('.pf-gx-card img[src="' + src + '"]');
-    if (dom && dom.naturalWidth) {
-      try { colorCache[src] = swatch(dom); return colorCache[src]; } catch (e) {}
-    }
-    /* not decoded yet: read it off-screen, then recolour the live layer */
-    var probe = new Image();
-    probe.onload = function () {
-      try {
-        colorCache[src] = swatch(probe);
-        if (bgOn && srcs[at] === src) bgOn.style.backgroundImage = glowFor(src);
-      } catch (e) {}
-    };
-    probe.src = src;
-    return fallback;
-  }
-
-  function paint() {
-    if (!row) return;
-    var cnt = document.querySelector('.pf-lightbox-count');
-    if (cnt) cnt.textContent = (at + 1) + ' / ' + srcs.length;
-  }
-
-  /* the arrows sit at the screen edges, level with the middle of the row */
-  function sizeBg() {
-    if (!bgA) return;
-    var z = zoomOf();
-    var w = Math.ceil(window.innerWidth / z) + 'px', h = Math.ceil(window.innerHeight / z) + 'px';
-    if (bgA.style.width !== w) { bgA.style.width = w; bgA.style.height = h; }
-    if (bgB.style.width !== w) { bgB.style.width = w; bgB.style.height = h; }
-  }
-
-  function frame(lb) {
-    var z = zoomOf();
-    var W = window.innerWidth / z, H = window.innerHeight / z;
-    var fig = lb.querySelector('.pf-lightbox-figure');
-    var w = Math.round(W * 0.98), h = Math.round(H * 0.98);
-    if (lb.getAttribute('data-gx-w') !== String(w)) {
-      lb.setAttribute('data-gx-w', String(w));
-      lb.style.setProperty('width', w + 'px', 'important');
-      lb.style.setProperty('max-width', w + 'px', 'important');
-      lb.style.setProperty('height', h + 'px', 'important');
-      lb.style.setProperty('max-height', h + 'px', 'important');
-    }
-    if (fig && fig.getAttribute('data-gx-h') !== String(h)) {
-      fig.setAttribute('data-gx-h', String(h));
-      fig.style.setProperty('width', w + 'px', 'important');
-      fig.style.setProperty('max-width', 'none', 'important');
-      fig.style.setProperty('height', h + 'px', 'important');
-      fig.style.setProperty('max-height', 'none', 'important');
-    }
-    var media = row ? row.parentElement : null;
-    var mh = media ? media.clientHeight : 0;
-    if (fig && mh) fig.style.setProperty('--pf-gx-ts', Math.round(mh * 0.05) + 'px');
-    var cap = lb.querySelector('.pf-lightbox-caption');
-    if (cap && !cap.getAttribute('data-gx-h')) {
-      var ch = Math.ceil(cap.getBoundingClientRect().height / z);
-      if (ch > 0) { cap.style.setProperty('height', ch + 'px', 'important'); cap.setAttribute('data-gx-h', String(ch)); }
-    }
-    return mh;
-  }
-
-  function arrows(lb) {
-    if (!lb || !row) return;
-    sizeBg();
-    var z = zoomOf();
-    var mh = frame(lb);
-    var dlg = lb.getBoundingClientRect();
-    var media = row.parentElement.getBoundingClientRect();
-    var size = Math.round(mh * 0.14), pad = Math.round(mh * 0.045);
-    var midY = (media.top + media.height / 2 - dlg.top) / z;
-    var off = pad;
-    var ar = lb.querySelectorAll('.pf-gx-arrow');
-    for (var i = 0; i < ar.length; i++) {
-      var a = ar[i];
-      a.style.width = size + 'px';
-      a.style.height = size + 'px';
-      a.style.top = Math.round(midY - size / 2) + 'px';
-      if (a.classList.contains('pf-gx-prev')) { a.style.left = off + 'px'; a.style.right = 'auto'; }
-      else { a.style.right = off + 'px'; a.style.left = 'auto'; }
-    }
   }
 
   function sync(lb) {
-    if (!row || !row.isConnected) return;
+    if (!track || !track.isConnected || !n) return;
     var i = srcs.indexOf(liveSrc(lb));
     if (i < 0) i = 0;
-    if (i !== at) { at = i; paint(); bgTo(srcs[i]); }
-    layout();
-    arrows(lb);
+    if (i !== at) { at = i; paint(); bgTo(srcs[i]); place(); arrows(lb); }
   }
 
   function soon(lb) {
     setTimeout(function () {
       var l2 = document.querySelector('.pf-lightbox');
-      if (l2 && row && row.isConnected) sync(l2);
+      if (l2 && track && track.isConnected) sync(l2);
     }, 30);
   }
 
   function tick() {
     var lb = document.querySelector('.pf-lightbox');
-    /* the dialog can still be in the page after it closes: only the open one,
-       and only the deck built inside it, counts */
-    if (!lb || !lb.open) {
-      if (row) { row = null; track = null; at = -1; bgA = null; bgB = null; bgOn = null; lastCi = null; lastOff = 0; }
-      return;
-    }
-    if (!row || !row.isConnected || !lb.contains(row)) {
-      row = null; track = null; bgA = null; bgB = null; bgOn = null; lastCi = null; lastOff = 0;
-      if (lb.querySelector('.pf-album-img')) build(lb);
-      if (!row) return;
+    if (!lb || !lb.open) { if (stage) reset(); return; }
+    if (!track || !track.isConnected || !lb.contains(track)) {
+      reset();
+      if (lb.querySelector('.pf-album-img')) { build(lb); makeArrows(lb); }
+      if (!track) return;
     }
     sync(lb);
   }
@@ -913,8 +913,11 @@
   setInterval(tick, 120);
   window.addEventListener('resize', function () {
     var lb = document.querySelector('.pf-lightbox');
-    if (!lb) return;
-    if (row) measure(row.parentElement);
+    if (!lb || !track) return;
+    frame(lb);
+    measure();
+    place();
+    arrows(lb);
     sync(lb);
   });
 })();
