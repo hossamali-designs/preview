@@ -629,11 +629,11 @@
     var cap = fig ? fig.querySelector('.pf-lightbox-caption') : null;
     var capH = cap ? Math.ceil(cap.getBoundingClientRect().height) : 0;
     var figH = fig ? fig.clientHeight : media.clientHeight + capH;
-    var availH = Math.max(120, figH - capH - 10);
+    var availH = Math.max(120, figH - capH - 10 - 38);
     var mw = media.clientWidth;
     return {
-      maxW: Math.round(mw * (phone ? 0.82 : 0.72)),
-      maxH: Math.round(availH * 0.97)
+      maxW: Math.round(mw * (phone ? 0.92 : 0.96)),
+      maxH: Math.round(availH * 0.99)
     };
   }
 
@@ -650,18 +650,9 @@
     }
   }
 
-  function placeArrows(media) {
-    var r = media.getBoundingClientRect();
-    var y = Math.round(r.top + r.height / 2);
-    var lb = media.closest('.pf-lightbox');
-    if (!lb) return;
-    [].forEach.call(lb.querySelectorAll('.pf-deck-arrow'), function (a) { a.style.top = y + 'px'; });
-  }
-
   function size(media) {
     var mw = media.clientWidth, mh = media.clientHeight;
     if (!mw) return;
-    placeArrows(media);
     if (media.classList.contains('pf-deck-phone')) {
       var dlg = media.closest('.pf-lightbox');
       var scale = dlg && dlg.offsetWidth ? dlg.getBoundingClientRect().width / dlg.offsetWidth : 1;
