@@ -17,7 +17,7 @@
   var TITLES = {
     1: ['What do you need?', 'Choose one or more to get started.'],
     2: ['Tell me about it', 'A sentence or two is plenty to start.'],
-    3: ['When do you need it?', 'A start and a deadline help me plan the work.'],
+    3: ['When do you need it?', 'Pick the window that fits best.'],
     4: ['How do I reach you?', 'So the proposal reaches the right inbox.'],
     done: ['Your brief is ready.', "WhatsApp opened in a new tab. Press send there and I'll take it from there."]
   };
