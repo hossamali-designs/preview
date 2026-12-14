@@ -391,3 +391,30 @@
     else if (++n > 80) clearInterval(iv);
   }, 250);
 })();
+
+/* The contact panel's lightbulb springs out of the avatar's head once, when the
+   panel first comes into view - the same pop the hero mark uses. */
+(function () {
+  function arm() {
+    var bulb = document.querySelector('.pf-c2-bulb');
+    if (!bulb) return false;
+    if (bulb.getAttribute('data-c3-armed') === '1') return true;
+    bulb.setAttribute('data-c3-armed', '1');
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      bulb.classList.add('pf-c3-in');
+      return true;
+    }
+    if (!window.IntersectionObserver) { bulb.classList.add('pf-c3-in'); return true; }
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) { bulb.classList.add('pf-c3-in'); io.disconnect(); }
+      }
+    }, { threshold: 0.25 });
+    io.observe(bulb);
+    return true;
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm);
+  else arm();
+  var n = 0;
+  var iv = setInterval(function () { if (arm() || ++n > 120) clearInterval(iv); }, 250);
+})();
