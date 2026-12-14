@@ -254,3 +254,57 @@ body .pf .pf-work-stage .pf-cav-dots{transform:scale(calc(1 / 1.12));transform-o
 body .pf > #work .pf-work-stage .pf-cav-btn{transform:scale(calc(1 / 1.12))}
 body .pf > #work .pf-work-stage .pf-cav-btn.pf-cav-prev{left:calc(50% + (40px - 50%) / 1.12)!important;right:auto!important}
 body .pf > #work .pf-work-stage .pf-cav-btn.pf-cav-next{right:calc(50% + (40px - 50%) / 1.12)!important;left:auto!important}
+
+/* ===== Dash-to-label gap, Dec 14 2026. The red dash sat 14px (and 20px in the
+   process section) from its label in the flex labels, and only ~7px in About,
+   where the dash and the word are two pseudos on the same box. One gap of 11px
+   for every dash that touches its label. The Contact kicker is a different
+   case (he asked for it tight), so it is left alone. ===== */
+html body .pf .file-group-label.file-group-label.file-group-label.file-group-label{column-gap:11px!important}
+html body .pf .pf-subhead.pf-subhead.pf-subhead.pf-subhead{column-gap:11px!important}
+html body .pf>section:has(.pf-about-grid) .pf-about::before{
+  left:calc(30px / var(--pfz) + 11px)!important;
+}
+
+/* ===== Top bar, Dec 14 2026 (second pass): a real step up for Let's Talk and a
+   glow that reads at a glance. The button is absolutely placed in the bar, so
+   nothing around it moves. ===== */
+html body .pf .pf-nav .pf-nav-cv.pf-nav-talk{
+  height:56px!important;min-height:56px!important;
+  padding:0 26px!important;gap:10px!important;
+  font-size:clamp(17px,calc(20px / var(--pfz)),26px)!important;
+}
+html body .pf .pf-nav .pf-nav-talk svg{width:18px!important;height:18px!important}
+/* the ring: a wider, brighter arc */
+body .pf .pf-nav-talk::before{
+  padding:4px!important;
+  background:conic-gradient(from var(--pf-nav-ang),
+    rgba(255,45,63,0) 0deg, rgba(255,45,63,0) 206deg,
+    rgba(255,45,63,.9) 282deg, #ff5563 334deg, #ffa3aa 349deg,
+    rgba(255,45,63,0) 360deg)!important;
+}
+/* and a soft bloom outside it, so the arc is visible from a step back */
+body .pf .pf-nav-talk::after{
+  content:"";position:absolute;inset:-6px;border-radius:inherit;box-sizing:border-box;padding:7px;
+  background:conic-gradient(from var(--pf-nav-ang),
+    rgba(255,45,63,0) 0deg, rgba(255,45,63,0) 210deg,
+    rgba(255,45,63,.95) 288deg, #ff5b68 336deg, rgba(255,45,63,0) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  filter:blur(9px);opacity:1;
+  animation:pf-nav-glow 9s linear infinite;
+  pointer-events:none;z-index:0;
+}
+@media (prefers-reduced-motion:reduce){
+  body .pf .pf-nav-talk::after{animation:none!important}
+}
+
+/* ===== Hero title, Dec 14 2026: the lockup goes up one step (113 -> 121,
+   line-height 118 -> 126, tracking scaled with it). Line breaks, the roman and
+   italic mix and the eyebrow above and paragraph below are untouched. ===== */
+html body .pf .pf-hero .pf-qa.pf-qa .pf-display,
+html body .pf .pf-hero .pf-qa.pf-qa .pf-display *{
+  font-size:121px!important;line-height:126px!important;letter-spacing:-2.43px!important;
+}
