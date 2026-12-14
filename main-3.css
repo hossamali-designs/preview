@@ -27,3 +27,7 @@ body:has(.pf-lightbox) .pf-lightbox {
   overscroll-behavior: contain;
   max-height: 96vh;
 }
+
+/* Stat labels under the numbers were too dim to read. Same size, same
+   letterspacing, full white instead of 62% opacity. */
+.pf-statlabel { opacity: 1 !important; color: #fff !important; }
