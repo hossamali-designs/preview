@@ -329,8 +329,24 @@ body .pf .pf-lightbox-figure{
   display:flex!important;flex-direction:column!important;
   width:100%!important;max-width:none!important;
   max-height:calc(100vh - 32px)!important;overflow:visible!important;
+  position:relative!important;background:#0b0b0d!important;
 }
 body .pf .pf-gallery-top{top:2px!important;right:2px!important;left:auto!important}
+
+/* the deck's own backdrop: a blown-up, heavily blurred copy of the active
+   artwork, dimmed, sitting under the cards. It cross-fades with the same timing
+   as the cards. The page behind the dialog is kept out of it entirely. */
+body:has(.pf-lightbox) .pf-dialog.pf-lightbox::backdrop{background:#0a0a0c!important;backdrop-filter:none!important}
+body .pf .pf-gx-bg{
+  position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+  background-position:center!important;background-size:cover!important;
+  filter:blur(46px) saturate(1.08)!important;
+  transform:scale(1.16)!important;opacity:0!important;
+  transition:opacity .5s ease!important;
+}
+body .pf .pf-gx-bg.on{opacity:.55!important}
+body .pf .pf-gx-head{position:relative!important;z-index:2!important}
+
 
 
 /* the brand name sits above the row, like the reference */
