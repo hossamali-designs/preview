@@ -237,3 +237,20 @@ html body .pf .pf-c2-chip{height:54px!important;padding-left:8px!important;paddi
 html body .pf .pf-c2-chip .pf-c2-chip-label{font-size:11.5px!important;line-height:1.25!important}
 html body .pf .pf-c2-chip img{width:17px!important;height:17px!important;flex:0 0 17px!important}
 html body .pf .pf-c2-chip{gap:8px!important}
+
+/* ===== Work section, Dec 14 2026: the filter row is gone and the cards take
+   the room it used. ===== */
+body .pf .pf-work-filters{display:none!important}
+
+/* the carousel starts where the pills were, and its stage grows with the cards */
+body .pf .pf-work-stage{margin-top:-30px!important}
+body .pf .pf-work-stage .pf-cav{transform:scale(1.12);transform-origin:50% 0}
+body .pf .pf-work-stage .pf-cav-dots{transform:scale(calc(1 / 1.12));transform-origin:50% 0}
+/* with the pill row gone the stage rises on its own; this takes it the last
+   18px so its top sits exactly where the pill row began (255 at 1920) */
+@media (min-width:1500px){body .pf>#work .pf-reveal:has(>.pf-work-stage){margin-top:12px!important}}
+/* the arrows ride with the enlarged stage but stay inside the frame and keep
+   their own size: inside a 1.12 scale a 40px inset is written as 139px */
+body .pf > #work .pf-work-stage .pf-cav-btn{transform:scale(calc(1 / 1.12))}
+body .pf > #work .pf-work-stage .pf-cav-btn.pf-cav-prev{left:calc(50% + (40px - 50%) / 1.12)!important;right:auto!important}
+body .pf > #work .pf-work-stage .pf-cav-btn.pf-cav-next{right:calc(50% + (40px - 50%) / 1.12)!important;left:auto!important}
