@@ -22,11 +22,12 @@
     done: ['Your brief is ready.', "WhatsApp opened in a new tab. Press send there and I'll take it from there."]
   };
 
+  var TIMELINES = ['ASAP', 'Within 2-4 weeks', 'Within 1-3 months', 'Flexible'];
+
   var ERR = {
     pick: 'Pick at least one thing you need.',
     details: 'Tell me a little about your project (a sentence or two is enough).',
-    dates: 'Pick a start date and a deadline.',
-    order: 'The deadline cannot come before the start.',
+    timeline: 'Pick the timeline that fits best.',
     name: 'Your name helps me say hi properly.',
     email: 'That email does not look right. Mind checking it?',
     phone: 'A phone number helps me reach you quickly.'
@@ -41,15 +42,12 @@
          '<label class="pf-c2-flabel" for="pf-c3-budget">Budget <span>optional</span></label>' +
          '<input id="pf-c3-budget" class="pf-c2-field" type="text" autocomplete="off" placeholder="A range is fine">' +
        '</div>',
-    3: '<div class="pf-c2-row">' +
-         '<div class="pf-c2-col">' +
-           '<label class="pf-c2-flabel" for="pf-c3-start">Start</label>' +
-           '<input id="pf-c3-start" class="pf-c2-field" type="date">' +
-         '</div>' +
-         '<div class="pf-c2-col">' +
-           '<label class="pf-c2-flabel" for="pf-c3-deadline">Deadline</label>' +
-           '<input id="pf-c3-deadline" class="pf-c2-field" type="date">' +
-         '</div>' +
+    3: '<div class="pf-c2-pills">' +
+         TIMELINES.map(function (x) {
+           return '<button class="pf-c2-tile" type="button" data-c3-val="' + x + '">' +
+             '<span class="pf-c2-tile-label">' + x + '</span>' +
+             '<span class="pf-c2-tick">\u2713</span></button>';
+         }).join('') +
        '</div>',
     4: '<div class="pf-c2-row">' +
          '<div class="pf-c2-col">' +
@@ -114,18 +112,14 @@
 
   function chosenTypes() {
     var out = [];
-    var labels = document.querySelectorAll('.pf-c2-tile.is-on .pf-c2-tile-label');
+    var labels = document.querySelectorAll('.pf-c2-tiles .pf-c2-tile.is-on .pf-c2-tile-label');
     for (var i = 0; i < labels.length; i++) out.push(labels[i].textContent.trim());
     return out;
   }
 
-  function fmtDate(v) {
-    if (!v) return '';
-    var p = String(v).split('-');
-    if (p.length !== 3) return v;
-    var d = parseInt(p[2], 10), m = parseInt(p[1], 10) - 1, y = p[0];
-    if (isNaN(d) || isNaN(m) || m < 0 || m > 11) return v;
-    return d + ' ' + MONTHS[m] + ' ' + y;
+  function chosenTimeline() {
+    var on = document.querySelector('.pf-c2-pills .pf-c2-tile.is-on .pf-c2-tile-label');
+    return on ? on.textContent.trim() : '';
   }
 
   /* ---- validation: Next always answers, it just does not move on ---- */
@@ -138,14 +132,7 @@
       if (value('pf-c3-details').trim().length < 10) return { msg: ERR.details, ids: ['pf-c3-details'] };
     }
     if (n === 3) {
-      var s = value('pf-c3-start'), d = value('pf-c3-deadline');
-      if (!s || !d) {
-        var ids = [];
-        if (!s) ids.push('pf-c3-start');
-        if (!d) ids.push('pf-c3-deadline');
-        return { msg: ERR.dates, ids: ids };
-      }
-      if (d < s) return { msg: ERR.order, ids: ['pf-c3-deadline'] };
+      if (!chosenTimeline()) return { msg: ERR.timeline };
     }
     if (n === 4) {
       if (value('pf-c3-name').trim().length < 2) return { msg: ERR.name, ids: ['pf-c3-name'] };
@@ -189,7 +176,7 @@
       value('pf-c3-details').trim(),
       '',
       'Budget: ' + (value('pf-c3-budget').trim() || 'Not specified'),
-      'Timeline: starting ' + fmtDate(value('pf-c3-start')) + ', deadline ' + fmtDate(value('pf-c3-deadline')),
+      'Timeline: ' + chosenTimeline(),
       '',
       'Name: ' + value('pf-c3-name').trim(),
       'Email: ' + value('pf-c3-email').trim(),
@@ -205,7 +192,7 @@
     if (!box) return;
     var rows = [
       ['Need', chosenTypes().join(', ')],
-      ['Timeline', fmtDate(value('pf-c3-start')) + ' to ' + fmtDate(value('pf-c3-deadline'))],
+      ['Timeline', chosenTimeline()],
       ['From', value('pf-c3-name').trim() + ' \u00b7 ' + value('pf-c3-email').trim() + ' \u00b7 ' + value('pf-c3-phone').trim() +
         (value('pf-c3-company').trim() ? ' \u00b7 ' + value('pf-c3-company').trim() : '')]
     ];
@@ -358,6 +345,17 @@
       fields[i].addEventListener('input', function () {
         this.classList.remove('is-invalid');
         var e = right.querySelector('.pf-c2-error.is-on');
+        if (e) { e.classList.remove('is-on'); e.textContent = ''; }
+      });
+    }
+
+    var pills = right.querySelectorAll('.pf-c2-pills .pf-c2-tile');
+    for (var q = 0; q < pills.length; q++) {
+      pills[q].addEventListener('click', function () {
+        var all = right.querySelectorAll('.pf-c2-pills .pf-c2-tile');
+        for (var r = 0; r < all.length; r++) all[r].classList.remove('is-on');
+        this.classList.add('is-on');
+        var e = right.querySelector('.pf-c2-body[data-c3="3"] .pf-c2-error');
         if (e) { e.classList.remove('is-on'); e.textContent = ''; }
       });
     }
