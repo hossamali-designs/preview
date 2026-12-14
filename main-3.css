@@ -127,3 +127,66 @@ img[src*="linkedin.svg"] {
   color:rgba(255,255,255,.4);font-weight:600;padding-top:3px;
 }
 .pf-c2-sumrow p{margin:0;min-width:0;overflow-wrap:anywhere}
+
+/* ===== Hero avatar: the bulb and the question mark, Dec 14 2026.
+   On the original site the mark springs out of the head: from scale(.3) ten
+   pixels down, out to full size on cubic-bezier(.34,1.56,.64,1) over 400ms with
+   the fade over 220ms. The preview had killed that transition outright and had
+   grown the two glyphs to different sizes in different corners, so switching
+   poses moved the mark. Here both share one box at the avatar's north-east, one
+   size, one origin, and the original's timing. ===== */
+html body .pf .pf-hero .pf-avatar-stage img.pf-avatar-fx{
+  position:absolute!important;
+  left:auto!important;right:6%!important;
+  top:-6%!important;bottom:auto!important;
+  width:auto!important;height:63%!important;
+  max-width:none!important;max-height:none!important;
+  object-fit:contain!important;object-position:right top!important;
+  translate:none!important;
+  transform-origin:50% 41%!important;
+  opacity:0!important;
+  transform:scale(.3) translateY(10px)!important;
+  transition:opacity .22s ease,transform .4s cubic-bezier(.34,1.56,.64,1)!important;
+  animation:none!important;
+  will-change:opacity,transform;
+}
+/* the question mark is a tightly trimmed canvas, so it takes the same visible
+   height from a much smaller box and grows from its own bottom edge */
+html body .pf .pf-hero .pf-avatar-stage img.pf-avatar-fx.pf-fx-mark{
+  height:25%!important;
+  transform-origin:50% 100%!important;
+}
+html body .pf .pf-hero .pf-avatar-stage img.pf-avatar-fx.pf-fx-on{
+  opacity:1!important;
+  transform:scale(1) translateY(0)!important;
+}
+
+/* ===== Contact panel: the lightbulb above the idea avatar gets the same pop,
+   then hands over to the float the section already had. ===== */
+@keyframes pf-c3-pop{from{transform:scale(.3) translateY(10px)}to{transform:scale(1) translateY(0)}}
+@keyframes pf-c3-fade{from{opacity:0}to{opacity:1}}
+
+body .pf .pf-c2-bulb{
+  transform-origin:50% 90%!important;
+  opacity:0;
+  transform:scale(.3) translateY(10px);
+}
+body .pf .pf-c2-bulb.pf-c3-in{
+  opacity:1!important;
+  animation:pf-c3-fade .22s ease both,pf-c3-pop .4s cubic-bezier(.34,1.56,.64,1) both,pf-float 6s ease-in-out .7s infinite!important;
+}
+
+@media (prefers-reduced-motion:reduce){
+  html body .pf .pf-hero .pf-avatar-stage img.pf-avatar-fx,
+  /* the question mark is a tightly trimmed canvas, so it takes the same visible
+   height from a much smaller box and grows from its own bottom edge */
+html body .pf .pf-hero .pf-avatar-stage img.pf-avatar-fx.pf-fx-mark{
+  height:25%!important;
+  transform-origin:50% 100%!important;
+}
+html body .pf .pf-hero .pf-avatar-stage img.pf-avatar-fx.pf-fx-on{
+    transition:none!important;
+  }
+  body .pf .pf-c2-bulb{opacity:1;transform:none}
+  body .pf .pf-c2-bulb.pf-c3-in{animation:none!important}
+}
