@@ -204,3 +204,27 @@ html body .pf .pf-hero .pf-avatar-stage img.pf-avatar-fx.pf-fx-on{
    panel's top edge. ===== */
 body .pf .pf-c2-head{top:65px!important}
 body .pf .pf-c2-bulb{top:36px!important}
+
+/* ===== Top bar, Dec 14 2026: bigger links, a bigger Let's Talk, and a slow
+   highlight travelling round that button's own frame. ===== */
+html body .pf .pf-nav .pf-nav-link{font-size:clamp(15.5px,calc(19px / var(--pfz)),25px)!important}
+html body .pf .pf-nav .pf-nav-talk{font-size:clamp(15px,calc(16.5px / var(--pfz)),21px)!important}
+html body .pf .pf-nav .pf-nav-talk svg{width:15px!important;height:15px!important}
+
+@property --pf-nav-ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+body .pf .pf-nav-talk{isolation:isolate}
+body .pf .pf-nav-talk::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;box-sizing:border-box;padding:1.5px;
+  background:conic-gradient(from var(--pf-nav-ang),
+    rgba(255,45,63,0) 0deg, rgba(255,45,63,0) 286deg,
+    rgba(255,45,63,.55) 322deg, #ff5b68 348deg, rgba(255,45,63,0) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:pf-nav-glow 9s linear infinite;
+  pointer-events:none;z-index:0;
+}
+body .pf .pf-nav-talk>*{position:relative;z-index:1}
+@keyframes pf-nav-glow{to{--pf-nav-ang:360deg}}
+@media (prefers-reduced-motion:reduce){
+  body .pf .pf-nav-talk::before{animation:none!important}
+}
