@@ -629,7 +629,7 @@
     var cap = fig ? fig.querySelector('.pf-lightbox-caption') : null;
     var capH = cap ? Math.ceil(cap.getBoundingClientRect().height) : 0;
     var figH = fig ? fig.clientHeight : media.clientHeight + capH;
-    var availH = Math.max(120, figH - capH - 10 - 38);
+    var availH = Math.max(120, figH - capH - 10 - 12);
     var mw = media.clientWidth;
     return {
       maxW: Math.round(mw * (phone ? 0.92 : 0.96)),
@@ -637,14 +637,31 @@
     };
   }
 
+  function ratioOf(el) {
+    var im = el && el.firstChild;
+    return (im && im.naturalWidth && im.naturalHeight) ? im.naturalWidth / im.naturalHeight : 1.5;
+  }
+
   function fitBoxes(media, maxW, maxH) {
     if (!deck) return;
-    var kids = deck.children;
-    for (var i = 0; i < kids.length; i++) {
-      var im = kids[i].firstChild;
-      var r = (im && im.naturalWidth && im.naturalHeight) ? im.naturalWidth / im.naturalHeight : 1.5;
-      var w = maxW, h = w / r;
-      if (h > maxH) { h = maxH; w = h * r; }
+    var kids = deck.children, n = kids.length;
+    if (!n) return;
+    var ci = idx < 0 ? 0 : idx;
+    /* the centre card takes its own ratio inside the region */
+    var cr = ratioOf(kids[ci]);
+    var cw = maxW, ch = cw / cr;
+    if (ch > maxH) { ch = maxH; cw = ch * cr; }
+    /* the neighbours share one width taken from the centre card, so the stack
+       reads even on both sides whatever their own ratios are */
+    var nw = Math.round(cw * 0.86);
+    for (var i = 0; i < n; i++) {
+      var w, h;
+      if (i === ci) { w = cw; h = ch; }
+      else {
+        var r = ratioOf(kids[i]);
+        w = nw;
+        h = Math.min(maxH, w / r);
+      }
       kids[i].style.width = Math.round(w) + 'px';
       kids[i].style.height = Math.round(h) + 'px';
     }
@@ -690,8 +707,6 @@
 
   function render(lb) {
     if (!deck || !deck.isConnected) return;
-    var m = deck.parentElement;
-    if (m) { var bd2 = budget(m, false); fitBoxes(m, bd2.maxW, bd2.maxH); }
     var cur = liveSrc(lb), n = srcs.length;
     var ni = srcs.indexOf(cur);
     if (ni < 0) ni = 0;
