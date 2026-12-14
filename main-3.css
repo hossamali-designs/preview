@@ -372,7 +372,7 @@ body .pf .pf-deck-arrow.pf-deck-next{right:9vw;left:auto}
 
 /* info block under the deck: name as a section heading, then tags, campaign
    line and credits, with the counter kept with it. */
-body .pf .pf-lightbox-figure{display:flex!important;flex-direction:column!important;max-height:calc(100vh - 116px)!important;overflow:hidden!important}
+body .pf .pf-lightbox-figure{display:flex!important;flex-direction:column!important;max-height:calc(100vh - 74px)!important;overflow:hidden!important}
 body .pf .pf-lightbox-media{flex:1 1 auto!important;min-height:0!important;height:auto!important}
 body .pf .pf-gallery-nav{display:none!important}
 body .pf .pf-lightbox-caption{
@@ -382,24 +382,24 @@ body .pf .pf-lightbox-caption{
 }
 body .pf .pf-lightbox-caption .pf-lightbox-name{
   font-family:var(--ds-font-display,inherit)!important;
-  font-size:40px!important;line-height:1.05!important;letter-spacing:-.01em!important;
+  font-size:46px!important;line-height:1.04!important;letter-spacing:-.01em!important;
   color:#fff!important;font-weight:400!important;margin:0 0 6px!important;order:2;
 }
 body .pf .pf-lightbox-caption .pf-lightbox-cat{
-  order:3;font-size:12.5px!important;letter-spacing:.16em!important;text-transform:uppercase!important;
+  order:3;font-size:13.5px!important;letter-spacing:.16em!important;text-transform:uppercase!important;
   color:var(--pf-accent,#f2313e)!important;font-weight:600!important;margin:0 0 8px!important;
 }
 body .pf .pf-lightbox-caption .pf-lightbox-sum,
 body .pf .pf-lightbox-caption .pf-lightbox-summary{
-  order:4;font-size:16px!important;line-height:1.35!important;color:rgba(255,255,255,.92)!important;margin:0 0 6px!important;
+  order:4;font-size:17.5px!important;line-height:1.35!important;color:rgba(255,255,255,.92)!important;margin:0 0 6px!important;
 }
 body .pf .pf-lightbox-caption .pf-lightbox-detail{
-  order:5;font-size:12.5px!important;line-height:1.45!important;color:rgba(255,255,255,.55)!important;margin:0!important;
+  order:5;font-size:13.5px!important;line-height:1.45!important;color:rgba(255,255,255,.55)!important;margin:0!important;
   max-width:760px!important;
 }
 body .pf .pf-lightbox-count{
   order:1;display:block!important;position:static!important;
-  font-size:12px!important;letter-spacing:.14em!important;color:rgba(255,255,255,.6)!important;margin:0 0 6px!important;
+  font-size:12.5px!important;letter-spacing:.14em!important;color:rgba(255,255,255,.62)!important;margin:0 0 7px!important;
 }
 @media (max-width:899px){
   body .pf .pf-lightbox-caption .pf-lightbox-name{font-size:34px!important}
