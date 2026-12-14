@@ -316,7 +316,7 @@ html body .pf .pf-hero .pf-qa.pf-qa .pf-display *{
    row is NOT clipped by the dialog: the cards spill over the backdrop to the
    screen edges, as in the reference. Nothing from the previous gallery build is
    kept: new markup, new class prefix (pf-gx-), new transition. ===== */
-body .pf .pf-lightbox-media{position:relative!important;overflow:hidden!important;width:100%!important;flex:1 1 auto!important;min-height:0!important;height:auto!important}
+body .pf .pf-lightbox-media{position:relative!important;overflow:hidden!important;width:100%!important;flex:1 1 auto!important;min-height:0!important;height:auto!important;background:transparent!important}
 body .pf .pf-lightbox-media>img{opacity:0!important}
 body .pf .pf-gallery-nav,
 body .pf .pf-gallery-nav .pf-modal-arrow{display:none!important}
@@ -329,23 +329,29 @@ body .pf .pf-lightbox-figure{
   display:flex!important;flex-direction:column!important;
   width:100%!important;max-width:none!important;
   max-height:calc(100vh - 32px)!important;overflow:visible!important;
-  position:relative!important;background:#0b0b0d!important;
+  position:relative!important;background:transparent!important;
 }
 body .pf .pf-gallery-top{top:2px!important;right:2px!important;left:auto!important}
 
-/* the deck's own backdrop: a blown-up, heavily blurred copy of the active
-   artwork, dimmed, sitting under the cards. It cross-fades with the same timing
-   as the cards. The page behind the dialog is kept out of it entirely. */
-body:has(.pf-lightbox) .pf-dialog.pf-lightbox::backdrop{background:#0a0a0c!important;backdrop-filter:none!important}
+/* the deck's own backdrop: a soft bloom of the active artwork's own colour
+   sitting behind it, not a blurred copy of the picture. Two layers cross-fade
+   the tint and the bloom travels in with the card that arrives. */
+/* the page behind the deck is blurred the way the site already blurs every
+   dialog: .pf-dialog::backdrop{background:#050508e0;backdrop-filter:blur(6px)}
+   in main.css. Same value, same feel, nothing stronger. */
+body:has(.pf-lightbox) .pf-dialog.pf-lightbox::backdrop{background:#050508e0!important;backdrop-filter:blur(6px)!important}
 body .pf .pf-gx-bg{
-  position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;
-  background-position:center!important;background-size:cover!important;
-  filter:blur(46px) saturate(1.08)!important;
-  transform:scale(1.16)!important;opacity:0!important;
-  transition:opacity .5s ease!important;
+  position:fixed!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;
+  z-index:0!important;pointer-events:none!important;
+  background-repeat:no-repeat!important;
+  opacity:0!important;
+  transition:opacity .5s ease,transform .62s cubic-bezier(.32,1.16,.48,1)!important;
+  will-change:transform,opacity!important;
 }
-body .pf .pf-gx-bg.on{opacity:.55!important}
+body .pf .pf-gx-bg.on{opacity:1!important}
 body .pf .pf-gx-head{position:relative!important;z-index:2!important}
+body .pf .pf-lightbox-media{position:relative!important;z-index:1!important;background:transparent!important}
+body .pf .pf-lightbox-caption{position:relative!important;z-index:1!important}
 
 
 
@@ -360,33 +366,38 @@ body .pf .pf-gx-head .pf-lightbox-name{
   color:#fff!important;font-weight:400!important;margin:0!important;
 }
 
-/* the row: equal 4:5 cards, the active one centred, the rest either side */
+/* the row is one continuous strip: it slides as a single track, so the active
+   card travels to the middle and the others flow past it. Cards keep their own
+   size and never scale while moving; only their brightness changes. */
 body .pf .pf-gx-row{
   position:absolute!important;inset:0!important;pointer-events:none!important;overflow:hidden!important;
-  /* the neighbours dissolve into the background instead of ending on a hard
-     line: transparent at both frame edges, fully opaque well before the centre
-     card starts, so the active card is never dimmed */
   -webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,1) 15%,rgba(0,0,0,1) 85%,rgba(0,0,0,0) 100%)!important;
   mask-image:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,1) 15%,rgba(0,0,0,1) 85%,rgba(0,0,0,0) 100%)!important;
 }
-body .pf .pf-gx-card{
+body .pf .pf-gx-track{
   position:absolute!important;left:50%!important;top:50%!important;
+  display:flex!important;align-items:center!important;
+  transform:translate3d(0,-50%,0);
+  transition:transform .62s cubic-bezier(.32,1.16,.48,1)!important;
+  will-change:transform!important;pointer-events:none!important;
+}
+body .pf .pf-gx-card{
+  position:relative!important;left:auto!important;top:auto!important;
+  flex:0 0 auto!important;
   border-radius:24px!important;overflow:hidden!important;background:#0f0b0c!important;
-  box-shadow:0 26px 70px rgba(0,0,0,.62)!important;
-  transform:translate(-50%,-50%);
-  transition:transform .62s cubic-bezier(.32,1.2,.48,1),opacity .5s ease!important;
-  will-change:transform,opacity!important;
+  box-shadow:0 16px 40px rgba(0,0,0,.40)!important;
+  transform:none!important;
+  transition:opacity .5s ease!important;
+  will-change:opacity!important;
   pointer-events:auto!important;cursor:pointer!important;
 }
 body .pf .pf-gx-card img{
   width:100%!important;height:100%!important;object-fit:cover!important;
   display:block!important;border-radius:0!important;pointer-events:none!important;
 }
-body .pf .pf-gx-card.pf-gx-pop{animation:pf-gx-pop .6s cubic-bezier(.3,1.35,.5,1) both}
-@keyframes pf-gx-pop{from{scale:.94}to{scale:1}}
 @media (prefers-reduced-motion:reduce){
-  body .pf .pf-gx-card{transition:opacity .2s linear!important}
-  body .pf .pf-gx-card.pf-gx-pop{animation:none!important}
+  body .pf .pf-gx-track{transition:none!important}
+  body .pf .pf-gx-card{transition:none!important}
 }
 
 /* the arrows ride over the faded side cards at the screen edges, level with the
