@@ -372,8 +372,8 @@ body .pf .pf-deck-arrow.pf-deck-next{right:9vw;left:auto}
 
 /* info block under the deck: name as a section heading, then tags, campaign
    line and credits, with the counter kept with it. */
-body .pf .pf-lightbox-figure{display:flex!important;flex-direction:column!important}
-body .pf .pf-lightbox-media{flex:1 1 auto!important;min-height:0!important}
+body .pf .pf-lightbox-figure{display:flex!important;flex-direction:column!important;max-height:calc(100vh - 116px)!important;overflow:hidden!important}
+body .pf .pf-lightbox-media{flex:1 1 auto!important;min-height:0!important;height:auto!important}
 body .pf .pf-gallery-nav{display:none!important}
 body .pf .pf-lightbox-caption{
   position:relative!important;flex:0 0 auto!important;
