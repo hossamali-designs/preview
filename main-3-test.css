@@ -409,6 +409,24 @@ body .pf .pf-gx-card img{
   body .pf .pf-gx-card{transition:none!important}
 }
 
+/* the two screen edges fade the strip out instead of slicing a card there:
+   a plain wash in the page's own backdrop colour, over the strip, under the
+   arrows. Both edges, same width, so the deck reads as one window on the
+   screen and never as a card cut in half. */
+body .pf .pf-dialog.pf-lightbox::before,
+body .pf .pf-dialog.pf-lightbox::after{
+  content:""!important;position:fixed!important;top:0!important;bottom:0!important;
+  width:150px!important;z-index:6!important;pointer-events:none!important;
+}
+body .pf .pf-dialog.pf-lightbox::before{
+  left:0!important;right:auto!important;
+  background:linear-gradient(to right,rgba(5,5,8,.97) 0%,rgba(5,5,8,.86) 34%,rgba(5,5,8,0) 100%)!important;
+}
+body .pf .pf-dialog.pf-lightbox::after{
+  right:0!important;left:auto!important;
+  background:linear-gradient(to left,rgba(5,5,8,.97) 0%,rgba(5,5,8,.86) 34%,rgba(5,5,8,0) 100%)!important;
+}
+
 /* the arrows sit at the screen edges, level with the middle of the strip */
 body .pf .pf-gx-arrow{
   position:absolute!important;
