@@ -316,7 +316,7 @@ html body .pf .pf-hero .pf-qa.pf-qa .pf-display *{
    row is NOT clipped by the dialog: the cards spill over the backdrop to the
    screen edges, as in the reference. Nothing from the previous gallery build is
    kept: new markup, new class prefix (pf-gx-), new transition. ===== */
-body .pf .pf-lightbox-media{position:relative!important;overflow:hidden!important;width:100%!important;flex:1 1 auto!important;min-height:0!important;height:auto!important;background:transparent!important}
+body .pf .pf-lightbox-media{position:relative!important;overflow:hidden!important;width:100%!important;flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;background:transparent!important}
 body .pf .pf-lightbox-media>img{opacity:0!important}
 body .pf .pf-gallery-nav,
 body .pf .pf-gallery-nav .pf-modal-arrow{display:none!important}
@@ -330,6 +330,7 @@ body .pf .pf-lightbox-figure{
   width:100%!important;max-width:none!important;
   max-height:calc(100vh - 32px)!important;overflow:visible!important;
   position:relative!important;background:transparent!important;
+  --pf-gx-ts:30px;
 }
 body .pf .pf-gallery-top{top:2px!important;right:2px!important;left:auto!important}
 
@@ -367,7 +368,7 @@ body .pf .pf-gx-head{
 }
 body .pf .pf-gx-head .pf-lightbox-name{
   font-family:var(--ds-font-display,inherit)!important;
-  font-size:30px!important;line-height:1.1!important;letter-spacing:.01em!important;
+  font-size:calc(var(--pf-gx-ts,30px) * 1.1)!important;line-height:1.1!important;letter-spacing:.01em!important;
   color:#fff!important;font-weight:400!important;margin:0!important;
 }
 
@@ -397,7 +398,7 @@ body .pf .pf-gx-card{
   pointer-events:auto!important;cursor:pointer!important;
 }
 body .pf .pf-gx-card img{
-  width:100%!important;height:100%!important;object-fit:cover!important;
+  width:100%!important;height:100%!important;object-fit:contain!important;
   display:block!important;border-radius:0!important;pointer-events:none!important;
 }
 @media (prefers-reduced-motion:reduce){
@@ -425,24 +426,24 @@ body .pf .pf-gx-arrow:hover{background:rgba(242,49,62,.92);border-color:rgba(242
 body .pf .pf-lightbox-caption{
   position:relative!important;flex:0 0 auto!important;
   display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;
-  gap:0!important;padding:26px 0 0!important;margin:0!important;
+  gap:0!important;padding:20px 0 14px!important;margin:0!important;
 }
 body .pf .pf-lightbox-caption .pf-lightbox-name{
   font-family:var(--ds-font-display,inherit)!important;
-  font-size:30px!important;line-height:1.1!important;letter-spacing:.01em!important;
+  font-size:calc(var(--pf-gx-ts,30px) * 1)!important;line-height:1.1!important;letter-spacing:.01em!important;
   color:#fff!important;font-weight:400!important;margin:0 0 6px!important;
 }
 body .pf .pf-lightbox-caption .pf-lightbox-cat{
-  font-size:13.5px!important;letter-spacing:.16em!important;text-transform:uppercase!important;
+  font-size:calc(var(--pf-gx-ts,30px) * 0.45)!important;letter-spacing:.16em!important;text-transform:uppercase!important;
   color:var(--pf-accent,#f2313e)!important;font-weight:600!important;margin:0 0 8px!important;
 }
 body .pf .pf-lightbox-caption .pf-lightbox-sum,
 body .pf .pf-lightbox-caption .pf-lightbox-summary{
-  font-size:17.5px!important;line-height:1.35!important;color:rgba(255,255,255,.92)!important;margin:0 0 6px!important;
+  font-size:calc(var(--pf-gx-ts,30px) * 0.58)!important;line-height:1.35!important;color:rgba(255,255,255,.92)!important;margin:0 0 6px!important;
 }
 body .pf .pf-lightbox-caption .pf-lightbox-detail{
-  font-size:13.5px!important;line-height:1.45!important;color:rgba(255,255,255,.55)!important;margin:0!important;
-  max-width:760px!important;
+  font-size:calc(var(--pf-gx-ts,30px) * 0.45)!important;line-height:1.45!important;color:rgba(255,255,255,.55)!important;margin:0!important;
+  max-width:calc(var(--pf-gx-ts,30px) * 26)!important;
 }
 body .pf .pf-lightbox-count{
   display:block!important;position:static!important;
