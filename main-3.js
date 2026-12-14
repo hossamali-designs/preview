@@ -634,26 +634,15 @@
     arrows(lb);
   }
 
-  /* the album runs by shape: squares by squares, rectangles by rectangles */
+  /* The album keeps the order React already has: it is the order the counter
+     counts in, it never changes, and no step or wrap can reshuffle it. Cards are
+     never re-sorted, re-keyed or re-ordered after the deck is built. */
   function order(lb) {
     if (!row) return;
-    var kids = [].slice.call(row.children), left = kids.length, done = false;
-    function go() {
-      if (done) return;
-      done = true;
-      kids.sort(function (a, b) { return ratio(a) - ratio(b); });
-      kids.forEach(function (k) { row.appendChild(k); });
-      srcs = [].map.call(row.children, function (k) { return k.firstChild.getAttribute('src'); });
-      at = Math.max(0, srcs.indexOf(liveSrc(lb)));
-      paint();
-      measure(row.parentElement);
-    }
-    kids.forEach(function (k) {
-      var im = k.firstChild;
-      function fin() { if (--left <= 0) go(); }
-      if (im.naturalWidth && im.naturalHeight) fin();
-      else { im.addEventListener('load', fin, { once: true }); im.addEventListener('error', fin, { once: true }); }
-    });
+    srcs = [].map.call(row.children, function (k) { return k.firstChild.getAttribute('src'); });
+    at = Math.max(0, srcs.indexOf(liveSrc(lb)));
+    paint();
+    measure(row.parentElement);
   }
 
   /* Every card is its own size: the image's own ratio, fitted once into the
@@ -664,10 +653,15 @@
     if (!row || !media) return;
     var W = media.clientWidth, H = media.clientHeight;
     if (!W || !H) return;
-    var maxW = Math.round(W * 0.68), maxH = Math.round(H * 0.92);
+    var maxW = Math.round(W * 0.86), maxH = Math.round(H * 0.94);
+    /* every card gets the same AREA, whatever its shape, then only the frame
+       clamps it: a 16:9 card comes out wider and shorter, a 4:5 card narrower
+       and taller, and the two carry the same weight on screen. */
+    var AREA = 0.8 * maxH * maxH;
     for (var i = 0; i < row.children.length; i++) {
       var k = row.children[i], r = ratio(k);
-      var w = maxW, h = w / r;
+      var w = Math.sqrt(AREA * r), h = Math.sqrt(AREA / r);
+      if (w > maxW) { w = maxW; h = w / r; }
       if (h > maxH) { h = maxH; w = h * r; }
       w = Math.round(w); h = Math.round(h);
       if (k.style.width !== w + 'px') { k.style.width = w + 'px'; k.style.height = h + 'px'; }
@@ -675,7 +669,12 @@
     place();
   }
 
-  function layout() { place(); }
+  function layout() {
+    if (!row) return;
+    var k0 = row.children[0];
+    if (!k0 || !k0.style.width) { measure(row.parentElement); return; }
+    place();
+  }
 
   function place() {
     if (!row) return;
