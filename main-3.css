@@ -321,22 +321,23 @@ body .pf .pf-deck{position:absolute;inset:0;pointer-events:none}
 body .pf .pf-deck-card{
   position:absolute;left:50%;top:50%;
   width:var(--dw,420px);height:var(--dh,300px);
-  margin:calc(var(--dh,300px) / -2) 0 0 calc(var(--dw,420px) / -2);
   border-radius:22px;overflow:hidden;background:#0f0b0c;
   box-shadow:0 22px 60px rgba(0,0,0,.55);
+  transform:translate(-50%,-50%);
   transform-style:preserve-3d;backface-visibility:hidden;
-  transition:transform .62s cubic-bezier(.34,1.4,.5,1),opacity .3s ease;
+  transition:width .5s cubic-bezier(.34,1.2,.5,1),height .5s cubic-bezier(.34,1.2,.5,1),
+             transform .62s cubic-bezier(.34,1.4,.5,1),opacity .3s ease;
   pointer-events:auto;cursor:pointer;
 }
-body .pf .pf-deck-card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;border-radius:inherit}
-body .pf .pf-deck-c{transform:translate3d(0,0,0) scale(1);opacity:1;z-index:3;cursor:default}
-body .pf .pf-deck-l{transform:translate3d(-64%,0,-40px) scale(.87);opacity:.6;z-index:2}
-body .pf .pf-deck-r{transform:translate3d(64%,0,-40px) scale(.87);opacity:.6;z-index:2}
-body .pf .pf-deck-fl{transform:translate3d(-96%,0,-90px) scale(.78);opacity:0;z-index:1}
-body .pf .pf-deck-fr{transform:translate3d(96%,0,-90px) scale(.78);opacity:0;z-index:1}
+body .pf .pf-deck-card img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;border-radius:inherit}
+body .pf .pf-deck-c{transform:translate(-50%,-50%) translate3d(0,0,0) scale(1);opacity:1;z-index:3;cursor:default}
+body .pf .pf-deck-l{transform:translate(-50%,-50%) translate3d(-64%,0,-40px) scale(.87);opacity:.6;z-index:2}
+body .pf .pf-deck-r{transform:translate(-50%,-50%) translate3d(64%,0,-40px) scale(.87);opacity:.6;z-index:2}
+body .pf .pf-deck-fl{transform:translate(-50%,-50%) translate3d(-96%,0,-90px) scale(.78);opacity:0;z-index:1}
+body .pf .pf-deck-fr{transform:translate(-50%,-50%) translate3d(96%,0,-90px) scale(.78);opacity:0;z-index:1}
 @media (max-width:899px){
-  body .pf .pf-deck-l{transform:translate3d(-84%,0,-30px) scale(.9);opacity:.7}
-  body .pf .pf-deck-r{transform:translate3d(84%,0,-30px) scale(.9);opacity:.7}
+  body .pf .pf-deck-l{transform:translate(-50%,-50%) translate3d(-84%,0,-30px) scale(.9);opacity:.7}
+  body .pf .pf-deck-r{transform:translate(-50%,-50%) translate3d(84%,0,-30px) scale(.9);opacity:.7}
   body .pf .pf-deck-fl,body .pf .pf-deck-fr{opacity:0}
   body .pf .pf-deck-card{border-radius:18px}
 }
@@ -350,3 +351,56 @@ body .pf .pf-deck-phone{position:relative!important;display:block!important;widt
 body .pf .pf-deck-phone>.pf-album-img{display:none!important}
 body .pf .pf-deck-count{position:absolute;left:0;right:0;bottom:18px;text-align:center;
   font-size:13px;letter-spacing:.08em;color:rgba(255,255,255,.62)}
+
+/* the arrows leave the row under the card and become real controls on the
+   sides of the deck; the counter keeps its place in the row */
+body .pf .pf-gallery-nav .pf-modal-arrow{display:none!important}
+body .pf .pf-deck-arrow{
+  position:fixed;top:50%;width:68px;height:68px;margin-top:-34px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;border:1px solid rgba(255,255,255,.34);
+  background:rgba(16,12,13,.86);color:#fff;font-size:30px;line-height:1;
+  padding:0 0 4px;cursor:pointer;z-index:6;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+body .pf .pf-deck-arrow:hover{background:rgba(242,49,62,.92);border-color:rgba(242,49,62,1);transform:scale(1.06)}
+body .pf .pf-deck-arrow.pf-deck-prev{left:9vw;right:auto}
+body .pf .pf-deck-arrow.pf-deck-next{right:9vw;left:auto}
+@media (max-width:899px){
+  body .pf .pf-deck-arrow{width:84px;height:84px;margin-top:-42px;font-size:36px}
+}
+
+/* info block under the deck: name as a section heading, then tags, campaign
+   line and credits, with the counter kept with it. */
+body .pf .pf-lightbox-figure{display:flex!important;flex-direction:column!important}
+body .pf .pf-lightbox-media{flex:1 1 auto!important;min-height:0!important}
+body .pf .pf-gallery-nav{display:none!important}
+body .pf .pf-lightbox-caption{
+  position:relative!important;flex:0 0 auto!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;
+  gap:0!important;padding:14px 0 0!important;margin:0!important;
+}
+body .pf .pf-lightbox-caption .pf-lightbox-name{
+  font-family:var(--ds-font-display,inherit)!important;
+  font-size:40px!important;line-height:1.05!important;letter-spacing:-.01em!important;
+  color:#fff!important;font-weight:400!important;margin:0 0 6px!important;order:2;
+}
+body .pf .pf-lightbox-caption .pf-lightbox-cat{
+  order:3;font-size:12.5px!important;letter-spacing:.16em!important;text-transform:uppercase!important;
+  color:var(--pf-accent,#f2313e)!important;font-weight:600!important;margin:0 0 8px!important;
+}
+body .pf .pf-lightbox-caption .pf-lightbox-sum,
+body .pf .pf-lightbox-caption .pf-lightbox-summary{
+  order:4;font-size:16px!important;line-height:1.35!important;color:rgba(255,255,255,.92)!important;margin:0 0 6px!important;
+}
+body .pf .pf-lightbox-caption .pf-lightbox-detail{
+  order:5;font-size:12.5px!important;line-height:1.45!important;color:rgba(255,255,255,.55)!important;margin:0!important;
+  max-width:760px!important;
+}
+body .pf .pf-lightbox-count{
+  order:1;display:block!important;position:static!important;
+  font-size:12px!important;letter-spacing:.14em!important;color:rgba(255,255,255,.6)!important;margin:0 0 6px!important;
+}
+@media (max-width:899px){
+  body .pf .pf-lightbox-caption .pf-lightbox-name{font-size:34px!important}
+}
