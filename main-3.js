@@ -532,7 +532,7 @@
    purpose. On a change the side cards fade out and the incoming card grows in.
    Nothing from the previous gallery build is reused. */
 (function () {
-  var row = null, srcs = [], at = -1, popEl = null;
+  var row = null, srcs = [], at = -1, popEl = null, bgA = null, bgB = null, bgOn = null;
 
   function liveSrc(lb) {
     var i = lb.querySelector('.pf-lightbox-media > img');
@@ -571,6 +571,19 @@
     if (!head) { head = document.createElement('div'); head.className = 'pf-gx-head'; }
     if (name && name.parentElement !== head) head.appendChild(name);
     if (head.parentElement !== fig) fig.insertBefore(head, media);
+
+    /* the blurred artwork backdrop: two layers that cross-fade */
+    if (!bgA) {
+      bgA = document.createElement('div'); bgA.className = 'pf-gx-bg';
+      bgB = document.createElement('div'); bgB.className = 'pf-gx-bg';
+      var first = srcs[Math.max(0, srcs.indexOf(liveSrc(lb)))];
+      bgA.style.backgroundImage = 'url("' + first + '")';
+      bgB.style.backgroundImage = 'url("' + first + '")';
+      bgA.classList.add('on');
+      bgOn = bgA;
+      fig.insertBefore(bgB, fig.firstChild);
+      fig.insertBefore(bgA, fig.firstChild);
+    }
 
     /* one row of equal cards */
     var r = document.createElement('div');
@@ -695,6 +708,17 @@
     }
   }
 
+  /* the backdrop follows the active image, fading from the old one to the new
+     with the same timing as the cards */
+  function bgTo(src) {
+    if (!bgA || !bgB || !bgOn || !src) return;
+    var off = (bgOn === bgA) ? bgB : bgA;
+    off.style.backgroundImage = 'url("' + src + '")';
+    off.classList.add('on');
+    bgOn.classList.remove('on');
+    bgOn = off;
+  }
+
   /* the card that just came to the middle grows in */
   function grow(k) {
     if (!k) return;
@@ -735,7 +759,7 @@
     if (!row || !row.isConnected) return;
     var i = srcs.indexOf(liveSrc(lb));
     if (i < 0) i = 0;
-    if (i !== at) { at = i; paint(); grow(row.children[at]); }
+    if (i !== at) { at = i; paint(); grow(row.children[at]); bgTo(srcs[i]); }
     layout();
     arrows(lb);
   }
@@ -749,7 +773,7 @@
 
   function tick() {
     var lb = document.querySelector('.pf-lightbox');
-    if (!lb) { if (row) { row = null; at = -1; popEl = null; } return; }
+    if (!lb) { if (row) { row = null; at = -1; popEl = null; bgA = null; bgB = null; bgOn = null; } return; }
     if (!row || !row.isConnected) {
       if (lb.querySelector('.pf-album-img')) build(lb);
       if (!row) return;
