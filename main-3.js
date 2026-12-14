@@ -621,6 +621,22 @@
     size(media);
   }
 
+  /* the info block is measured first and its height is reserved, so the deck
+     only ever gets what is left of the dialog: a tall portrait can never push
+     the tags, campaign line or credits out of the frame */
+  function budget(media, phone) {
+    var fig = media.closest('.pf-lightbox-figure');
+    var cap = fig ? fig.querySelector('.pf-lightbox-caption') : null;
+    var capH = cap ? Math.ceil(cap.getBoundingClientRect().height) : 0;
+    var figH = fig ? fig.clientHeight : media.clientHeight + capH;
+    var availH = Math.max(120, figH - capH - 10);
+    var mw = media.clientWidth;
+    return {
+      maxW: Math.round(mw * (phone ? 0.82 : 0.72)),
+      maxH: Math.round(availH * 0.97)
+    };
+  }
+
   function fitBoxes(media, maxW, maxH) {
     if (!deck) return;
     var kids = deck.children;
@@ -658,7 +674,8 @@
       return;
     }
     var phone = window.matchMedia('(max-width:899px)').matches;
-    fitBoxes(media, Math.round(mw * (phone ? 0.82 : 0.72)), Math.round(mh * (phone ? 0.74 : 0.84)));
+    var bd = budget(media, phone);
+    fitBoxes(media, bd.maxW, bd.maxH);
   }
 
   function step(d) {
@@ -683,7 +700,7 @@
   function render(lb) {
     if (!deck || !deck.isConnected) return;
     var m = deck.parentElement;
-    if (m) fitBoxes(m, Math.round(m.clientWidth * 0.72), Math.round(m.clientHeight * 0.84));
+    if (m) { var bd2 = budget(m, false); fitBoxes(m, bd2.maxW, bd2.maxH); }
     var cur = liveSrc(lb), n = srcs.length;
     var ni = srcs.indexOf(cur);
     if (ni < 0) ni = 0;
