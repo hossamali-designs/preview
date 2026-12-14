@@ -315,9 +315,9 @@ html body .pf .pf-hero .pf-qa.pf-qa .pf-display *{
    ones peeking out left and right, and a spring as one card leaves and the
    next comes forward. No autoplay. On phones one card fills the screen with
    just a sliver of its neighbours at the edges, and a swipe advances it. ===== */
-body .pf .pf-lightbox-media{position:relative!important}
+body .pf .pf-lightbox-media{position:relative!important;overflow:hidden!important}
 body .pf .pf-lightbox-media>img{opacity:0!important}
-body .pf .pf-deck{position:absolute;inset:0;pointer-events:none}
+body .pf .pf-deck{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit}
 body .pf .pf-deck-card{
   position:absolute;left:50%;top:50%;
   width:var(--dw,420px);height:var(--dh,300px);
@@ -404,3 +404,15 @@ body .pf .pf-lightbox-count{
 @media (max-width:899px){
   body .pf .pf-lightbox-caption .pf-lightbox-name{font-size:34px!important}
 }
+
+/* ===== Deck size pass, Dec 14 2026: the cards read as the biggest thing on the
+   page after the header. The dialog widens, the close button moves to the
+   dialog's own corner so no strip is reserved for it, and the arrows stay in
+   the backdrop margin outside the dialog. ===== */
+body .pf .pf-dialog.pf-lightbox{
+  width:min(1400px,73vw)!important;
+  max-width:min(1400px,73vw)!important;
+}
+body .pf .pf-lightbox-figure{max-width:none!important;width:100%!important;max-height:calc(100vh - 40px)!important}
+body .pf .pf-gallery-top{top:2px!important;right:2px!important;left:auto!important}
+body .pf .pf-lightbox-media{width:100%!important}
