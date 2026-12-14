@@ -594,6 +594,22 @@
     }
     media.appendChild(d);
     deck = d;
+    ['prev', 'next'].forEach(function (which) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pf-deck-arrow pf-deck-' + which;
+      btn.setAttribute('aria-label', which === 'prev' ? 'Previous image' : 'Next image');
+      btn.textContent = which === 'prev' ? '\u2039' : '\u203A';
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var t = lb.querySelector('.pf-gallery-nav .pf-' + which);
+        if (t) t.click();
+      });
+      media.appendChild(btn);
+    });
+    var cnt0 = lb.querySelector('.pf-lightbox-count');
+    var cap = lb.querySelector('.pf-lightbox-caption');
+    if (cnt0 && cap && !cap.contains(cnt0)) cap.appendChild(cnt0);
     media.addEventListener('click', function (e) {
       var c = e.target.closest && e.target.closest('.pf-deck-card');
       if (!c || !deck) return;
@@ -605,9 +621,31 @@
     size(media);
   }
 
+  function fitBoxes(media, maxW, maxH) {
+    if (!deck) return;
+    var kids = deck.children;
+    for (var i = 0; i < kids.length; i++) {
+      var im = kids[i].firstChild;
+      var r = (im && im.naturalWidth && im.naturalHeight) ? im.naturalWidth / im.naturalHeight : 1.5;
+      var w = maxW, h = w / r;
+      if (h > maxH) { h = maxH; w = h * r; }
+      kids[i].style.width = Math.round(w) + 'px';
+      kids[i].style.height = Math.round(h) + 'px';
+    }
+  }
+
+  function placeArrows(media) {
+    var r = media.getBoundingClientRect();
+    var y = Math.round(r.top + r.height / 2);
+    var lb = media.closest('.pf-lightbox');
+    if (!lb) return;
+    [].forEach.call(lb.querySelectorAll('.pf-deck-arrow'), function (a) { a.style.top = y + 'px'; });
+  }
+
   function size(media) {
     var mw = media.clientWidth, mh = media.clientHeight;
     if (!mw) return;
+    placeArrows(media);
     if (media.classList.contains('pf-deck-phone')) {
       var dlg = media.closest('.pf-lightbox');
       var scale = dlg && dlg.offsetWidth ? dlg.getBoundingClientRect().width / dlg.offsetWidth : 1;
@@ -620,10 +658,7 @@
       return;
     }
     var phone = window.matchMedia('(max-width:899px)').matches;
-    var dh2 = Math.round(mh * (phone ? 0.74 : 0.78));
-    var dw2 = Math.min(Math.round(mw * (phone ? 0.82 : 0.72)), Math.round(dh2 * 1.34));
-    media.style.setProperty('--dh', dh2 + 'px');
-    media.style.setProperty('--dw', dw2 + 'px');
+    fitBoxes(media, Math.round(mw * (phone ? 0.82 : 0.72)), Math.round(mh * (phone ? 0.74 : 0.84)));
   }
 
   function step(d) {
@@ -647,6 +682,8 @@
 
   function render(lb) {
     if (!deck || !deck.isConnected) return;
+    var m = deck.parentElement;
+    if (m) fitBoxes(m, Math.round(m.clientWidth * 0.72), Math.round(m.clientHeight * 0.84));
     var cur = liveSrc(lb), n = srcs.length;
     var ni = srcs.indexOf(cur);
     if (ni < 0) ni = 0;
