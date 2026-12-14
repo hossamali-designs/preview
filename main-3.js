@@ -604,6 +604,7 @@
         ev.stopPropagation();
         var t = lb.querySelector('.pf-gallery-nav .pf-' + which);
         if (t) t.click();
+        syncSoon(lb);
       });
       lb.appendChild(btn);
     });
@@ -618,6 +619,7 @@
       if (i === idx) return;
       var nav = lb.querySelector(i > idx ? '.pf-gallery-nav .pf-next' : '.pf-gallery-nav .pf-prev');
       if (nav) nav.click();
+      syncSoon(lb);
     });
     size(media);
     orderByRatio(lb);
@@ -644,11 +646,10 @@
     return (im && im.naturalWidth && im.naturalHeight) ? im.naturalWidth / im.naturalHeight : 1.5;
   }
 
-  /* Every card is exactly its own image ratio: nothing is cropped, nothing is
-     letterboxed inside a box of a different shape. The centre card is sized
-     from the space the info block leaves, and the two neighbours are pushed out
-     until their outer edge meets the gallery edge, so both peeks are the same
-     width whatever shape the neighbours are. */
+  /* Every card keeps ONE box, sized to its own image ratio at the largest size
+     the gallery allows: nothing is cropped, nothing is letterboxed, and a card
+     never changes size while the row moves. Which card is active is expressed
+     as a transform only, so a step is one smooth slide. */
   function fitBoxes(media) {
     if (!deck) return;
     var kids = deck.children, n = kids.length;
@@ -656,32 +657,48 @@
     var W = media.clientWidth;
     if (!W) return;
     var maxH = budget(media, false).maxH;
-    var ci = idx < 0 ? 0 : idx;
-    var cr = ratioOf(kids[ci]);
-    var cw = Math.round(W * 0.76), ch = cw / cr;
-    if (ch > maxH) { ch = maxH; cw = Math.round(ch * cr); }
-    ch = Math.round(ch);
-    var gap = Math.round(W * 0.022);
     for (var i = 0; i < n; i++) {
-      var k = kids[i], r = ratioOf(k), w, h, x = 0;
-      if (i === ci) { w = cw; h = ch; }
-      else {
-        /* a neighbour is a step under the centre card and keeps its own shape,
-           so the row reads as one card with two beside it, never the reverse */
-        h = Math.round(ch * 0.94);
-        w = Math.round(h * r);
-      }
-      k.style.width = w + 'px';
-      k.style.height = h + 'px';
+      var k = kids[i], r = ratioOf(k);
+      var w = Math.min(Math.round(W * 0.76), Math.round(maxH * r));
+      var h = Math.round(w / r);
+      if (k.style.width !== w + 'px') k.style.width = w + 'px';
+      if (k.style.height !== h + 'px') k.style.height = h + 'px';
+    }
+    place(media);
+  }
+
+  /* The row: the active card centred at full size, the two beside it one step
+     down and slid out until they meet the gallery edge (or sit just beside the
+     active card when the album is portrait and there is room), everything else
+     parked behind them. Mirrored, so both sides always move by the same amount. */
+  function place(media) {
+    if (!deck) return;
+    var kids = deck.children, n = kids.length;
+    if (!n) return;
+    var W = media.clientWidth;
+    if (!W) return;
+    var ci = idx < 0 ? 0 : idx;
+    var cw = parseFloat(kids[ci].style.width) || Math.round(W * 0.76);
+    var gap = Math.round(W * 0.022);
+    var S = 0.9;
+    for (var i = 0; i < n; i++) {
+      var k = kids[i], w = parseFloat(k.style.width) || cw;
       var d = i - ci;
       if (d > n / 2) d -= n;
       if (d < -n / 2) d += n;
+      var x = 0, s = 1, op = 1;
       if (d !== 0) {
-        var want = cw / 2 + gap + w / 2;   /* inner edge just clear of the centre card */
-        var edge = Math.max(0, W / 2 - w / 2); /* outer edge flush with the gallery edge */
-        x = (d < 0 ? -1 : 1) * Math.round(Math.min(want, edge));
+        s = S;
+        var sw = w * S;
+        var want = cw / 2 + gap + sw / 2;         /* just clear of the active card */
+        var edge = Math.max(0, W / 2 - sw / 2);   /* outer edge on the gallery edge */
+        var step = Math.abs(d) === 1 ? Math.min(want, edge) : Math.round(cw / 2 + gap + sw);
+        x = (d < 0 ? -1 : 1) * Math.round(step);
+        op = Math.abs(d) === 1 ? 0.42 : 0;
       }
-      k.style.transform = 'translate(-50%,-50%) translate3d(' + x + 'px,0,0)';
+      var t = 'translate(-50%,-50%) translate3d(' + x + 'px,0,0) scale(' + s + ')';
+      if (k.style.transform !== t) k.style.transform = t;
+      if (k.style.opacity !== String(op)) k.style.opacity = String(op);
     }
   }
 
@@ -727,6 +744,16 @@
     });
   }
 
+  /* React owns the image and the counter and updates them on the click, so the
+     deck re-reads the live image straight away instead of waiting for the tick:
+     the cards and the counter then move together. */
+  function syncSoon(lb) {
+    setTimeout(function () {
+      var l2 = document.querySelector('.pf-lightbox');
+      if (l2 && deck && deck.isConnected) render(l2);
+    }, 30);
+  }
+
   function size(media) {
     var mw = media.clientWidth, mh = media.clientHeight;
     if (!mw) return;
@@ -760,7 +787,7 @@
       if (dd < -n / 2) dd += n;
       kids[i].className = 'pf-deck-card ' + (dd === 0 ? 'pf-deck-c' : dd === 1 ? 'pf-deck-r' : dd === -1 ? 'pf-deck-l' : dd > 1 ? 'pf-deck-fr' : 'pf-deck-fl');
     }
-    if (deck.parentElement && !deck.parentElement.classList.contains('pf-deck-phone')) fitBoxes(deck.parentElement);
+    if (deck.parentElement && !deck.parentElement.classList.contains('pf-deck-phone')) place(deck.parentElement);
     var cnt = deck.parentElement.querySelector('.pf-deck-count');
     if (cnt) cnt.textContent = (idx + 1) + ' / ' + n;
   }
@@ -791,6 +818,6 @@
     if (deck.parentElement && deck.parentElement.classList.contains('pf-deck-phone')) { size(deck.parentElement); return; }
     render(lb);
   }
-  setInterval(tick, 260);
+  setInterval(tick, 120);
   window.addEventListener('resize', function () { var lb = document.querySelector('.pf-lightbox'); if (lb) render(lb); });
 })();
