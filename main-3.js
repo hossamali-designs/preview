@@ -524,3 +524,153 @@
     }
   } catch (e) {}
 })();
+
+/* Brand gallery deck. The lightbox is React's: one <img> whose src changes as
+   you step through the project. This lays the project's whole image list out
+   as a deck on top of it, keeps React's arrows and swipe as the only controls,
+   and follows the src so the deck never disagrees with the counter. */
+(function () {
+  var deck = null, srcs = [], idx = -1;
+  var CLS = ['pf-deck-c', 'pf-deck-r', 'pf-deck-l', 'pf-deck-fr', 'pf-deck-fl'];
+
+  function liveSrc(lb) {
+    var i = lb.querySelector('.pf-lightbox-media > img');
+    return i ? (i.getAttribute('src') || '') : '';
+  }
+
+  function phoneMode(lb) {
+    var al = lb.querySelector('.pf-album-m');
+    var media = lb.querySelector('.pf-lightbox-media');
+    return !!(al && getComputedStyle(al).display !== 'none' && media && getComputedStyle(media).display === 'none');
+  }
+
+  function build(lb) {
+    var media = lb.querySelector('.pf-lightbox-media');
+    var phone = phoneMode(lb);
+    /* the phone gallery is a different layout and its deck is not built yet, so
+       the phone keeps the album exactly as it is today */
+    if (phone) { deck = null; return; }
+    if (!media) return;
+    srcs = [].map.call(lb.querySelectorAll('.pf-album-img'), function (i) { return i.getAttribute('src'); });
+    if (srcs.length < 2) { deck = null; return; }
+    var d = document.createElement('div');
+    d.className = 'pf-deck';
+    for (var i = 0; i < srcs.length; i++) {
+      var c = document.createElement('div');
+      c.className = 'pf-deck-card';
+      c.setAttribute('data-i', i);
+      var im = document.createElement('img');
+      im.src = srcs[i];
+      im.alt = '';
+      im.loading = i < 3 ? 'eager' : 'lazy';
+      c.appendChild(im);
+      d.appendChild(c);
+    }
+    if (phone) {
+      media.classList.add('pf-deck-phone');
+      var cnt = document.createElement('div');
+      cnt.className = 'pf-deck-count';
+      media.appendChild(d);
+      media.appendChild(cnt);
+      deck = d;
+      var sx = null;
+      media.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+      media.addEventListener('touchend', function (e) {
+        if (sx === null) return;
+        var dx = e.changedTouches[0].clientX - sx;
+        sx = null;
+        if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+      }, { passive: true });
+      media.addEventListener('click', function (e) {
+        var c = e.target.closest && e.target.closest('.pf-deck-card');
+        if (!c || !deck) return;
+        var i = +c.getAttribute('data-i');
+        if (i !== idx) { idx = i; paint(); }
+      });
+      idx = 0;
+      size(media);
+      paint();
+      return;
+    }
+    media.appendChild(d);
+    deck = d;
+    media.addEventListener('click', function (e) {
+      var c = e.target.closest && e.target.closest('.pf-deck-card');
+      if (!c || !deck) return;
+      var i = +c.getAttribute('data-i');
+      if (i === idx) return;
+      var nav = lb.querySelector(i > idx ? '.pf-gallery-nav .pf-next' : '.pf-gallery-nav .pf-prev');
+      if (nav) nav.click();
+    });
+    size(media);
+  }
+
+  function size(media) {
+    var mw = media.clientWidth, mh = media.clientHeight;
+    if (!mw) return;
+    if (media.classList.contains('pf-deck-phone')) {
+      var dlg = media.closest('.pf-lightbox');
+      var scale = dlg && dlg.offsetWidth ? dlg.getBoundingClientRect().width / dlg.offsetWidth : 1;
+      var visH = scale ? Math.round(window.innerHeight / scale) : mh;
+      var dh = Math.round(visH * 0.56);
+      var dw = Math.min(Math.round(mw * 0.86), Math.round(dh * 1.2));
+      media.style.height = Math.round(dh * 1.45) + 'px';
+      media.style.setProperty('--dh', dh + 'px');
+      media.style.setProperty('--dw', dw + 'px');
+      return;
+    }
+    var phone = window.matchMedia('(max-width:899px)').matches;
+    var dh2 = Math.round(mh * (phone ? 0.74 : 0.78));
+    var dw2 = Math.min(Math.round(mw * (phone ? 0.82 : 0.72)), Math.round(dh2 * 1.34));
+    media.style.setProperty('--dh', dh2 + 'px');
+    media.style.setProperty('--dw', dw2 + 'px');
+  }
+
+  function step(d) {
+    if (!deck || !srcs.length) return;
+    idx = (idx + d + srcs.length) % srcs.length;
+    paint();
+  }
+
+  function paint() {
+    if (!deck) return;
+    var n = srcs.length, kids = deck.children;
+    for (var i = 0; i < kids.length; i++) {
+      var dd = i - idx;
+      if (dd > n / 2) dd -= n;
+      if (dd < -n / 2) dd += n;
+      kids[i].className = 'pf-deck-card ' + (dd === 0 ? 'pf-deck-c' : dd === 1 ? 'pf-deck-r' : dd === -1 ? 'pf-deck-l' : dd > 1 ? 'pf-deck-fr' : 'pf-deck-fl');
+    }
+    var cnt = deck.parentElement.querySelector('.pf-deck-count');
+    if (cnt) cnt.textContent = (idx + 1) + ' / ' + n;
+  }
+
+  function render(lb) {
+    if (!deck || !deck.isConnected) return;
+    var cur = liveSrc(lb), n = srcs.length;
+    var ni = srcs.indexOf(cur);
+    if (ni < 0) ni = 0;
+    idx = ni;
+    var kids = deck.children;
+    for (var i = 0; i < kids.length; i++) {
+      var d = i - idx;
+      if (d > n / 2) d -= n;
+      if (d < -n / 2) d += n;
+      kids[i].className = 'pf-deck-card ' + (d === 0 ? 'pf-deck-c' : d === 1 ? 'pf-deck-r' : d === -1 ? 'pf-deck-l' : d > 1 ? 'pf-deck-fr' : 'pf-deck-fl');
+    }
+    size(deck.parentElement);
+  }
+
+  function tick() {
+    var lb = document.querySelector('.pf-lightbox');
+    if (!lb) { if (deck) { deck = null; idx = -1; } return; }
+    if (!deck || !deck.isConnected) {
+      if (lb.querySelector('.pf-album-img')) build(lb);
+      if (!deck) return;
+    }
+    if (deck.parentElement && deck.parentElement.classList.contains('pf-deck-phone')) { size(deck.parentElement); return; }
+    render(lb);
+  }
+  setInterval(tick, 260);
+  window.addEventListener('resize', function () { var lb = document.querySelector('.pf-lightbox'); if (lb) render(lb); });
+})();
