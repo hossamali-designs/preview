@@ -190,3 +190,10 @@ html body .pf .pf-hero .pf-avatar-stage img.pf-avatar-fx.pf-fx-on{
   body .pf .pf-c2-bulb{opacity:1;transform:none}
   body .pf .pf-c2-bulb.pf-c3-in{animation:none!important}
 }
+
+/* ===== Step 3: the timeline is a single choice of four pills, not dates.
+   Same tile the project types use - same border, fill, tick and hover - in one
+   row of four. ===== */
+.pf-c2-pills{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pf-c2-pills .pf-c2-tile{padding:0 11px;box-sizing:border-box}
+.pf-c2-pills .pf-c2-tile-label{line-height:1.2}
