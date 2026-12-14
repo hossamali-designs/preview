@@ -30,7 +30,6 @@
     timeline: 'Pick the timeline that fits best.',
     name: 'Your name helps me say hi properly.',
     email: 'That email does not look right. Mind checking it?',
-    phone: 'A phone number helps me reach you quickly.'
   };
 
   var FIELDS = {
@@ -59,15 +58,9 @@
            '<input id="pf-c3-email" class="pf-c2-field" type="email" autocomplete="email" placeholder="you@company.com">' +
          '</div>' +
        '</div>' +
-       '<div class="pf-c2-row">' +
-         '<div class="pf-c2-col">' +
-           '<label class="pf-c2-flabel" for="pf-c3-phone">Phone</label>' +
-           '<input id="pf-c3-phone" class="pf-c2-field" type="tel" autocomplete="tel" placeholder="With country code">' +
-         '</div>' +
-         '<div class="pf-c2-col">' +
-           '<label class="pf-c2-flabel" for="pf-c3-company">Company <span>optional</span></label>' +
-           '<input id="pf-c3-company" class="pf-c2-field" type="text" autocomplete="organization" placeholder="Company name">' +
-         '</div>' +
+       '<div class="pf-c2-fgrp">' +
+         '<label class="pf-c2-flabel" for="pf-c3-company">Company <span>optional</span></label>' +
+         '<input id="pf-c3-company" class="pf-c2-field" type="text" autocomplete="organization" placeholder="Company name">' +
        '</div>',
     done: '<div class="pf-c2-summary"></div>'
   };
@@ -137,8 +130,6 @@
     if (n === 4) {
       if (value('pf-c3-name').trim().length < 2) return { msg: ERR.name, ids: ['pf-c3-name'] };
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(value('pf-c3-email').trim())) return { msg: ERR.email, ids: ['pf-c3-email'] };
-      var phone = value('pf-c3-phone');
-      if (/[a-z]/i.test(phone) || phone.replace(/[^0-9]/g, '').length < 7) return { msg: ERR.phone, ids: ['pf-c3-phone'] };
     }
     return null;
   }
@@ -179,8 +170,7 @@
       'Timeline: ' + chosenTimeline(),
       '',
       'Name: ' + value('pf-c3-name').trim(),
-      'Email: ' + value('pf-c3-email').trim(),
-      'Phone: ' + value('pf-c3-phone').trim()
+      'Email: ' + value('pf-c3-email').trim()
     ];
     var company = value('pf-c3-company').trim();
     if (company) lines.push('Company: ' + company);
@@ -193,7 +183,7 @@
     var rows = [
       ['Need', chosenTypes().join(', ')],
       ['Timeline', chosenTimeline()],
-      ['From', value('pf-c3-name').trim() + ' \u00b7 ' + value('pf-c3-email').trim() + ' \u00b7 ' + value('pf-c3-phone').trim() +
+      ['From', value('pf-c3-name').trim() + ' \u00b7 ' + value('pf-c3-email').trim() +
         (value('pf-c3-company').trim() ? ' \u00b7 ' + value('pf-c3-company').trim() : '')]
     ];
     box.textContent = '';
