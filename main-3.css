@@ -336,11 +336,15 @@ body .pf .pf-gallery-top{top:2px!important;right:2px!important;left:auto!importa
 /* the deck's own backdrop: a soft bloom of the active artwork's own colour
    sitting behind it, not a blurred copy of the picture. Two layers cross-fade
    the tint and the bloom travels in with the card that arrives. */
-/* The site's own dialog blur, .pf-dialog::backdrop{background:#050508e0;
-   backdrop-filter:blur(6px)} in main.css, kept at the same 6px - but the wash
-   is opaque here. Nothing of the page behind the deck may read through at any
-   brightness: only the artwork bloom is allowed to sit behind the cards. */
-body:has(.pf-lightbox) .pf-dialog.pf-lightbox::backdrop{background:#08070a!important;backdrop-filter:blur(6px)!important}
+/* What sits behind the deck is the Selected Work grid, and nothing else: the
+   hero, the top bar and every other section are taken out of the picture while
+   a case is open, so no headline and no avatar can read through. The blur is the
+   site's own dialog blur - .pf-dialog::backdrop{background:#050508e0;
+   backdrop-filter:blur(6px)} in main.css - at the same 6px. */
+body:has(.pf-lightbox[open]) .pf>*:not(:has(.pf-selected-work)),
+body:has(.pf-lightbox[open]) #pf-sky,
+body:has(.pf-lightbox[open]) #pf-aboutbg{visibility:hidden!important}
+body:has(.pf-lightbox[open]) .pf-dialog.pf-lightbox::backdrop{background:rgba(8,7,10,.72)!important;backdrop-filter:blur(6px)!important}
 body .pf .pf-gx-bg{
   position:fixed!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;
   z-index:0!important;pointer-events:none!important;
