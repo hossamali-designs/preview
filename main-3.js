@@ -525,299 +525,228 @@
   } catch (e) {}
 })();
 
-/* Brand gallery deck. The lightbox is React's: one <img> whose src changes as
-   you step through the project. This lays the project's whole image list out
-   as a deck on top of it, keeps React's arrows and swipe as the only controls,
-   and follows the src so the deck never disagrees with the counter. */
+/* Brand gallery, rebuilt from scratch Dec 14 2026 to the carousel reference:
+   one row of equal 4:5 cards, 8% gaps, centred on the viewport and running past
+   both edges so the neighbours are cut by the frame, the brand name above the
+   row and the campaign block below it. The row spills outside the dialog on
+   purpose. On a change the side cards fade out and the incoming card grows in.
+   Nothing from the previous gallery build is reused. */
 (function () {
-  var deck = null, srcs = [], idx = -1;
-  var CLS = ['pf-deck-c', 'pf-deck-r', 'pf-deck-l', 'pf-deck-fr', 'pf-deck-fl'];
+  var row = null, srcs = [], at = -1, popEl = null;
 
   function liveSrc(lb) {
     var i = lb.querySelector('.pf-lightbox-media > img');
     return i ? (i.getAttribute('src') || '') : '';
   }
 
-  function phoneMode(lb) {
-    var al = lb.querySelector('.pf-album-m');
-    var media = lb.querySelector('.pf-lightbox-media');
-    return !!(al && getComputedStyle(al).display !== 'none' && media && getComputedStyle(media).display === 'none');
+  function onPhone(lb) {
+    var al = lb.querySelector('.pf-album-m'), m = lb.querySelector('.pf-lightbox-media');
+    return !!(al && getComputedStyle(al).display !== 'none' && m && getComputedStyle(m).display === 'none');
+  }
+
+  function ratio(el) {
+    var im = el.firstChild;
+    return (im && im.naturalWidth && im.naturalHeight) ? im.naturalWidth / im.naturalHeight : 1.25;
+  }
+
+  function zoomOf() {
+    var pf = document.querySelector('.pf');
+    var z = pf ? parseFloat(getComputedStyle(pf).zoom) : 1;
+    return (z > 0) ? z : 1;
   }
 
   function build(lb) {
+    /* the phone gallery is a different layout and keeps the album it has today */
+    if (onPhone(lb)) { row = null; return; }
     var media = lb.querySelector('.pf-lightbox-media');
-    var phone = phoneMode(lb);
-    /* the phone gallery is a different layout and its deck is not built yet, so
-       the phone keeps the album exactly as it is today */
-    if (phone) { deck = null; return; }
-    if (!media) return;
+    var fig = media && media.closest('.pf-lightbox-figure');
+    if (!media || !fig) return;
     srcs = [].map.call(lb.querySelectorAll('.pf-album-img'), function (i) { return i.getAttribute('src'); });
-    if (srcs.length < 2) { deck = null; return; }
-    var d = document.createElement('div');
-    d.className = 'pf-deck';
-    for (var i = 0; i < srcs.length; i++) {
+    if (srcs.length < 2) { row = null; return; }
+
+    /* the brand name above the row */
+    var cap = lb.querySelector('.pf-lightbox-caption');
+    var name = cap && cap.querySelector('.pf-lightbox-name');
+    var head = lb.querySelector('.pf-gx-head');
+    if (!head) { head = document.createElement('div'); head.className = 'pf-gx-head'; }
+    if (name && name.parentElement !== head) head.appendChild(name);
+    if (head.parentElement !== fig) fig.insertBefore(head, media);
+
+    /* one row of equal cards */
+    var r = document.createElement('div');
+    r.className = 'pf-gx-row';
+    srcs.forEach(function (src, i) {
       var c = document.createElement('div');
-      c.className = 'pf-deck-card';
-      c.setAttribute('data-i', i);
+      c.className = 'pf-gx-card';
+      c.setAttribute('data-i', String(i));
       var im = document.createElement('img');
-      im.src = srcs[i];
-      im.alt = '';
-      im.loading = 'eager';
+      im.src = src; im.alt = ''; im.loading = 'eager';
       c.appendChild(im);
-      d.appendChild(c);
-    }
-    if (phone) {
-      media.classList.add('pf-deck-phone');
-      var cnt = document.createElement('div');
-      cnt.className = 'pf-deck-count';
-      media.appendChild(d);
-      media.appendChild(cnt);
-      deck = d;
-      var sx = null;
-      media.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
-      media.addEventListener('touchend', function (e) {
-        if (sx === null) return;
-        var dx = e.changedTouches[0].clientX - sx;
-        sx = null;
-        if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
-      }, { passive: true });
-      media.addEventListener('click', function (e) {
-        var c = e.target.closest && e.target.closest('.pf-deck-card');
-        if (!c || !deck) return;
-        var i = +c.getAttribute('data-i');
-        if (i !== idx) { idx = i; paint(); }
-      });
-      idx = 0;
-      size(media);
-      paint();
-      return;
-    }
-    media.appendChild(d);
-    deck = d;
-    ['prev', 'next'].forEach(function (which) {
+      r.appendChild(c);
+    });
+    media.appendChild(r);
+    row = r;
+
+    /* arrows, in the dialog, placed in px at the screen edges */
+    ['prev', 'next'].forEach(function (w) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'pf-deck-arrow pf-deck-' + which;
-      btn.setAttribute('aria-label', which === 'prev' ? 'Previous image' : 'Next image');
-      btn.textContent = which === 'prev' ? '\u2039' : '\u203A';
-      btn.addEventListener('click', function (ev) {
-        ev.stopPropagation();
-        var t = lb.querySelector('.pf-gallery-nav .pf-' + which);
+      btn.className = 'pf-gx-arrow pf-gx-' + w;
+      btn.setAttribute('aria-label', w === 'prev' ? 'Previous image' : 'Next image');
+      btn.textContent = w === 'prev' ? '\u2039' : '\u203A';
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var t = lb.querySelector('.pf-gallery-nav .pf-' + w);
         if (t) t.click();
-        syncSoon(lb);
+        soon(lb);
       });
       lb.appendChild(btn);
     });
-    placeArrows(lb);
-    var cnt0 = lb.querySelector('.pf-lightbox-count');
-    var cap = lb.querySelector('.pf-lightbox-caption');
-    if (cnt0 && cap && !cap.contains(cnt0)) cap.appendChild(cnt0);
-    media.addEventListener('click', function (e) {
-      var c = e.target.closest && e.target.closest('.pf-deck-card');
-      if (!c || !deck) return;
+
+    r.addEventListener('click', function (e) {
+      var c = e.target.closest && e.target.closest('.pf-gx-card');
+      if (!c || !row) return;
       var i = +c.getAttribute('data-i');
-      if (i === idx) return;
-      var nav = lb.querySelector(i > idx ? '.pf-gallery-nav .pf-next' : '.pf-gallery-nav .pf-prev');
+      if (i === at) return;
+      var nav = lb.querySelector(i > at ? '.pf-gallery-nav .pf-next' : '.pf-gallery-nav .pf-prev');
       if (nav) nav.click();
-      syncSoon(lb);
+      soon(lb);
     });
-    size(media);
-    orderByRatio(lb);
+
+    at = Math.max(0, srcs.indexOf(liveSrc(lb)));
+    order(lb);
+    layout(media);
+    paint();
+    arrows(lb);
   }
 
-  /* the info block is measured first and its height is reserved, so the deck
-     only ever gets what is left of the dialog: a tall portrait can never push
-     the tags, campaign line or credits out of the frame */
-  function budget(media, phone) {
-    var fig = media.closest('.pf-lightbox-figure');
-    var cap = fig ? fig.querySelector('.pf-lightbox-caption') : null;
-    var capH = cap ? Math.ceil(cap.getBoundingClientRect().height) : 0;
-    var figH = fig ? fig.clientHeight : media.clientHeight + capH;
-    var availH = Math.max(120, figH - capH - 10 - 12);
-    var mw = media.clientWidth;
-    return {
-      maxW: Math.round(mw * (phone ? 0.92 : 0.96)),
-      maxH: Math.round(availH * 0.99)
-    };
-  }
-
-  function ratioOf(el) {
-    var im = el && el.firstChild;
-    return (im && im.naturalWidth && im.naturalHeight) ? im.naturalWidth / im.naturalHeight : 1.5;
-  }
-
-  /* Every card keeps ONE box, sized to its own image ratio at the largest size
-     the gallery allows: nothing is cropped, nothing is letterboxed, and a card
-     never changes size while the row moves. Which card is active is expressed
-     as a transform only, so a step is one smooth slide. */
-  function fitBoxes(media) {
-    if (!deck) return;
-    var kids = deck.children, n = kids.length;
-    if (!n) return;
-    var W = media.clientWidth;
-    if (!W) return;
-    var maxH = budget(media, false).maxH;
-    for (var i = 0; i < n; i++) {
-      var k = kids[i], r = ratioOf(k);
-      var w = Math.min(Math.round(W * 0.76), Math.round(maxH * r));
-      var h = Math.round(w / r);
-      if (k.style.width !== w + 'px') k.style.width = w + 'px';
-      if (k.style.height !== h + 'px') k.style.height = h + 'px';
-    }
-    place(media);
-  }
-
-  /* The row: the active card centred at full size, the two beside it one step
-     down and slid out until they meet the gallery edge (or sit just beside the
-     active card when the album is portrait and there is room), everything else
-     parked behind them. Mirrored, so both sides always move by the same amount. */
-  function place(media) {
-    if (!deck) return;
-    var kids = deck.children, n = kids.length;
-    if (!n) return;
-    var W = media.clientWidth;
-    if (!W) return;
-    var ci = idx < 0 ? 0 : idx;
-    var cw = parseFloat(kids[ci].style.width) || Math.round(W * 0.76);
-    var gap = Math.round(W * 0.022);
-    var S = 0.9;
-    for (var i = 0; i < n; i++) {
-      var k = kids[i], w = parseFloat(k.style.width) || cw;
-      var d = i - ci;
-      if (d > n / 2) d -= n;
-      if (d < -n / 2) d += n;
-      var x = 0, s = 1, op = 1;
-      if (d !== 0) {
-        s = S;
-        var sw = w * S;
-        var want = cw / 2 + gap + sw / 2;         /* just clear of the active card */
-        var edge = Math.max(0, W / 2 - sw / 2);   /* outer edge on the gallery edge */
-        var step = Math.abs(d) === 1 ? Math.min(want, edge) : Math.round(cw / 2 + gap + sw);
-        x = (d < 0 ? -1 : 1) * Math.round(step);
-        op = Math.abs(d) === 1 ? 0.42 : 0;
-      }
-      var t = 'translate(-50%,-50%) translate3d(' + x + 'px,0,0) scale(' + s + ')';
-      if (k.style.transform !== t) k.style.transform = t;
-      if (k.style.opacity !== String(op)) k.style.opacity = String(op);
-    }
-  }
-
-  /* the arrows live inside the dialog (it is the top layer, so nothing can
-     cover them) and are placed in px just outside its left and right edges, at
-     its mid height: mirrored by construction, so neither can ever be off-screen
-     or hidden behind a card. */
-  function placeArrows(lb) {
-    if (!lb) return;
-    var size = 68, gap = 12, off = -(size + gap);
-    var ar = lb.querySelectorAll('.pf-deck-arrow');
-    for (var i = 0; i < ar.length; i++) {
-      var a = ar[i];
-      a.style.width = size + 'px';
-      a.style.height = size + 'px';
-      a.style.marginTop = (-size / 2) + 'px';
-      if (a.classList.contains('pf-deck-prev')) { a.style.left = off + 'px'; a.style.right = 'auto'; }
-      else { a.style.right = off + 'px'; a.style.left = 'auto'; }
-    }
-  }
-
-  /* The row has to read as one set, so the deck is ordered by aspect ratio:
-     squares sit by squares, rectangles by rectangles, portraits by portraits.
-     Three cards of nearly the same shape are what keeps the visible row even. */
-  function orderByRatio(lb) {
-    if (!deck) return;
-    var kids = [].slice.call(deck.children);
-    if (kids.length < 2) return;
-    var left = kids.length, done = false;
-    function apply() {
+  /* the album runs by shape: squares by squares, rectangles by rectangles */
+  function order(lb) {
+    if (!row) return;
+    var kids = [].slice.call(row.children), left = kids.length, done = false;
+    function go() {
       if (done) return;
       done = true;
-      kids.sort(function (a, b) { return ratioOf(a) - ratioOf(b); });
-      for (var i = 0; i < kids.length; i++) deck.appendChild(kids[i]);
-      srcs = [].map.call(deck.children, function (c) { return c.firstChild.getAttribute('src'); });
-      if (lb && lb.isConnected) render(lb);
+      kids.sort(function (a, b) { return ratio(a) - ratio(b); });
+      kids.forEach(function (k) { row.appendChild(k); });
+      srcs = [].map.call(row.children, function (k) { return k.firstChild.getAttribute('src'); });
+      at = Math.max(0, srcs.indexOf(liveSrc(lb)));
+      paint();
+      layout(row.parentElement);
     }
     kids.forEach(function (k) {
       var im = k.firstChild;
-      function fin() { if (--left <= 0) apply(); }
+      function fin() { if (--left <= 0) go(); }
       if (im.naturalWidth && im.naturalHeight) fin();
       else { im.addEventListener('load', fin, { once: true }); im.addEventListener('error', fin, { once: true }); }
     });
   }
 
-  /* React owns the image and the counter and updates them on the click, so the
-     deck re-reads the live image straight away instead of waiting for the tick:
-     the cards and the counter then move together. */
-  function syncSoon(lb) {
-    setTimeout(function () {
-      var l2 = document.querySelector('.pf-lightbox');
-      if (l2 && deck && deck.isConnected) render(l2);
-    }, 30);
-  }
-
-  function size(media) {
-    var mw = media.clientWidth, mh = media.clientHeight;
-    if (!mw) return;
-    if (media.classList.contains('pf-deck-phone')) {
-      var dlg = media.closest('.pf-lightbox');
-      var scale = dlg && dlg.offsetWidth ? dlg.getBoundingClientRect().width / dlg.offsetWidth : 1;
-      var visH = scale ? Math.round(window.innerHeight / scale) : mh;
-      var dh = Math.round(visH * 0.56);
-      var dw = Math.min(Math.round(mw * 0.86), Math.round(dh * 1.2));
-      media.style.height = Math.round(dh * 1.45) + 'px';
-      media.style.setProperty('--dh', dh + 'px');
-      media.style.setProperty('--dw', dw + 'px');
-      return;
+  /* equal 4:5 cards: the height decides the size, the row is centred on the
+     viewport and runs past both edges, so the neighbours are cut by the frame */
+  function layout(media) {
+    if (!row || !media) return;
+    var H = media.clientHeight;
+    if (!H) return;
+    var cardH = Math.round(H * 0.96);
+    var cardW = Math.round(cardH * 0.8);
+    var gap = Math.round(cardW * 0.08);
+    for (var i = 0; i < row.children.length; i++) {
+      var k = row.children[i];
+      if (k.style.width !== cardW + 'px') { k.style.width = cardW + 'px'; k.style.height = cardH + 'px'; }
     }
-    fitBoxes(media);
-    placeArrows(media.closest('.pf-lightbox'));
+    place(cardW, gap);
   }
 
-  function step(d) {
-    if (!deck || !srcs.length) return;
-    idx = (idx + d + srcs.length) % srcs.length;
-    paint();
+  function place(cardW, gap) {
+    if (!row) return;
+    var n = row.children.length;
+    for (var i = 0; i < n; i++) {
+      var k = row.children[i];
+      var d = i - at;
+      if (d > n / 2) d -= n;
+      if (d < -n / 2) d += n;
+      var x = 0, op = 1;
+      if (d === 0) { x = 0; op = 1; }
+      else if (Math.abs(d) === 1) {
+        x = (d < 0 ? -1 : 1) * Math.round(cardW + gap); /* right beside the active card */
+        op = 0.5;
+      } else {
+        x = (d < 0 ? -1 : 1) * Math.round(cardW * 2 + gap * 2);
+        op = 0;
+      }
+      var t = 'translate(-50%,-50%) translate3d(' + x + 'px,0,0)';
+      if (k.style.transform !== t) k.style.transform = t;
+      if (k.style.opacity !== String(op)) k.style.opacity = String(op);
+      k.style.zIndex = d === 0 ? '3' : (Math.abs(d) === 1 ? '2' : '1');
+    }
+  }
+
+  /* the card that just came to the middle grows in */
+  function grow(k) {
+    if (!k) return;
+    if (popEl) popEl.classList.remove('pf-gx-pop');
+    k.classList.remove('pf-gx-pop');
+    void k.offsetWidth;
+    k.classList.add('pf-gx-pop');
+    popEl = k;
   }
 
   function paint() {
-    if (!deck) return;
-    var n = srcs.length, kids = deck.children;
-    for (var i = 0; i < kids.length; i++) {
-      var dd = i - idx;
-      if (dd > n / 2) dd -= n;
-      if (dd < -n / 2) dd += n;
-      kids[i].className = 'pf-deck-card ' + (dd === 0 ? 'pf-deck-c' : dd === 1 ? 'pf-deck-r' : dd === -1 ? 'pf-deck-l' : dd > 1 ? 'pf-deck-fr' : 'pf-deck-fl');
-    }
-    if (deck.parentElement && !deck.parentElement.classList.contains('pf-deck-phone')) place(deck.parentElement);
-    var cnt = deck.parentElement.querySelector('.pf-deck-count');
-    if (cnt) cnt.textContent = (idx + 1) + ' / ' + n;
+    if (!row) return;
+    var cnt = document.querySelector('.pf-lightbox-count');
+    if (cnt) cnt.textContent = (at + 1) + ' / ' + row.children.length;
   }
 
-  function render(lb) {
-    if (!deck || !deck.isConnected) return;
-    var cur = liveSrc(lb), n = srcs.length;
-    var ni = srcs.indexOf(cur);
-    if (ni < 0) ni = 0;
-    idx = ni;
-    var kids = deck.children;
-    for (var i = 0; i < kids.length; i++) {
-      var d = i - idx;
-      if (d > n / 2) d -= n;
-      if (d < -n / 2) d += n;
-      kids[i].className = 'pf-deck-card ' + (d === 0 ? 'pf-deck-c' : d === 1 ? 'pf-deck-r' : d === -1 ? 'pf-deck-l' : d > 1 ? 'pf-deck-fr' : 'pf-deck-fl');
+  /* the arrows sit at the screen edges, level with the middle of the row */
+  function arrows(lb) {
+    if (!lb || !row) return;
+    var z = zoomOf();
+    var dlg = lb.getBoundingClientRect();
+    var media = row.parentElement.getBoundingClientRect();
+    var size = 68, pad = 22;
+    var midY = (media.top + media.height / 2 - dlg.top) / z;
+    var off = -(size + pad);
+    var ar = lb.querySelectorAll('.pf-gx-arrow');
+    for (var i = 0; i < ar.length; i++) {
+      var a = ar[i];
+      a.style.width = size + 'px';
+      a.style.height = size + 'px';
+      a.style.top = Math.round(midY - size / 2) + 'px';
+      if (a.classList.contains('pf-gx-prev')) { a.style.left = off + 'px'; a.style.right = 'auto'; }
+      else { a.style.right = off + 'px'; a.style.left = 'auto'; }
     }
-    size(deck.parentElement);
+  }
+
+  function sync(lb) {
+    if (!row || !row.isConnected) return;
+    var i = srcs.indexOf(liveSrc(lb));
+    if (i < 0) i = 0;
+    if (i !== at) { at = i; paint(); grow(row.children[at]); }
+    layout(row.parentElement);
+    arrows(lb);
+  }
+
+  function soon(lb) {
+    setTimeout(function () {
+      var l2 = document.querySelector('.pf-lightbox');
+      if (l2 && row && row.isConnected) sync(l2);
+    }, 30);
   }
 
   function tick() {
     var lb = document.querySelector('.pf-lightbox');
-    if (!lb) { if (deck) { deck = null; idx = -1; } return; }
-    if (!deck || !deck.isConnected) {
+    if (!lb) { if (row) { row = null; at = -1; popEl = null; } return; }
+    if (!row || !row.isConnected) {
       if (lb.querySelector('.pf-album-img')) build(lb);
-      if (!deck) return;
+      if (!row) return;
     }
-    if (deck.parentElement && deck.parentElement.classList.contains('pf-deck-phone')) { size(deck.parentElement); return; }
-    render(lb);
+    sync(lb);
   }
+
   setInterval(tick, 120);
-  window.addEventListener('resize', function () { var lb = document.querySelector('.pf-lightbox'); if (lb) render(lb); });
+  window.addEventListener('resize', function () {
+    var lb = document.querySelector('.pf-lightbox');
+    if (lb) sync(lb);
+  });
 })();
