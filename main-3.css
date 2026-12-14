@@ -316,7 +316,7 @@ html body .pf .pf-hero .pf-qa.pf-qa .pf-display *{
    row is NOT clipped by the dialog: the cards spill over the backdrop to the
    screen edges, as in the reference. Nothing from the previous gallery build is
    kept: new markup, new class prefix (pf-gx-), new transition. ===== */
-body .pf .pf-lightbox-media{position:relative!important;overflow:hidden!important;width:100%!important;flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;background:transparent!important}
+body .pf .pf-lightbox-media{position:relative!important;overflow:hidden!important;width:100%!important;flex:1 1 auto!important;min-height:0!important;height:auto!important;background:transparent!important}
 body .pf .pf-lightbox-media>img{opacity:0!important}
 body .pf .pf-gallery-nav,
 body .pf .pf-gallery-nav .pf-modal-arrow{display:none!important}
@@ -330,22 +330,16 @@ body .pf .pf-lightbox-figure{
   width:100%!important;max-width:none!important;
   max-height:calc(100vh - 32px)!important;overflow:visible!important;
   position:relative!important;background:transparent!important;
-  --pf-gx-ts:30px;
 }
 body .pf .pf-gallery-top{top:2px!important;right:2px!important;left:auto!important}
 
 /* the deck's own backdrop: a soft bloom of the active artwork's own colour
    sitting behind it, not a blurred copy of the picture. Two layers cross-fade
    the tint and the bloom travels in with the card that arrives. */
-/* What sits behind the deck is the Selected Work grid, and nothing else: the
-   hero, the top bar and every other section are taken out of the picture while
-   a case is open, so no headline and no avatar can read through. The blur is the
-   site's own dialog blur - .pf-dialog::backdrop{background:#050508e0;
-   backdrop-filter:blur(6px)} in main.css - at the same 6px. */
-body:has(.pf-lightbox[open]) .pf>*:not(:has(.pf-selected-work)),
-body:has(.pf-lightbox[open]) #pf-sky,
-body:has(.pf-lightbox[open]) #pf-aboutbg{visibility:hidden!important}
-body:has(.pf-lightbox[open]) .pf-dialog.pf-lightbox::backdrop{background:rgba(8,7,10,.72)!important;backdrop-filter:blur(6px)!important}
+/* the page behind the deck is blurred the way the site already blurs every
+   dialog: .pf-dialog::backdrop{background:#050508e0;backdrop-filter:blur(6px)}
+   in main.css. Same value, same feel, nothing stronger. */
+body:has(.pf-lightbox) .pf-dialog.pf-lightbox::backdrop{background:#050508e0!important;backdrop-filter:blur(6px)!important}
 body .pf .pf-gx-bg{
   position:fixed!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;
   z-index:0!important;pointer-events:none!important;
@@ -368,7 +362,7 @@ body .pf .pf-gx-head{
 }
 body .pf .pf-gx-head .pf-lightbox-name{
   font-family:var(--ds-font-display,inherit)!important;
-  font-size:calc(var(--pf-gx-ts,30px) * 1.1)!important;line-height:1.1!important;letter-spacing:.01em!important;
+  font-size:30px!important;line-height:1.1!important;letter-spacing:.01em!important;
   color:#fff!important;font-weight:400!important;margin:0!important;
 }
 
@@ -398,7 +392,7 @@ body .pf .pf-gx-card{
   pointer-events:auto!important;cursor:pointer!important;
 }
 body .pf .pf-gx-card img{
-  width:100%!important;height:100%!important;object-fit:contain!important;
+  width:100%!important;height:100%!important;object-fit:cover!important;
   display:block!important;border-radius:0!important;pointer-events:none!important;
 }
 @media (prefers-reduced-motion:reduce){
@@ -426,24 +420,24 @@ body .pf .pf-gx-arrow:hover{background:rgba(242,49,62,.92);border-color:rgba(242
 body .pf .pf-lightbox-caption{
   position:relative!important;flex:0 0 auto!important;
   display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;
-  gap:0!important;padding:20px 0 14px!important;margin:0!important;
+  gap:0!important;padding:26px 0 0!important;margin:0!important;
 }
 body .pf .pf-lightbox-caption .pf-lightbox-name{
   font-family:var(--ds-font-display,inherit)!important;
-  font-size:calc(var(--pf-gx-ts,30px) * 1)!important;line-height:1.1!important;letter-spacing:.01em!important;
+  font-size:30px!important;line-height:1.1!important;letter-spacing:.01em!important;
   color:#fff!important;font-weight:400!important;margin:0 0 6px!important;
 }
 body .pf .pf-lightbox-caption .pf-lightbox-cat{
-  font-size:calc(var(--pf-gx-ts,30px) * 0.45)!important;letter-spacing:.16em!important;text-transform:uppercase!important;
+  font-size:13.5px!important;letter-spacing:.16em!important;text-transform:uppercase!important;
   color:var(--pf-accent,#f2313e)!important;font-weight:600!important;margin:0 0 8px!important;
 }
 body .pf .pf-lightbox-caption .pf-lightbox-sum,
 body .pf .pf-lightbox-caption .pf-lightbox-summary{
-  font-size:calc(var(--pf-gx-ts,30px) * 0.58)!important;line-height:1.35!important;color:rgba(255,255,255,.92)!important;margin:0 0 6px!important;
+  font-size:17.5px!important;line-height:1.35!important;color:rgba(255,255,255,.92)!important;margin:0 0 6px!important;
 }
 body .pf .pf-lightbox-caption .pf-lightbox-detail{
-  font-size:calc(var(--pf-gx-ts,30px) * 0.45)!important;line-height:1.45!important;color:rgba(255,255,255,.55)!important;margin:0!important;
-  max-width:calc(var(--pf-gx-ts,30px) * 26)!important;
+  font-size:13.5px!important;line-height:1.45!important;color:rgba(255,255,255,.55)!important;margin:0!important;
+  max-width:760px!important;
 }
 body .pf .pf-lightbox-count{
   display:block!important;position:static!important;
