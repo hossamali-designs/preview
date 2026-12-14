@@ -1,0 +1,29 @@
+/* main-3.css — added after main.css and main-2.css so it only overrides.
+   Lightbox fit, Dec 14 2026.
+
+   The dialog is .pf-dialog.pf-lightbox. It renders inside the scaled artboard
+   (.pf carries the --pfz transform), so it is fixed to the artboard's box rather
+   than the window, and the page behind it keeps a scrollbar on each axis while
+   it is open. It is only in the DOM while it is open, so :has() is the open
+   state and nothing here touches the closed page. */
+
+/* the nav has no purpose over the overlay: hide it while the dialog is open */
+body:has(.pf-lightbox) .pf-topbar,
+body:has(.pf-lightbox) .pf-sky { display: none !important; }
+
+/* no scrollbars anywhere while the overlay is up, on either axis */
+body:has(.pf-lightbox),
+body:has(.pf-lightbox) .pf,
+body:has(.pf-lightbox) .file-card,
+body:has(.pf-lightbox) .pf-lightbox {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+body:has(.pf-lightbox) ::-webkit-scrollbar { width: 0 !important; height: 0 !important; }
+
+/* the overlay itself must never grow past the window */
+body:has(.pf-lightbox) .pf-lightbox {
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: 96vh;
+}
