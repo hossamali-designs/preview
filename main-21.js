@@ -168,6 +168,18 @@
       mark.classList.toggle("pf-fx-on", curious);
       mark.style.setProperty("display", curious ? "block" : "none", "important");
       mark.style.setProperty("opacity", curious ? "1" : "0", "important");
+      var stageEl = hero.querySelector(".pf-avatar-stage");
+      var sb = stageEl.getBoundingClientRect();
+      var par = mark.offsetParent || stageEl;
+      var pb = par.getBoundingClientRect();
+      mark.style.setProperty("width", (sb.width * 0.24).toFixed(1) + "px", "important");
+      mark.style.setProperty("height", "auto", "important");
+      mark.style.setProperty("inset", "auto", "important");
+      mark.style.setProperty("left", (sb.right - pb.left - sb.width * 0.26).toFixed(1) + "px", "important");
+      mark.style.setProperty("right", "auto", "important");
+      mark.style.setProperty("top", (sb.top - pb.top + sb.height * 0.02).toFixed(1) + "px", "important");
+      mark.style.setProperty("bottom", "auto", "important");
+      mark.style.setProperty("object-fit", "contain", "important");
     }
     if (bulb && curious) {
       bulb.classList.remove("pf-fx-on");
