@@ -13,9 +13,10 @@
     "  html body .pf .pf-hero .pf-hero-actions>.pf-btn{height:36px!important;min-height:36px!important;border-radius:999px!important;font-size:14px!important;padding:0 16px!important;display:flex!important;align-items:center!important;justify-content:center!important}",
     "  html body .pf .pf-hero .pf-hero-actions>.pf-btn-ghost{height:34px!important;min-height:34px!important;font-size:13.5px!important}",
     "  html body .pf .pf-hero .pf-avatar-stage{margin:16px 0 0!important}",
-    "  html body .pf .pf-hero .pf-avatar-stage>.pf-avatar-parallax{width:100%!important;height:auto!important;aspect-ratio:331/240!important}",
+    "  html body .pf .pf-hero .pf-avatar-stage>.pf-avatar-parallax{width:100%!important;height:240px!important;min-height:240px!important;aspect-ratio:auto!important}",
     "  html body .pf .pf-hero>.m19-talk{width:134px!important;min-width:134px!important;max-width:134px!important;height:36px!important;min-height:36px!important;margin:32px auto 0!important;padding:0 18px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;border-radius:999px!important;font-size:14px!important}",
-    "  html body .pf .pf-brandcell[data-m20dup]{display:none!important}",
+    "  html body #brands .pf-brandcell[data-m20dup]{display:none!important}",
+    "  html body .pf-brandcell[data-m20dup]{display:none!important}",
     "}"
   ].join("\n");
   var s = document.getElementById("m20");
