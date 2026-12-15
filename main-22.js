@@ -164,21 +164,38 @@
     stage.style.setProperty("overflow", "visible", "important");
     Array.prototype.forEach.call(stage.querySelectorAll("img"), function (img) {
       if (img.classList.contains("pf-fx-mark")) return;
+      img.style.setProperty("width", "100%", "important");
+      img.style.setProperty("height", "100%", "important");
+      img.style.setProperty("top", "0", "important");
+      img.style.setProperty("left", "0", "important");
       img.style.setProperty("object-fit", "contain", "important");
       img.style.setProperty("object-position", "center center", "important");
     });
   }
 
+  function space() {
+    var vw = window.innerWidth / 100;
+    var b = document.querySelector("#brands");
+    if (b) {
+      b.style.setProperty("padding-top", (4 * vw).toFixed(1) + "px", "important");
+      b.style.setProperty("padding-bottom", (6 * vw).toFixed(1) + "px", "important");
+    }
+    var top = document.querySelector("#brands .pf-brands-top");
+    if (top) top.style.setProperty("margin-bottom", (4.5 * vw).toFixed(1) + "px", "important");
+    var mq = document.querySelector("#brands .pf-brandmarquee");
+    if (mq) mq.style.setProperty("margin-top", "0", "important");
+  }
+
   function reassert() {
     if (!phone()) return;
-    try { avatar(); } catch (e) {}
+    try { avatar(); space(); } catch (e) {}
   }
 
   function run() {
     clearTimeout(t);
     t = setTimeout(function () {
       if (!phone()) { off = 0; return; }
-      try { build(); bindDrag(); paint(); avatar(); } catch (e) {}
+      try { build(); bindDrag(); paint(); avatar(); space(); } catch (e) {}
     }, 90);
   }
 
