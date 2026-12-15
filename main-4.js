@@ -291,7 +291,7 @@ var CSS=`/* main-4.css — phone layer (max-width:899px). Loaded after main-3.cs
     display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:left!important;
   }
   html body .pf .pf-cav-dots{width:100%!important;max-width:100%!important;justify-content:flex-start!important;margin:14px 0 0!important}
-  html body .pf .pf-cav-count{display:inline-block!important;position:static!important;font-size:12px!important;letter-spacing:.14em!important;color:rgba(255,255,255,.55)!important;margin:6px 0 0!important}
+  html body .pf .pf-cav-count{display:none!important;position:static!important;font-size:12px!important;letter-spacing:.14em!important;color:rgba(255,255,255,.55)!important;margin:6px 0 0!important}
   html body .pf .pf-cav-meta{gap:6px!important;max-width:100%!important}
   html body .pf .pf-cav-name{font-size:30px!important;line-height:1.05!important}
   html body .pf .pf-cav-cat{font-size:11px!important;letter-spacing:.16em!important}
@@ -330,7 +330,7 @@ var CSS=`/* main-4.css — phone layer (max-width:899px). Loaded after main-3.cs
   }
   html body .pf > #work .pf-cav-refl{display:none!important}
   html body .pf > #work .pf-cav{position:relative!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;background:none!important;-webkit-mask-image:none!important;mask-image:none!important}
-  html body .pf > #work .pf-cav-btn{position:absolute!important;top:38%!important;transform:none!important;width:42px!important;height:42px!important;border-radius:50%!important;background:rgba(12,9,10,.62)!important;border:1px solid rgba(255,255,255,.34)!important;color:#fff!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:6!important}
+  html body .pf > #work .pf-cav-btn{display:none!important}
   html body .pf > #work .pf-cav-btn svg{width:16px!important;height:16px!important}
   html body .pf > #work .pf-cav-btn.pf-cav-prev{left:8px!important;right:auto!important}
   html body .pf > #work .pf-cav-btn.pf-cav-next{right:8px!important;left:auto!important}
@@ -359,7 +359,7 @@ var CSS=`/* main-4.css — phone layer (max-width:899px). Loaded after main-3.cs
   }
   html body .pf > #work .pf-cav-meta{align-items:flex-start!important;text-align:left!important;gap:6px!important;max-width:100%!important}
   html body .pf > #work .pf-cav-dots{justify-content:center!important;width:100%!important;margin:12px 0 0!important}
-  html body .pf > #work .pf-cav-count{display:inline-block!important;position:static!important;font-size:12px!important;letter-spacing:.14em!important;color:rgba(255,255,255,.55)!important;margin:8px 0 0!important}
+  html body .pf > #work .pf-cav-count{display:none!important;position:static!important;font-size:12px!important;letter-spacing:.14em!important;color:rgba(255,255,255,.55)!important;margin:8px 0 0!important}
   html body .pf > #work .pf-cav-view{color:#e8352f!important;font-size:11px!important;letter-spacing:.14em!important}
   html body .pf > #work .pf-work-intro{font-size:13.5px!important;line-height:1.5!important;color:rgba(255,255,255,.62)!important;margin:10px 0 0!important}
 }
