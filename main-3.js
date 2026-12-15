@@ -591,13 +591,17 @@
     srcs = [].map.call(lb.querySelectorAll('.pf-album-img'), function (i) { return i.getAttribute('src'); });
     if (!srcs.length) return;
 
-    /* the brand name above the strip */
+    /* the brand name and the album's whole caption above the strip: one block,
+       so the text is never split between the top and the bottom of the screen */
     var cap = lb.querySelector('.pf-lightbox-caption');
-    var name = cap && cap.querySelector('.pf-lightbox-name');
     var head = lb.querySelector('.pf-gx-head');
     if (!head) { head = document.createElement('div'); head.className = 'pf-gx-head'; }
-    if (name && name.parentElement !== head) head.appendChild(name);
+    if (cap) {
+      while (cap.firstChild) head.appendChild(cap.firstChild);
+      if (cap.className.indexOf('pf-gx-moved') < 0) cap.className += ' pf-gx-moved';
+    }
     if (head.parentElement !== fig) fig.insertBefore(head, media);
+    pinnedFor = '';
 
     /* the bloom behind the deck: two layers that cross-fade */
     if (!bgA) {
@@ -709,7 +713,7 @@
 
     var head = lb.querySelector('.pf-gx-head');
     var cap = lb.querySelector('.pf-lightbox-caption');
-    var key = W + 'x' + H + ':' + (cap ? cap.textContent.length : 0);
+    var key = W + 'x' + H + ':' + (head ? head.textContent.length : 0);
     if (pinnedFor !== key) {
       pinnedFor = key;
       if (head) head.style.removeProperty('height');
@@ -965,6 +969,12 @@
       if (!track) return;
     }
     sync(lb);
+  }
+
+  /* the display face lands after the first paint: measure the text block again
+     once it has, so the block's pinned height is the one on screen */
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(function () { pinnedFor = ''; });
   }
 
   setInterval(tick, 120);
