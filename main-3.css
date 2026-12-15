@@ -337,6 +337,8 @@ body .pf .pf-lightbox-figure{
   overflow:visible!important;background:transparent!important;
 }
 body .pf .pf-gallery-top{top:10px!important;right:10px!important;left:auto!important}
+/* Keep the close control above the edge fade without changing its box. */
+body .pf .pf-lightbox .pf-gallery-top{z-index:10!important}
 body .pf .pf-gallery-nav,
 body .pf .pf-gallery-nav .pf-modal-arrow{display:none!important}
 
