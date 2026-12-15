@@ -42,3 +42,13 @@
   if (window.MutationObserver) new MutationObserver(dedupe).observe(document.body, { childList: true, subtree: true });
   setInterval(dedupe, 1200);
 })();
+
+(function(){
+var css=[
+"html body .pf-hero .pf-avatar-stage{height:240px!important;min-height:240px!important;overflow:hidden!important;margin-top:14px!important}",
+"html body .pf-hero .pf-avatar-stage .pf-avatar-parallax{transform:none!important;height:240px!important;overflow:hidden!important}",
+"html body .pf-hero .pf-avatar-stage .pf-avatar-tilt,html body .pf-hero .pf-avatar-stage .pf-avatar-idle{height:240px!important}",
+"html body .pf-hero .pf-avatar-stage img{height:240px!important;width:100%!important;object-fit:cover!important;border-radius:14px!important}"
+].join("\n");
+var st=document.createElement("style"); st.setAttribute("data-m20b","1"); st.textContent=css; document.head.appendChild(st);
+})();
