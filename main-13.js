@@ -2,7 +2,7 @@
 (function () {
   var CSS = [
     "@media (max-width:899px){",
-    "  html body #pf-sky{background-image:url('/preview/hero-phone.jpg') !important;background-size:cover !important;background-position:50% 100% !important;background-repeat:no-repeat !important}",
+    "  html body #pf-sky{background-image:none !important;background-color:#0e0b0c !important}",
     "  html body .pf #process .file-group-label{display:flex!important;align-items:center!important;gap:10px!important;font-size:10px!important;letter-spacing:.22em!important;text-transform:uppercase!important;color:rgba(255,255,255,.8)!important}",
     "  html body .pf #process .file-group-label:before{content:''!important;display:block!important;width:22px!important;height:1px!important;background:#e8352f!important}",
     "  html body .pf #process .pf-process-display{font-size:34px!important;line-height:1.1!important;margin:8px 0 6px!important}",
