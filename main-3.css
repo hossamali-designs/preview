@@ -542,4 +542,12 @@ body .pf .pf-c2-cv .pf-c2-dlicon{width:15px!important;height:15px!important}
     letter-spacing:-0.015em!important;
   }
 
+  /* About: its "ABOUT ME" kicker is a pseudo element drawn at 12px, half the
+     reference. Size brought to 23.04px; the uppercase setting, the weight, the
+     tracking and the red dash stay as they were. The line and its dash move up
+     so the bigger text keeps the same gap above the serif heading. */
+  html body .pf>section:has(.pf-about-grid) .pf-about::before{
+    font-size:calc(23.04px / var(--pfz))!important;
+  }
+
 }
