@@ -337,6 +337,8 @@ body .pf .pf-lightbox-figure{
   overflow:visible!important;background:transparent!important;
 }
 body .pf .pf-gallery-top{top:10px!important;right:10px!important;left:auto!important}
+/* Keep the close control above the edge fade without changing its box. */
+body .pf .pf-lightbox .pf-gallery-top{z-index:10!important}
 body .pf .pf-gallery-nav,
 body .pf .pf-gallery-nav .pf-modal-arrow{display:none!important}
 
@@ -425,24 +427,6 @@ body .pf .pf-dialog.pf-lightbox::before{
 body .pf .pf-dialog.pf-lightbox::after{
   right:0!important;left:auto!important;
   background:linear-gradient(to left,rgba(5,5,8,.97) 0%,rgba(5,5,8,.86) 34%,rgba(5,5,8,0) 100%)!important;
-}
-
-/* ===== The deck's close control, Dec 15 2026. He could not see the X against
-   the black at rest. Same button, same size, same place, same box: the glyph is
-   drawn transparent so the element keeps its own metrics, and the X is painted
-   as two white diagonals inside the disc with a brighter rim and a soft drop,
-   so it separates from the dark backdrop without touching layout at all. ===== */
-body .pf .pf-lightbox .pf-modal-close{
-  color:transparent!important;
-  background-color:rgba(14,10,11,.86)!important;
-  border:1px solid rgba(255,255,255,.62)!important;
-  box-shadow:0 2px 10px rgba(0,0,0,.55)!important;
-  background-image:
-    linear-gradient(to top right,transparent calc(50% - .85px),#fff calc(50% - .85px),#fff calc(50% + .85px),transparent calc(50% + .85px)),
-    linear-gradient(to bottom right,transparent calc(50% - .85px),#fff calc(50% - .85px),#fff calc(50% + .85px),transparent calc(50% + .85px))!important;
-  background-size:.66em .66em!important;
-  background-position:center center!important;
-  background-repeat:no-repeat!important;
 }
 
 /* the arrows sit at the screen edges, level with the middle of the strip */
