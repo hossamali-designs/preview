@@ -698,7 +698,7 @@
       fig.style.setProperty('max-width', 'none', 'important');
       fig.style.setProperty('max-height', 'none', 'important');
     }
-    lb.style.setProperty('--pf-gx-ts', Math.round(H * 0.040) + 'px');
+    lb.style.setProperty('--pf-gx-ts', Math.round(H * 0.028) + 'px');
 
     var head = lb.querySelector('.pf-gx-head');
     var cap = lb.querySelector('.pf-lightbox-caption');
@@ -726,7 +726,7 @@
     if (!stage || !track || !n) return;
     var W = stage.clientWidth, H = stage.clientHeight;
     if (!W || !H) return;
-    var maxW = Math.round(W * 0.90), maxH = Math.round(H * 0.92);
+    var maxW = Math.round(W * 0.63), maxH = Math.round(H * 0.644);
     var A = Infinity, rs = [], known = 0, i;
     for (i = 0; i < n; i++) {
       var r = ratioOf(srcs[i]);
@@ -737,7 +737,7 @@
     for (i = 0; i < n; i++) { if (!rs[i]) rs[i] = 1.25; }
     for (i = 0; i < n; i++) A = Math.min(A, maxH * maxH * rs[i], (maxW * maxW) / rs[i]);
     if (!isFinite(A) || A <= 0) return;
-    gap = Math.round(W * 0.028);
+    gap = Math.round(W * 0.0196);
     for (i = 0; i < n; i++) {
       cardW[i] = Math.round(Math.sqrt(A * rs[i]));
       cardH[i] = Math.round(Math.sqrt(A / rs[i]));
