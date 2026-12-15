@@ -8,7 +8,7 @@
     "  html body .pf .pf-hero>.pf-intro{order:3!important}",
     "  html body .pf .pf-hero>.pf-hero-actions{order:4!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;width:100%!important}",
     "  html body .pf .pf-hero>.pf-avatar-stage{order:5!important}",
-    "  html body .pf .pf-hero>.pf-hero-picker{order:6!important}",
+    "  html body .pf .pf-hero>.pf-hero-picker{display:none!important}",
     "  html body .pf .pf-hero>.m19-talk{order:7!important;width:100%!important;margin:14px 0 0!important}",
     "  html body .pf .pf-hero .pf-hero-actions>.pf-btn-primary{grid-column:1/-1!important;width:100%!important}",
     "  html body .pf .pf-hero .pf-avatar-stage{width:100%!important;max-width:100%!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}",
@@ -52,7 +52,7 @@
     var cells = document.querySelectorAll(".pf-brandcell");
     var seen = {};
     for (var i = 0; i < cells.length; i++) {
-      var im = cells[i].querySelector("img");
+      var t = (cells[i].innerHTML || "").replace(/\s+/g, " ").trim();
       var t = im && im.getAttribute("src") ? im.getAttribute("src") : (cells[i].textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
       if (!t) continue;
       if (seen[t]) { cells[i].classList.add("m19-dup"); }
