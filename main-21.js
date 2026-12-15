@@ -8,7 +8,9 @@
   var W = 899;
   var css = [
     "@media (max-width: 899px){",
-    "html body main.file-card{padding-left:8%!important;padding-right:8%!important;max-width:100%!important;width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}",
+    "html body,html body #root{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important}",
+    "html body main.file-card{padding:0!important;max-width:100%!important;width:100%!important;margin:0!important;box-sizing:border-box!important}",
+    "html body main.file-card section,html body .pf section,html body section{width:100%!important;max-width:100%!important;min-width:0!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important;padding-left:8%!important;padding-right:8%!important}",
     "html body .pf,html body #work,html body #brands,html body #services,html body #process,html body #about,html body #contact,html body #pf-sky{width:100%!important;max-width:100%!important;min-width:0!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box!important}",
     "html body .pf-hero{min-height:0!important;height:auto!important;padding:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important}",
     "html body .pf-hero>*{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}",
@@ -72,8 +74,31 @@
     });
     set(document.querySelector(".pf-nav-talk"), { display: "none" });
 
+    Array.prototype.forEach.call(document.querySelectorAll("main.file-card section, #root section, section"), function (sec) {
+      set(sec, {
+        width: "100%",
+        "max-width": "100%",
+        "min-width": "0",
+        "margin-left": "0",
+        "margin-right": "0",
+        "box-sizing": "border-box",
+        "padding-left": "8%",
+        "padding-right": "8%"
+      });
+    });
+    set(document.querySelector("main.file-card"), {
+      padding: "0",
+      width: "100%",
+      "max-width": "100%",
+      margin: "0",
+      "box-sizing": "border-box"
+    });
+
     set(document.querySelector(".pf-hero"), {
-      padding: (12.9 * vw).toFixed(1) + "px 0 0",
+      "padding-top": (12.9 * vw).toFixed(1) + "px",
+      "padding-bottom": "0",
+      "padding-left": "8%",
+      "padding-right": "8%",
       "min-height": "0",
       height: "auto",
       display: "flex",
