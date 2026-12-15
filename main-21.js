@@ -83,7 +83,8 @@
         "margin-right": "0",
         "box-sizing": "border-box",
         "padding-left": "8%",
-        "padding-right": "8%"
+        "padding-right": "8%",
+        "background-color": "transparent"
       });
     });
     set(document.querySelector("main.file-card"), {
@@ -95,6 +96,8 @@
     });
 
     set(document.querySelector(".pf-hero"), {
+      "background-color": "transparent",
+      "background-image": "none",
       "padding-top": (12.9 * vw).toFixed(1) + "px",
       "padding-bottom": "0",
       "padding-left": "8%",
