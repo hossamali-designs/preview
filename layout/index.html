@@ -137,3 +137,17 @@ lift();document.addEventListener('DOMContentLoaded',lift);setTimeout(lift,1200);
 <script src="../main-5.js?v=174704d4" defer></script></body></html>
 <script src="../main-6.js?v=39aa00cd" defer></script>
 <script src="../main-7.js?v=b0ddfde6" defer></script>
+<script>(function(){
+function fix(){
+  var imgs=document.images,i,s;
+  for(i=0;i<imgs.length;i++){
+    s=imgs[i].getAttribute("src")||"";
+    if(s.indexOf("/preview/layout/")>-1){imgs[i].setAttribute("src",s.replace("/preview/layout/","/preview/"));}
+    var ss=imgs[i].getAttribute("srcset")||"";
+    if(ss.indexOf("/preview/layout/")>-1){imgs[i].setAttribute("srcset",ss.split("/preview/layout/").join("/preview/"));}
+  }
+}
+document.addEventListener("DOMContentLoaded",fix);
+try{new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","srcset"]});}catch(e){}
+setInterval(fix,700);
+})();</script>
