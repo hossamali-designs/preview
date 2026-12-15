@@ -663,19 +663,44 @@
     }
     function go(n){ idx=(n+slots.length)%slots.length; render(); }
     /* autoplay runs until the person takes over: any click inside the carousel stops it for good */
-    function stopAuto(){ if(timer){ clearInterval(timer); timer=null; } }
-    prev.addEventListener('click',function(){ go(idx-1); stopAuto(); });
-    next.addEventListener('click',function(){ go(idx+1); stopAuto(); });
-    wrap.addEventListener('pointerdown',stopAuto);
-    wrap.addEventListener('touchstart',stopAuto,{passive:true});
-    function restart(){ stopAuto(); timer=setInterval(function(){ go(idx+1); },5000); }
+    var taken=false, arm=null;
+    function stopAuto(){ if(timer){ clearInterval(timer); timer=null; } if(arm){ clearTimeout(arm); arm=null; } }
+    prev.addEventListener('click',function(){ taken=true; go(idx-1); stopAuto(); });
+    next.addEventListener('click',function(){ taken=true; go(idx+1); stopAuto(); });
+    wrap.addEventListener('pointerdown',function(){ taken=true; stopAuto(); });
+    wrap.addEventListener('touchstart',function(){ taken=true; stopAuto(); },{passive:true});
+    /* Dec 15 2026: the panels stand still until two seconds after the section is
+       in front of the visitor, then advance every five seconds as before. Nothing
+       starts on page load, so nobody arrives at the hero with the carousel
+       already mid-cycle. The arrows work from the first moment and still stop
+       the autoplay for good. */
+    function restart(){
+      if(taken) return;
+      stopAuto();
+      arm=setTimeout(function(){
+        arm=null;
+        if(taken) return;
+        go(idx+1);
+        timer=setInterval(function(){ go(idx+1); },5000);
+      },2000);
+    }
     window.addEventListener('resize',size);
     /* the page zoom settles after load, so keep the panels in step with the real width */
     if(window.ResizeObserver){
       var ro=new ResizeObserver(function(){ if(Math.abs(vp.clientWidth-lastW)>1) size(); });
       ro.observe(vp);
     }
-    size(); restart();
+    size();
+    /* the clock starts when the section first comes into view, not on load */
+    (function(){
+      var sec=wrap.closest('section')||wrap, armed=false;
+      function armAuto(){ if(armed) return; armed=true; restart(); }
+      if(!window.IntersectionObserver){ armAuto(); return; }
+      var io=new IntersectionObserver(function(es){
+        for(var i=0;i<es.length;i++){ if(es[i].isIntersecting){ io.disconnect(); armAuto(); break; } }
+      },{threshold:0.25});
+      io.observe(sec);
+    })();
     [250,700,1500,2600].forEach(function(ms){ setTimeout(function(){ if(Math.abs(vp.clientWidth-lastW)>1) size(); },ms); });
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ wrap.classList.remove('pf-cav-noanim'); }); });
   }
