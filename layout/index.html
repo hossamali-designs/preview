@@ -151,3 +151,17 @@ document.addEventListener("DOMContentLoaded",fix);
 try{new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","srcset"]});}catch(e){}
 setInterval(fix,700);
 })();</script>
+<script>(function(){
+function fix(){
+  var a=document.images,i,s,ss;
+  for(i=0;i<a.length;i++){
+    s=a[i].getAttribute("src")||"";
+    if(s.indexOf("./")===0&&s.indexOf("../")!==0){a[i].setAttribute("src","../"+s.slice(2));}
+    ss=a[i].getAttribute("srcset")||"";
+    if(ss.indexOf("./")===0&&ss.indexOf("../")!==0){a[i].setAttribute("srcset","../"+ss.slice(2));}
+  }
+}
+document.addEventListener("DOMContentLoaded",fix);
+try{new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","srcset"]});}catch(e){}
+setInterval(fix,600);
+})();</script>
