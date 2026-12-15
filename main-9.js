@@ -6,6 +6,7 @@
     "html body .pf .pf-cav-dots{display:flex!important;justify-content:center!important;margin:16px auto 0!important;height:auto!important;gap:7px!important}",
     "html body .pf .pf-cav-dot{width:6px!important;height:6px!important;min-width:6px!important;border-radius:50%!important}",
     "html body .pf .pf-bpager-count{display:none!important}",
+    "html body .pf .pf-bpager-btn{display:none!important}",
     "html body .pf .pf-brandrow{overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;-ms-overflow-style:none!important}",
     "html body .pf .pf-brandrow::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}",
     "html body .pf .pf-brandtrack{animation:none!important;transform:none!important;will-change:auto!important}"
