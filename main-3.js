@@ -540,6 +540,9 @@
   var bgA = null, bgB = null, bgOn = null;
   var lastOff = null, pinnedFor = '';
   var COPY = 3;
+  /* an album of one or two pictures is a row of its own: every picture shows
+     once, side by side, and there is nothing to slide */
+  var flat = false;
 
   function zoom() {
     var pf = document.querySelector('.pf');
@@ -574,7 +577,7 @@
   }
 
   function reset() {
-    stage = null; track = null; at = -1; n = 0;
+    stage = null; track = null; at = -1; n = 0; flat = false;
     cardW = []; cardH = []; gap = 0;
     bgA = null; bgB = null; bgOn = null; lastOff = null; pinnedFor = '';
   }
@@ -610,15 +613,19 @@
       sizeBg();
     }
 
-    /* one strip of three copies */
+    /* one strip of three copies, so the middle card always has a neighbour on
+       each side. A two-picture album is built once instead: its pictures are the
+       whole row, and the row is centred as one piece. */
+    flat = srcs.length <= 2;
+    var copies = flat ? 1 : COPY;
     var old = media.querySelector('.pf-gx-row');
     if (old) old.parentNode.removeChild(old);
     var row = document.createElement('div');
-    row.className = 'pf-gx-row';
+    row.className = 'pf-gx-row' + (flat ? ' pf-gx-flat' : '');
     track = document.createElement('div');
     track.className = 'pf-gx-track';
     var c, i;
-    for (c = 0; c < COPY; c++) {
+    for (c = 0; c < copies; c++) {
       for (i = 0; i < srcs.length; i++) {
         var card = document.createElement('div');
         card.className = 'pf-gx-card';
@@ -742,13 +749,28 @@
       cardW[i] = Math.round(Math.sqrt(A * rs[i]));
       cardH[i] = Math.round(Math.sqrt(A / rs[i]));
     }
+    /* the row of a two-picture album is one object: it has to sit between the
+       screen's edge fades, and both pictures shrink by the same factor if it
+       does not, so they stay the same weight as each other */
+    if (flat && n > 1) {
+      var total = gap * (n - 1), j;
+      for (j = 0; j < n; j++) total += cardW[j];
+      var room = W - 2 * Math.max(150, Math.round(W * 0.05));
+      if (total > room) {
+        var f = room / total;
+        for (j = 0; j < n; j++) {
+          cardW[j] = Math.max(40, Math.round(cardW[j] * f));
+          cardH[j] = Math.max(40, Math.round(cardH[j] * f));
+        }
+      }
+    }
     var all = track.children;
     for (i = 0; i < all.length; i++) {
       var k = i % n, el = all[i];
       var w = cardW[k] + 'px', h = cardH[k] + 'px';
       if (el.style.width !== w) el.style.width = w;
       if (el.style.height !== h) el.style.height = h;
-      el.style.marginRight = gap + 'px';
+      el.style.marginRight = (flat && i === all.length - 1) ? '0px' : gap + 'px';
     }
   }
 
@@ -756,15 +778,50 @@
      middle; the others only lose brightness, they never change size */
   function place() {
     if (!track || !n || at < 0) return;
-    var ci = n + at, off = 0, i;
+    var all = track.children, i, d, k, a, op;
+    /* the two-picture row: centred as a whole, the current picture lit, the
+       other one there beside it. Nothing slides, nothing repeats. */
+    if (flat) {
+      for (i = 0; i < all.length; i++) {
+        k = +all[i].getAttribute('data-i');
+        op = (k === at) ? '1' : '0.55';
+        if (all[i].style.opacity !== op) all[i].style.opacity = op;
+        all[i].style.zIndex = (k === at) ? '3' : '2';
+      }
+      var tf = 'translate3d(-50%,-50%,0)';
+      if (track.style.transform !== tf) track.style.transform = tf;
+      lastOff = null;
+      return;
+    }
+    var ci = n + at, off = 0, cOff = [];
+    for (i = 0; i < all.length; i++) {
+      cOff[i] = off + (cardW[i % n] || 0) / 2;
+      off += (cardW[i % n] || 0) + gap;
+    }
+    off = 0;
     for (i = 0; i < ci; i++) off += (cardW[i % n] || 0) + gap;
     off += (cardW[at] || 0) / 2;
-    var all = track.children;
+    /* the strip carries three copies of the album so the middle card always has
+       a neighbour; on a short album that puts the same picture in two places on
+       screen at once. Each picture is drawn once: the copy of it nearest the
+       card you are on wins, and every other copy of that picture goes dark. */
+    var order = [];
     for (i = 0; i < all.length; i++) {
-      var d = ((i - ci) % n + n) % n;
+      d = ((i - ci) % n + n) % n;
       if (d > n / 2) d -= n;
-      var a = Math.abs(d);
-      var op = a === 0 ? '1' : (a === 1 ? '0.5' : (a === 2 ? '0.26' : '0'));
+      a = Math.abs(d);
+      if (a > 2) { if (all[i].style.opacity !== '0') all[i].style.opacity = '0'; continue; }
+      order.push([Math.abs(cOff[i] - cOff[ci]), a, i]);
+    }
+    order.sort(function (p, q) { return p[0] - q[0] || p[1] - q[1] || p[2] - q[2]; });
+    var shown = {};
+    for (var o = 0; o < order.length; o++) {
+      i = order[o][2]; a = order[o][1];
+      d = ((i - ci) % n + n) % n;
+      if (d > n / 2) d -= n;
+      k = ((at + d) % n + n) % n;
+      op = shown[k] ? '0' : (a === 0 ? '1' : (a === 1 ? '0.5' : '0.26'));
+      shown[k] = 1;
       if (all[i].style.opacity !== op) all[i].style.opacity = op;
       all[i].style.zIndex = a === 0 ? '3' : (a === 1 ? '2' : '1');
     }
