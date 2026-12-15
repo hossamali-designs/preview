@@ -427,6 +427,27 @@ body .pf .pf-dialog.pf-lightbox::after{
   background:linear-gradient(to left,rgba(5,5,8,.97) 0%,rgba(5,5,8,.86) 34%,rgba(5,5,8,0) 100%)!important;
 }
 
+/* ===== The deck's close control, Dec 15 2026. He could not see the X against
+   the black at rest. Same button, same size, same place: the glyph is drawn
+   transparent so the box keeps its metrics, and two bars in pure white draw a
+   thicker X inside the same disc, with a brighter rim and a soft drop so it
+   separates from the dark backdrop. ===== */
+body .pf .pf-lightbox .pf-modal-close{
+  position:relative!important;
+  color:transparent!important;
+  background:rgba(14,10,11,.82)!important;
+  border:1px solid rgba(255,255,255,.58)!important;
+  box-shadow:0 2px 10px rgba(0,0,0,.55)!important;
+}
+body .pf .pf-lightbox .pf-modal-close::before,
+body .pf .pf-lightbox .pf-modal-close::after{
+  content:""!important;position:absolute!important;left:50%!important;top:50%!important;
+  width:.70em!important;height:.12em!important;background:#fff!important;border-radius:.06em!important;
+  pointer-events:none!important;
+}
+body .pf .pf-lightbox .pf-modal-close::before{transform:translate(-50%,-50%) rotate(45deg)!important}
+body .pf .pf-lightbox .pf-modal-close::after{transform:translate(-50%,-50%) rotate(-45deg)!important}
+
 /* the arrows sit at the screen edges, level with the middle of the strip */
 body .pf .pf-gx-arrow{
   position:absolute!important;
