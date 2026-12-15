@@ -183,7 +183,13 @@
     var top = document.querySelector("#brands .pf-brands-top");
     if (top) top.style.setProperty("margin-bottom", (4.5 * vw).toFixed(1) + "px", "important");
     var mq = document.querySelector("#brands .pf-brandmarquee");
-    if (mq) mq.style.setProperty("margin-top", "0", "important");
+    if (mq) {
+      mq.style.setProperty("margin-top", "0", "important");
+      mq.style.setProperty("top", "0", "important");
+      mq.style.setProperty("padding-bottom", "0", "important");
+    }
+    var foot = document.querySelector("#brands .pf-brands-foot");
+    if (foot) foot.style.setProperty("top", "0", "important");
   }
 
   function reassert() {
