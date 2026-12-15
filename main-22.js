@@ -165,7 +165,7 @@
     Array.prototype.forEach.call(stage.querySelectorAll("img"), function (img) {
       if (img.classList.contains("pf-fx-mark")) return;
       img.style.setProperty("width", "100%", "important");
-      img.style.setProperty("height", "100%", "important");
+      img.style.setProperty("height", "auto", "important");
       img.style.setProperty("top", "0", "important");
       img.style.setProperty("left", "0", "important");
       img.style.setProperty("object-fit", "contain", "important");
