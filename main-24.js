@@ -26,6 +26,11 @@
     }
     if (st) {
       var h = Math.round(st.getBoundingClientRect().width) + "px";
+      Array.prototype.forEach.call(st.querySelectorAll(".pf-avatar-parallax,.pf-avatar-tilt,.pf-avatar-idle"), function (wrap) {
+        setIf(wrap, "height", h);
+        setIf(wrap, "top", "0px");
+        setIf(wrap, "transform", "none");
+      });
       Array.prototype.forEach.call(st.querySelectorAll("img"), function (img) {
         if (img.classList.contains("pf-fx-mark")) return;
         setIf(img, "height", h);
