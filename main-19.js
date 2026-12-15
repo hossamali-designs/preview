@@ -21,8 +21,7 @@
     "  html body .pf .pf-brandcell.m19-dup{display:none!important}",
     "  html body .pf #brands .pf-bpager-btn{display:none!important}",
     "}"
-  ].join("
-");
+  ].join("\n");
   var s = document.getElementById("m19");
   if (s) s.remove();
   s = document.createElement("style");
