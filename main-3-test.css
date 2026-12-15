@@ -428,25 +428,22 @@ body .pf .pf-dialog.pf-lightbox::after{
 }
 
 /* ===== The deck's close control, Dec 15 2026. He could not see the X against
-   the black at rest. Same button, same size, same place: the glyph is drawn
-   transparent so the box keeps its metrics, and two bars in pure white draw a
-   thicker X inside the same disc, with a brighter rim and a soft drop so it
-   separates from the dark backdrop. ===== */
+   the black at rest. Same button, same size, same place, same box: the glyph is
+   drawn transparent so the element keeps its own metrics, and the X is painted
+   as two white diagonals inside the disc with a brighter rim and a soft drop,
+   so it separates from the dark backdrop without touching layout at all. ===== */
 body .pf .pf-lightbox .pf-modal-close{
-  position:relative!important;
   color:transparent!important;
-  background:rgba(14,10,11,.82)!important;
-  border:1px solid rgba(255,255,255,.58)!important;
+  background-color:rgba(14,10,11,.86)!important;
+  border:1px solid rgba(255,255,255,.62)!important;
   box-shadow:0 2px 10px rgba(0,0,0,.55)!important;
+  background-image:
+    linear-gradient(to top right,transparent calc(50% - .85px),#fff calc(50% - .85px),#fff calc(50% + .85px),transparent calc(50% + .85px)),
+    linear-gradient(to bottom right,transparent calc(50% - .85px),#fff calc(50% - .85px),#fff calc(50% + .85px),transparent calc(50% + .85px))!important;
+  background-size:.66em .66em!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
 }
-body .pf .pf-lightbox .pf-modal-close::before,
-body .pf .pf-lightbox .pf-modal-close::after{
-  content:""!important;position:absolute!important;left:50%!important;top:50%!important;
-  width:.70em!important;height:.12em!important;background:#fff!important;border-radius:.06em!important;
-  pointer-events:none!important;
-}
-body .pf .pf-lightbox .pf-modal-close::before{transform:translate(-50%,-50%) rotate(45deg)!important}
-body .pf .pf-lightbox .pf-modal-close::after{transform:translate(-50%,-50%) rotate(-45deg)!important}
 
 /* the arrows sit at the screen edges, level with the middle of the strip */
 body .pf .pf-gx-arrow{
