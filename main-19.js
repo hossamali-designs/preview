@@ -52,7 +52,8 @@
     var cells = document.querySelectorAll(".pf-brandcell");
     var seen = {};
     for (var i = 0; i < cells.length; i++) {
-      var t = (cells[i].textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+      var im = cells[i].querySelector("img");
+      var t = im && im.getAttribute("src") ? im.getAttribute("src") : (cells[i].textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
       if (!t) continue;
       if (seen[t]) { cells[i].classList.add("m19-dup"); }
       else seen[t] = 1;
