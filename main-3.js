@@ -904,7 +904,7 @@
     if (!lb || !lb.open) { if (stage) reset(); return; }
     if (!track || !track.isConnected || !lb.contains(track)) {
       reset();
-      if (lb.querySelector('.pf-album-img')) { build(lb); makeArrows(lb); }
+      if (lb.querySelector('.pf-album-img')) { build(lb); makeArrows(lb); arrows(lb); }
       if (!track) return;
     }
     sync(lb);
