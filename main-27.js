@@ -20,6 +20,8 @@
     "html body .pf-selected-work .pf-work-name{font-size:4vw!important;line-height:1.15!important;margin-top:2vw!important}",
     "html body .pf-selected-work .pf-work-meta{font-size:3vw!important;line-height:1.3!important;margin-top:0.8vw!important}",
     "html body .pf-selected-work .pf-work-tag{font-size:2.7vw!important}",
+    "html body .pf-selected-work .pf-work-card{border:1.5px solid rgba(242,49,62,0.9)!important;border-radius:16px!important;background:rgb(13,10,11)!important;overflow:hidden!important;box-shadow:rgba(242,49,62,0.7) 0 0 0 1px,rgba(242,49,62,0.6) 0 0 4.6vw 0.5vw,rgba(242,49,62,0.38) 0 0 11vw 2.6vw,rgba(242,49,62,0.2) 0 0 23vw 6.8vw,rgba(242,49,62,0.18) 0 0 6.8vw inset!important;transition:border-color 0.22s,box-shadow 0.22s,transform 0.22s!important}",
+    "html body .pf-selected-work .pf-work-card:active{border-color:rgba(242,49,62,1)!important}",
     "}"
   ].join("\n");
 
@@ -45,6 +47,19 @@
     Array.prototype.forEach.call(document.querySelectorAll(".pf-cav-side-r img"), function (im) {
       im.style.setProperty("transform", "rotateY(-24deg)", "important");
       im.style.setProperty("transform-origin", "0 50%", "important");
+    });
+    var vw = window.innerWidth / 100;
+    Array.prototype.forEach.call(document.querySelectorAll(".pf-selected-work .pf-work-card"), function (c) {
+      c.style.setProperty("border", "1.5px solid rgba(242,49,62,0.9)", "important");
+      c.style.setProperty("border-radius", "16px", "important");
+      c.style.setProperty("background", "rgb(13,10,11)", "important");
+      c.style.setProperty("overflow", "hidden", "important");
+      c.style.setProperty("box-shadow",
+        "rgba(242,49,62,0.7) 0 0 0 1px," +
+        "rgba(242,49,62,0.6) 0 0 " + (4.6 * vw).toFixed(1) + "px " + (0.5 * vw).toFixed(1) + "px," +
+        "rgba(242,49,62,0.38) 0 0 " + (11 * vw).toFixed(1) + "px " + (2.6 * vw).toFixed(1) + "px," +
+        "rgba(242,49,62,0.2) 0 0 " + (23 * vw).toFixed(1) + "px " + (6.8 * vw).toFixed(1) + "px," +
+        "rgba(242,49,62,0.18) 0 0 " + (6.8 * vw).toFixed(1) + "px inset", "important");
     });
     Array.prototype.forEach.call(document.querySelectorAll(".pf-selected-work .pf-work-imgwrap"), function (w) {
       var b = w.getBoundingClientRect();
