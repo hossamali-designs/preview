@@ -385,7 +385,7 @@
     var secs=document.querySelectorAll('#root section, section');
     for(var i=0;i<secs.length;i++){ guard(secs[i],'scroll-margin-top','52px'); }
   }
-  function fix(){ unsnapRootOnly(); hero(); mark(); services(); proc(); processFit(); icons(); closing(); brands(); brandAlign(); contactFit(); about(); scrollMargin(); }
+  function fix(){ unsnapRootOnly(); if(window.innerWidth>899) return; hero(); mark(); services(); proc(); processFit(); icons(); closing(); brands(); brandAlign(); contactFit(); about(); scrollMargin(); }
   function unsnapRootOnly(){
     var root=document.getElementById('root');
     if(root) root.style.setProperty('scroll-snap-type','none','important');
