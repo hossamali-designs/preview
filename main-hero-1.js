@@ -41,6 +41,8 @@
       imgs[j].style.setProperty('display', imgs[j]===active?'block':'none','important');
     }
 
+    var ip2=function(p,v){ sec.style.setProperty(p,v,'important'); };
+    ip2('min-height','0'); ip2('height','auto'); ip2('max-height','none');
     var st=document.createElement('style');
     st.id='pf-hero-fluid-css';
     st.textContent = [
