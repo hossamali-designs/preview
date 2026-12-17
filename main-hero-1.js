@@ -34,6 +34,9 @@
     var order=[kick, qa, intro, act, slot, stage];
     for(var i=0;i<order.length;i++){ if(order[i]) sec.appendChild(order[i]); }
 
+    // the phone design hides this filter row entirely; take it out of the page
+    var pk=sec.querySelector('.pf-hero-picker');
+    if(pk && pk.parentNode) pk.parentNode.removeChild(pk);
     // inline values win over whatever the page's own scripts already wrote
     function put(el,map){ if(!el) return; for(var k in map){ el.style.setProperty(k,map[k],'important'); } }
     put(kick,{'position':'static','margin':'0','padding':'0','height':'auto','transform':'none'});
