@@ -34,17 +34,6 @@
     var order=[kick, qa, intro, act, slot, stage];
     for(var i=0;i<order.length;i++){ if(order[i]) sec.appendChild(order[i]); }
 
-    // one visible pose frame
-    var imgs=stage.querySelectorAll('img');
-    var active=stage.querySelector('img.pf-pose-on')||imgs[0]||null;
-    for(var j=0;j<imgs.length;j++){
-      imgs[j].style.setProperty('display', imgs[j]===active?'block':'none','important');
-    }
-
-    // the old build hid this row while the hero carried its class; keep it hidden
-    var pk=sec.querySelector('.pf-hero-picker');
-    if(pk) pk.style.setProperty('display','none','important');
-    var ip2=function(p,v){ sec.style.setProperty(p,v,'important'); };
     // inline values win over whatever the page's own scripts already wrote
     function put(el,map){ if(!el) return; for(var k in map){ el.style.setProperty(k,map[k],'important'); } }
     put(kick,{'position':'static','margin':'0','padding':'0','height':'auto','transform':'none'});
