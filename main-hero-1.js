@@ -45,6 +45,27 @@
     var pk=sec.querySelector('.pf-hero-picker');
     if(pk) pk.style.setProperty('display','none','important');
     var ip2=function(p,v){ sec.style.setProperty(p,v,'important'); };
+    // inline values win over whatever the page's own scripts already wrote
+    function put(el,map){ if(!el) return; for(var k in map){ el.style.setProperty(k,map[k],'important'); } }
+    put(kick,{'position':'static','margin':'0','padding':'0','height':'auto','transform':'none'});
+    put(qa,{'position':'static','margin':'18px 0 0','padding':'0','height':'auto','max-height':'none','transform':'none'});
+    put(sec.querySelector('.pf-question'),{'position':'static','margin':'0','padding':'0','height':'auto','max-height':'none',
+      'font-size':'clamp(28px,9.2vw,46px)','line-height':'1.06','width':'100%','max-width':'100%'});
+    put(intro,{'position':'static','margin':'18px 0 0','padding':'0','height':'auto','max-height':'none',
+      'font-size':'clamp(13px,3.7vw,16px)','line-height':'1.45','width':'100%','max-width':'100%'});
+    put(act,{'position':'static','margin':'22px 0 0','padding':'0','height':'auto','max-height':'none',
+      'display':'grid','grid-template-columns':'1fr 1fr','gap':'10px','width':'100%'});
+    var pri=act.querySelector('.pf-btn-primary'); if(pri) pri.style.setProperty('grid-column','1/-1','important');
+    put(slot,{'display':'flex','align-items':'flex-end','justify-content':'flex-start','margin':'20px 0 0',
+      'padding':'0 0 0 4%','height':'auto','width':'100%','position':'relative'});
+    put(stage,{'position':'relative','inset':'auto','display':'block','width':'min(78vw,320px)','max-width':'min(78vw,320px)',
+      'height':'auto','max-height':'none','aspect-ratio':'1/1','margin':'10px auto 0','padding':'0','transform':'none'});
+    var si=stage.querySelectorAll('img');
+    for(var k2=0;k2<si.length;k2++){ si[k2].style.setProperty('position','absolute','important');
+      si[k2].style.setProperty('left','0','important'); si[k2].style.setProperty('top','0','important');
+      si[k2].style.setProperty('width','100%','important'); si[k2].style.setProperty('height','100%','important');
+      si[k2].style.setProperty('object-fit','contain','important'); si[k2].style.setProperty('object-position','50% 100%','important'); }
+
     ip2('min-height','0'); ip2('height','auto'); ip2('max-height','none');
     var st=document.createElement('style');
     st.id='pf-hero-fluid-css';
