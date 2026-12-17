@@ -1,0 +1,39 @@
+/* phone layout at first paint. every rule is inside the phone breakpoint. */
+@media (max-width:899px){
+  html body .pf .pf-hero{
+    display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+    align-items:stretch!important;height:auto!important;min-height:0!important;max-height:none!important;
+    padding:72px 8% 24px!important;margin:0!important;overflow:visible!important;box-sizing:border-box!important;
+  }
+  html body .pf .pf-hero>.pf-kicker{position:static!important;margin:0!important;padding:0!important;height:auto!important;transform:none!important}
+  html body .pf .pf-hero>.pf-qa{position:static!important;margin:18px 0 0!important;padding:0!important;height:auto!important;max-height:none!important;transform:none!important}
+  html body .pf .pf-hero .pf-question{
+    position:static!important;margin:0!important;padding:0!important;height:auto!important;max-height:none!important;
+    font-size:clamp(28px,9.2vw,46px)!important;line-height:1.06!important;letter-spacing:-.02em!important;
+    width:100%!important;max-width:100%!important;display:block!important;
+  }
+  html body .pf .pf-hero .pf-question span{display:block!important;position:static!important}
+  html body .pf .pf-hero>.pf-intro{
+    position:static!important;margin:18px 0 0!important;padding:0!important;height:auto!important;max-height:none!important;
+    font-size:clamp(13px,3.7vw,16px)!important;line-height:1.45!important;width:100%!important;max-width:100%!important;
+  }
+  html body .pf .pf-hero>.pf-hero-actions{
+    position:static!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;
+    align-items:center!important;margin:22px 0 0!important;height:auto!important;max-height:none!important;width:100%!important;
+  }
+  html body .pf .pf-hero .pf-hero-actions>.pf-btn-primary{grid-column:1/-1!important;width:100%!important}
+  html body .pf .pf-hero>.pf-hero-picker{display:none!important}
+  html body .pf .pf-hero>.pf-avatar-stage{
+    position:relative!important;inset:auto!important;display:block!important;
+    width:min(78vw,320px)!important;max-width:min(78vw,320px)!important;height:auto!important;max-height:none!important;
+    aspect-ratio:1/1!important;margin:10px auto 0!important;padding:0!important;transform:none!important;overflow:visible!important;
+  }
+  html body .pf .pf-hero .pf-avatar-stage img{
+    position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;
+    max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:50% 100%!important;
+  }
+  html body .pf .pf-hero .pf-avatar-stage>.pf-fx-mark{
+    left:3%!important;top:3%!important;right:auto!important;bottom:auto!important;width:15%!important;height:auto!important;
+    position:absolute!important;transform:none!important;opacity:1!important;visibility:visible!important;
+  }
+}
