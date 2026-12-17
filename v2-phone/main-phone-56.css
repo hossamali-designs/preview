@@ -1,0 +1,9 @@
+@media (max-width:899px){
+  /* step 2+ content is taller than one screen; let the contact section grow instead of clipping the Next Step button */
+  html:root:root body .pf-cta:has(.pf-c2-right[data-c3step="2"]),
+  html:root:root body .pf-cta:has(.pf-c2-right[data-c3step="3"]),
+  html:root:root body .pf-cta:has(.pf-c2-right[data-c3step="4"]){
+    height:auto !important;
+    max-height:none !important;
+  }
+}
