@@ -49,7 +49,7 @@
     var vh=window.innerHeight||900;
     var hr=h.getBoundingClientRect();
     var stTop=st.getBoundingClientRect().top-hr.top;
-    var reserve=76;
+    var reserve=20;
     var avail=vh-hr.top-stTop-reserve-24;
     var w=Math.min(Math.round(window.innerWidth*0.78),320);
     w=Math.max(120,Math.min(w,Math.round(avail)));
@@ -73,11 +73,11 @@
     var w=Math.round(parseFloat(st.style.width)||st.offsetWidth);
     if(!w) return;
     var shortH=window.innerHeight<820;
-    set(mk,'left','17%');
-    set(mk,'top','auto');
+    set(mk,'left','3%');
+    set(mk,'top','3%');
     set(mk,'right','auto');
-    set(mk,'bottom','calc(100% + 6px)');
-    set(mk,'width',Math.round(w*(shortH?0.13:0.17))+'px');
+    set(mk,'bottom','auto');
+    set(mk,'width',Math.round(w*(shortH?0.12:0.15))+'px');
     set(mk,'height','auto');
     set(mk,'max-width','none');
     set(mk,'max-height','none');
