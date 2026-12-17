@@ -6,8 +6,10 @@
     s0.textContent=s0.textContent+'@keyframes pf-mark-bob-s{0%,100%{translate:0 0}50%{translate:0 -2px}}';
     document.head.appendChild(s0);
   }
-  var fl=document.querySelector('.pf-footer-logo');
-  if(fl&&fl.parentNode) fl.parentNode.removeChild(fl);
+  if(window.innerWidth<=899){
+    var fl=document.querySelector('.pf-footer-logo');
+    if(fl&&fl.parentNode) fl.parentNode.removeChild(fl);
+  }
 
   function set(el,prop,val){ if(el) el.style.setProperty(prop,val,'important'); }
 
