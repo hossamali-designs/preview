@@ -23,6 +23,11 @@
     if(mk){
       mk.className=MARK_CLASS;
       slot.appendChild(mk);
+      var ip=function(p,v){ mk.style.setProperty(p,v,'important'); };
+      ip('position','static'); ip('top','auto'); ip('left','auto'); ip('right','auto'); ip('bottom','auto');
+      ip('z-index','auto'); ip('transform','none'); ip('margin','0'); ip('display','block');
+      ip('width','var(--pf-mark-w,52px)'); ip('height','auto'); ip('max-width','none'); ip('max-height','none');
+      ip('opacity','1'); ip('visibility','visible');
     }
 
     // rebuild the order: kicker, heading, paragraph, buttons, mark, head
