@@ -14,71 +14,109 @@
   function hero(){
     var h=document.querySelector('.pf-hero');
     if(!h) return;
-    // the hero is a plain flow column: nothing is absolutely positioned except the mark inside the head stage
+    // content height, no viewport height, no negative margins
+    set(h,'min-height','0');
+    set(h,'height','auto');
+    set(h,'max-height','none');
+    set(h,'justify-content','flex-start');
     set(h,'display','flex');
     set(h,'flex-direction','column');
-    set(h,'justify-content','flex-start');
-    set(h,'align-content','normal');
-    set(h,'height','auto');
-    set(h,'min-height','0');
-    set(h,'max-height','none');
-    set(h,'padding-top','72px');
-    set(h,'padding-bottom','24px');
+    set(h,'padding','72px 8% 24px');
     set(h,'overflow','visible');
-    set(h,'row-gap','0');
-    var kick=h.querySelector('.pf-kicker');
-    if(kick){ set(kick,'position','static'); set(kick,'margin-top','0'); set(kick,'height','auto'); }
-    var qa=h.querySelector('.pf-qa');
-    if(qa){ set(qa,'position','static'); set(qa,'margin','18px 0 0'); set(qa,'padding','0'); set(qa,'height','auto'); set(qa,'max-height','none'); set(qa,'transform','none'); }
-    var q=h.querySelector('.pf-question');
-    if(q){ set(q,'position','static'); set(q,'margin','0'); set(q,'padding','0'); set(q,'height','auto'); set(q,'max-height','none');
-           set(q,'font-size','clamp(28px, 9.2vw, 46px)'); set(q,'line-height','1.06'); set(q,'letter-spacing','-.02em');
-           set(q,'width','100%'); set(q,'max-width','100%'); }
-    var lines=h.querySelectorAll('.pf-question .pf-line, .pf-question span');
-    for(var i=0;i<lines.length;i++){ set(lines[i],'display','block'); set(lines[i],'position','static'); }
-    var intro=h.querySelector('.pf-intro');
-    if(intro){ set(intro,'position','static'); set(intro,'margin','16px 0 0'); set(intro,'padding','0');
-               set(intro,'height','auto'); set(intro,'max-height','none');
-               set(intro,'font-size','clamp(13px, 3.7vw, 16px)'); set(intro,'line-height','1.45');
-               set(intro,'max-width','100%'); set(intro,'width','100%'); }
-    var act=h.querySelector('.pf-hero-actions');
-    if(act){ set(act,'position','static'); set(act,'display','flex'); set(act,'flex-direction','row');
-             set(act,'flex-wrap','wrap'); set(act,'align-items','center'); set(act,'gap','10px');
-             set(act,'margin','20px 0 0'); set(act,'height','auto'); set(act,'max-height','none'); }
-    var st=h.querySelector('.pf-avatar-stage');
-    if(st){
-      set(st,'position','relative'); set(st,'inset','auto');
-      set(st,'width','min(74vw, 320px)'); set(st,'max-width','min(74vw, 320px)');
-      set(st,'height','auto'); set(st,'max-height','none');
-      set(st,'aspect-ratio','1 / 1');
-      set(st,'margin','max(52px, 13vw) auto 0');
-      set(st,'padding','0'); set(st,'transform','none'); set(st,'overflow','visible');
-      set(st,'display','block'); set(st,'z-index','1');
-      var ims=st.querySelectorAll('img');
-      for(var j=0;j<ims.length;j++){
-        set(ims[j],'position','absolute'); set(ims[j],'left','0'); set(ims[j],'top','0');
-        set(ims[j],'width','100%'); set(ims[j],'height','100%');
-        set(ims[j],'object-fit','contain'); set(ims[j],'object-position','50% 100%');
-        set(ims[j],'max-width','none'); set(ims[j],'max-height','none');
+    set(h,'margin','0');
+
+    // the create-filter row is not part of the phone hero: take it out
+    var pk=h.querySelector('.pf-hero-picker');
+    if(pk&&pk.parentNode) pk.parentNode.removeChild(pk);
+
+    var qa=h.querySelector('.pf-qa'), intro=h.querySelector('.pf-intro'), act=h.querySelector('.pf-hero-actions');
+    set(qa,'margin-top','18px');
+    set(intro,'margin-top','18px');
+    set(act,'margin-top','22px');
+    if(act){
+      set(act,'display','grid');
+      set(act,'grid-template-columns','1fr 1fr');
+      set(act,'gap','10px');
+      var pri=act.querySelector('.pf-btn-primary');
+      if(pri){
+        set(pri,'grid-column','1/-1');
+        if((pri.textContent||'').trim()!=='Explore My Work') pri.textContent='Explore My Work';
       }
     }
+    var st=h.querySelector('.pf-avatar-stage');
+    if(!st) return;
+    // the head takes the height that is left in the viewport, and never more
+    var vh=window.innerHeight||900;
+    var hr=h.getBoundingClientRect();
+    var stTop=st.getBoundingClientRect().top-hr.top;
+    var reserve=76;
+    var avail=vh-hr.top-stTop-reserve-24;
+    var w=Math.min(Math.round(window.innerWidth*0.78),320);
+    w=Math.max(120,Math.min(w,Math.round(avail)));
+    set(st,'width',w+'px');
+    set(st,'height',w+'px');
+    set(st,'max-width',w+'px');
+    set(st,'max-height',w+'px');
+    set(st,'margin','10px auto 0');
+    set(st,'transform','none');
+    set(st,'transform-origin','50% 100%');
+    set(st,'overflow','visible');
+    var par=st.querySelector('.pf-avatar-parallax'), idle=st.querySelector('.pf-avatar-idle');
+    if(par) set(par,'z-index','1');
+    if(idle) set(idle,'z-index','1');
   }
 
   function mark(){
     var st=document.querySelector('.pf-avatar-stage'), mk=document.querySelector('.pf-fx-mark');
     if(!st||!mk) return;
     if(mk.parentNode!==st) st.appendChild(mk);
-    set(mk,'position','absolute');
-    set(mk,'left','6%');
-    set(mk,'right','auto');
+    var w=Math.round(parseFloat(st.style.width)||st.offsetWidth);
+    if(!w) return;
+    var shortH=window.innerHeight<820;
+    set(mk,'left','17%');
     set(mk,'top','auto');
-    set(mk,'bottom','calc(100% + 2px)');
-    set(mk,'width','17%');
+    set(mk,'right','auto');
+    set(mk,'bottom','calc(100% + 6px)');
+    set(mk,'width',Math.round(w*(shortH?0.13:0.17))+'px');
     set(mk,'height','auto');
-    set(mk,'max-width','none'); set(mk,'max-height','none');
-    set(mk,'translate','none'); set(mk,'transform','none');
-    set(mk,'opacity','1'); set(mk,'visibility','visible');
-    set(mk,'z-index','3'); set(mk,'pointer-events','none');
+    set(mk,'max-width','none');
+    set(mk,'max-height','none');
+    set(mk,'translate','none');
+    set(mk,'transform','none');
+    set(mk,'transform-origin','50% 50%');
+    set(mk,'opacity','1');
+    set(mk,'visibility','visible');
+    set(mk,'z-index','30');
+    set(mk,'pointer-events','none');
+    set(mk,'filter','drop-shadow(0 0 14px rgba(255,214,90,.5))');
+    set(mk,'animation',(shortH?'pf-mark-bob-s':'pf-mark-bob')+' 3.6s ease-in-out infinite');
+  }
+
+  function guard(el,prop,val){
+    if(!el) return;
+    set(el,prop,val);
+    if(el.__pfG&&el.__pfG[prop]) return;
+    if(!el.__pfG) el.__pfG={};
+    el.__pfG[prop]=val;
+    if(!el.__pfObs){
+      el.__pfObs=new MutationObserver(function(){
+        for(var p in el.__pfG){ if(el.style.getPropertyValue(p)!==el.__pfG[p]) set(el,p,el.__pfG[p]); }
+      });
+      el.__pfObs.observe(el,{attributes:true,attributeFilter:['style']});
+    }
+  }
+
+  function setIcon(el,name){
+    if(!el) return;
+    var u="url('./assets/icons/"+name+".svg')";
+    guard(el,'-webkit-mask-image',u);
+    guard(el,'mask-image',u);
+    guard(el,'-webkit-mask-size','contain');
+    guard(el,'mask-size','contain');
+    guard(el,'-webkit-mask-position','center');
+    guard(el,'mask-position','center');
+    guard(el,'-webkit-mask-repeat','no-repeat');
+    guard(el,'mask-repeat','no-repeat');
   }
 
   function icons(){
@@ -313,87 +351,11 @@
     if(delta>24 && rev){ set(rev,'margin-top',(-(delta-24))+'px'); }
   }
 
-  function brandsGrid(){
-    var rowsEl=document.querySelectorAll('#brands .m26-row');
-    if(!rowsEl.length) return;
-    var uniq=[], seen={};
-    var cells=document.querySelectorAll('#brands .pf-brandcell img');
-    for(var i=0;i<cells.length;i++){
-      var s=cells[i].getAttribute('src')||'';
-      if(!s||seen[s]) continue; seen[s]=1; uniq.push({src:s, alt:cells[i].getAttribute('alt')||''});
-    }
-    if(uniq.length<4) return;
-    var cols=4, rowsN=3, need=cols*rowsN;
-    var pick=[];
-    for(var k=0;k<need;k++){ pick.push(uniq[Math.floor(k*uniq.length/need)]); }
-    var wrap=rowsEl[0].parentNode;
-    if(!wrap) return;
-    if(wrap.getAttribute('data-pf-grid')==='1'){
-      // already built; only re-assert the sizes
-    } else {
-      wrap.innerHTML='';
-      wrap.setAttribute('data-pf-grid','1');
-      for(var r=0;r<rowsN;r++){
-        var row=document.createElement('div');
-        row.className='m26-row';
-        for(var c=0;c<cols;c++){
-          var item=pick[r*cols+c];
-          var card=document.createElement('div');
-          card.className='m26-card';
-          var im=document.createElement('img');
-          im.src=item.src; im.alt=item.alt; im.loading='lazy'; im.decoding='async';
-          card.appendChild(im); row.appendChild(card);
-        }
-        wrap.appendChild(row);
-      }
-    }
-    set(wrap,'display','grid');
-    set(wrap,'grid-template-columns','repeat(1, 1fr)');
-    set(wrap,'gap','8px');
-    set(wrap,'height','auto'); set(wrap,'max-height','none');
-    set(wrap,'overflow','visible');
-    var rows=wrap.children;
-    for(var q=0;q<rows.length;q++){
-      var rowEl=rows[q];
-      set(rowEl,'display','grid');
-      set(rowEl,'grid-template-columns','repeat('+cols+', minmax(0,1fr))');
-      set(rowEl,'gap','8px');
-      set(rowEl,'transform','none');
-      set(rowEl,'height','auto');
-      set(rowEl,'width','100%');
-      set(rowEl,'overflow','visible');
-      var cs=rowEl.children;
-      for(var z=0;z<cs.length;z++){
-        set(cs[z],'width','auto'); set(cs[z],'height','auto');
-        set(cs[z],'aspect-ratio','2.35 / 1');
-        set(cs[z],'border-radius','10px');
-        var img=cs[z].querySelector('img');
-        if(img){ set(img,'width','100%'); set(img,'height','100%'); set(img,'object-fit','contain'); set(img,'padding','8px'); }
-      }
-    }
-    var mq=document.querySelector('#brands .pf-brandmarquee');
-    if(mq){ set(mq,'height','auto'); set(mq,'max-height','none'); set(mq,'overflow','visible'); }
-  }
-
-  function caseCard(){
-    var card=document.querySelector('#root .pf-cav-card');
-    var clip=document.querySelector('#root .pf-cav-clip');
-    if(!card) return;
-    var img=card.querySelector('img');
-    if(img){
-      set(img,'width','100%'); set(img,'height','100%');
-      set(img,'object-fit','cover'); set(img,'object-position','50% 50%');
-      set(img,'display','block');
-    }
-    set(card,'overflow','hidden');
-    if(clip){ set(clip,'overflow','hidden'); }
-  }
-
   function scrollMargin(){
     var secs=document.querySelectorAll('#root section, section');
     for(var i=0;i<secs.length;i++){ guard(secs[i],'scroll-margin-top','52px'); }
   }
-  function fix(){ unsnapRootOnly(); hero(); mark(); services(); proc(); processFit(); icons(); closing(); brands(); brandsGrid(); caseCard(); contactFit(); about(); scrollMargin(); }
+  function fix(){ unsnapRootOnly(); hero(); mark(); services(); proc(); processFit(); icons(); closing(); brands(); contactFit(); about(); scrollMargin(); }
   function unsnapRootOnly(){
     var root=document.getElementById('root');
     if(root) root.style.setProperty('scroll-snap-type','none','important');
