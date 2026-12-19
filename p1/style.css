@@ -150,18 +150,22 @@ body{
   display:flex;
   justify-content:center;
 }
-.avatar-wrap::before{
-  content:"";
-  position:absolute;
-  top:50%;left:50%;
-  width:calc(360 * var(--u));height:calc(360 * var(--u));
-  transform:translate(-50%,-50%);
-  background:radial-gradient(circle,rgba(242,49,62,.22) 0%,rgba(242,49,62,0) 62%);
-  pointer-events:none;
-}
 .avatar{
   position:relative;
   width:calc(260 * var(--u));
   height:calc(260 * var(--u));
   display:block;
 }
+.avatar-wrap::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:calc(-10 * var(--u));
+  width:calc(320 * var(--u));
+  height:calc(240 * var(--u));
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse at 50% 55%,rgba(242,49,62,.20) 0%,rgba(242,49,62,.06) 45%,rgba(242,49,62,0) 70%);
+  pointer-events:none;
+  z-index:0;
+}
+.avatar{position:relative;z-index:1}
