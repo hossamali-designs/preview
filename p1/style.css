@@ -581,3 +581,8 @@ body{
 .three60{display:flex;align-items:center;justify-content:center;gap:calc(4 * var(--u))}
 .i360{width:calc(44 * var(--u));height:auto;display:block;flex:0 0 auto;
   filter:invert(17%) sepia(96%) saturate(5600%) hue-rotate(339deg) brightness(98%) contrast(104%)}
+
+/* plain black page — no section-level washes, arcs or glows */
+:root{--bg:#000}
+html,body,.frame{background:#000}
+.arc,.arc-tr,.arc-bl,.pglow,.avatar .glow{display:none}
