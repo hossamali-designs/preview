@@ -561,3 +561,6 @@ body{
 .sico .ico{width:calc(26 * var(--u));height:calc(26 * var(--u))}
 .scico{width:calc(30 * var(--u));height:calc(30 * var(--u))}
 .scico .ico{width:100%;height:100%}
+.pface{width:auto;height:calc(196 * var(--u));bottom:calc(10 * var(--u))}
+.pbulb{width:calc(64 * var(--u));bottom:calc(128 * var(--u))}
+.sico2 .ico{filter:invert(17%) sepia(96%) saturate(5600%) hue-rotate(339deg) brightness(98%) contrast(104%)}
