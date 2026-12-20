@@ -445,7 +445,7 @@ body{
   perspective:calc(1000 * var(--u));
   perspective-origin:50% 42%;
 }
-.cav-stage{position:absolute;inset:0;transform-style:preserve-3d}
+.cav-stage{position:absolute;inset:0;transform-style:preserve-3d;touch-action:pan-y}
 .cav-card{
   position:absolute;left:50%;top:calc(8 * var(--u));
   width:min(calc(268 * var(--u)), 100%);height:calc(208 * var(--u));
@@ -454,7 +454,7 @@ body{
   overflow:hidden;background:#0b0a0b;
   box-shadow:0 0 0 1px rgba(244,239,236,.14),0 calc(16 * var(--u)) calc(38 * var(--u)) rgba(0,0,0,.6);
   transition:transform .55s cubic-bezier(.22,.61,.36,1),opacity .45s ease,box-shadow .45s ease;
-  will-change:transform;
+  will-change:transform;touch-action:pan-y;
 }
 .cav.dragging .cav-card{transition:opacity .3s ease,box-shadow .3s ease}
 .cav-card img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}

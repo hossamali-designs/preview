@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Hossam Ali &mdash; Phone</title>
-<link rel="stylesheet" href="./style.css?v=22">
+<link rel="stylesheet" href="./style.css?v=23">
 </head>
 <body>
 <main class="stage">
@@ -278,8 +278,8 @@
       var card=pool[((idx+o)%n+n)%n]; if(!card) continue;
       var t;
       if(o===0){t='translate3d(0,0,0) rotateY(0deg) scale(1)'; card.classList.add('on');}
-      else if(Math.abs(o)===1){t='translate3d('+(o*58*k)+'px,0,'+(-90*k)+'px) rotateY('+(o*-24)+'deg) scale(.86)';}
-      else {t='translate3d('+(o*88*k)+'px,0,'+(-185*k)+'px) rotateY('+(o*-30)+'deg) scale(.74)';}
+      else if(Math.abs(o)===1){t='translate3d('+(o*40*k)+'px,0,'+(-90*k)+'px) rotateY('+(o*-24)+'deg) scale(.84)';}
+      else {t='translate3d('+(o*58*k)+'px,0,'+(-185*k)+'px) rotateY('+(o*-30)+'deg) scale(.70)';}
       card.style.transform=t;
       card.style.opacity=(Math.abs(o)===2?0.5:1);
       card.style.zIndex=10-Math.abs(o);
