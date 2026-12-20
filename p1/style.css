@@ -96,9 +96,9 @@ body{
 }
 .swash{
   position:absolute;
-  right:calc(6 * var(--u));
-  bottom:calc(-9 * var(--u));
-  width:calc(118 * var(--u));
+  right:calc(2 * var(--u));
+  bottom:calc(-17 * var(--u));
+  width:calc(96 * var(--u));
   height:auto;
 }
 
