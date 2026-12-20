@@ -155,11 +155,11 @@ body{
 .avatar .glow{
   position:absolute;
   left:50%;
-  bottom:calc(-10 * var(--u));
-  width:calc(340 * var(--u));
-  height:calc(320 * var(--u));
+  bottom:calc(-16 * var(--u));
+  width:calc(360 * var(--u));
+  height:calc(330 * var(--u));
   transform:translateX(-50%);
-  background:radial-gradient(ellipse at 50% 62%,rgba(242,31,47,.55) 0%,rgba(242,31,47,.22) 38%,rgba(242,31,47,.06) 62%,rgba(242,31,47,0) 78%);
+  background:radial-gradient(ellipse at 50% 60%,rgba(242,31,47,.80) 0%,rgba(242,31,47,.42) 30%,rgba(242,31,47,.14) 55%,rgba(242,31,47,0) 76%);
   pointer-events:none;
 }
 .avatar .head{
@@ -170,11 +170,11 @@ body{
 }
 .avatar .mark{
   position:absolute;
-  left:calc(50% - 112 * var(--u));
-  top:calc(6 * var(--u));
-  width:calc(80 * var(--u));
+  left:calc(50% - 118 * var(--u));
+  top:calc(10 * var(--u));
+  width:calc(84 * var(--u));
   height:auto;
-  transform:rotate(-8deg);
+  transform:rotate(-6deg);
 }
 
 /* ---------- talk pill ---------- */
