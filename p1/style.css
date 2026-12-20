@@ -557,3 +557,7 @@ body{
 .scico .ico{filter:invert(17%) sepia(96%) saturate(5600%) hue-rotate(339deg) brightness(98%) contrast(104%)}
 .sico .ico{width:calc(17 * var(--u));height:calc(17 * var(--u))}
 .scico{width:calc(26 * var(--u));height:calc(26 * var(--u))}
+.sico{width:calc(34 * var(--u));height:calc(34 * var(--u));border-radius:calc(11 * var(--u))}
+.sico .ico{width:calc(26 * var(--u));height:calc(26 * var(--u))}
+.scico{width:calc(30 * var(--u));height:calc(30 * var(--u))}
+.scico .ico{width:100%;height:100%}
