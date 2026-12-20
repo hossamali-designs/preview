@@ -80,8 +80,8 @@ body{
   margin-top:calc(12 * var(--u));
   font-family:Aime,Georgia,serif;
   font-weight:300;
-  font-size:calc(46 * var(--u));
-  line-height:calc(47 * var(--u));
+  font-size:calc(37 * var(--u));
+  line-height:calc(38 * var(--u));
   letter-spacing:calc(-.8 * var(--u));
   color:var(--ink);
   display:flex;
