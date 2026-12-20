@@ -537,3 +537,20 @@ body{
 .qa .a{overflow:hidden;max-height:0;transition:max-height .38s ease}
 .qa .a p{font-size:calc(12.5 * var(--u));line-height:1.5;color:var(--soft);padding:0 calc(24 * var(--u)) calc(15 * var(--u)) 0}
 .qa.on .a{max-height:calc(190 * var(--u))}
+
+/* ---------- his own SVG icons (Drive PUBLIC ASSETS) ---------- */
+.scico .ico{width:100%;height:100%;object-fit:contain;display:block}
+.sico .ico{width:calc(15 * var(--u));height:calc(15 * var(--u));object-fit:contain;display:block}
+.sico2 .ico{width:calc(19 * var(--u));height:calc(19 * var(--u));object-fit:contain;display:block}
+.oico .ico{width:calc(16 * var(--u));height:calc(16 * var(--u));object-fit:contain;display:block}
+.feat .ico{width:calc(17 * var(--u));height:calc(17 * var(--u));object-fit:contain;display:block;margin:0 auto calc(4 * var(--u))}
+.soc .ico{width:calc(13 * var(--u));height:calc(13 * var(--u));object-fit:contain;display:block;flex:0 0 auto}
+
+/* process: no side rail, avatar and bulb breathe in and out */
+.steps{padding-left:0}
+.steps:before{display:none}
+.pface{animation:breathe 6.4s ease-in-out infinite}
+.pbulb{animation:glow 3.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.92;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.012)}}
+@keyframes glow{0%,100%{opacity:.55;transform:translateY(0) scale(.97)}50%{opacity:1;transform:translateY(calc(-4 * var(--u))) scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.pface,.pbulb{animation:none}}
