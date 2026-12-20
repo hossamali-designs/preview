@@ -574,3 +574,10 @@ body{
 .pbulb{width:calc(74 * var(--u));bottom:calc(150 * var(--u))}
 .sico2{width:calc(38 * var(--u));height:calc(38 * var(--u))}
 .sico2 .ico{width:calc(24 * var(--u));height:calc(24 * var(--u))}
+
+/* icons cropped to their artwork so they fill the tile as in the Skills reference */
+.scico .ico{width:calc(28 * var(--u));height:calc(28 * var(--u))}
+.sico .ico{width:calc(26 * var(--u));height:calc(26 * var(--u))}
+.three60{display:flex;align-items:center;justify-content:center;gap:calc(4 * var(--u))}
+.i360{width:calc(44 * var(--u));height:auto;display:block;flex:0 0 auto;
+  filter:invert(17%) sepia(96%) saturate(5600%) hue-rotate(339deg) brightness(98%) contrast(104%)}
