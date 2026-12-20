@@ -564,3 +564,8 @@ body{
 .pface{width:auto;height:calc(196 * var(--u));bottom:calc(10 * var(--u))}
 .pbulb{width:calc(64 * var(--u));bottom:calc(128 * var(--u))}
 .sico2 .ico{filter:invert(17%) sepia(96%) saturate(5600%) hue-rotate(339deg) brightness(98%) contrast(104%)}
+.wiz svg,.socials svg,.mailto svg,.case svg,.soc svg{width:calc(14 * var(--u));height:calc(14 * var(--u));flex:0 0 auto}
+.mailto svg{width:calc(13 * var(--u));height:calc(13 * var(--u))}
+.wiz button{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:calc(6 * var(--u))}
+.feat .ico{filter:invert(17%) sepia(96%) saturate(5600%) hue-rotate(339deg) brightness(98%) contrast(104%);width:calc(20 * var(--u));height:calc(20 * var(--u))}
+.oico .ico{filter:invert(17%) sepia(96%) saturate(5600%) hue-rotate(339deg) brightness(98%) contrast(104%)}
