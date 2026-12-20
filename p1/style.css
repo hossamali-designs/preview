@@ -270,9 +270,10 @@ body{
 .meta{position:relative;z-index:2;margin-top:calc(12 * var(--u));text-align:center;font-size:calc(9.5 * var(--u));font-weight:500;
   letter-spacing:calc(2.2 * var(--u));text-transform:uppercase;color:var(--soft)}
 .desc{position:relative;z-index:2;margin-top:calc(10 * var(--u));text-align:center;font-size:calc(14.5 * var(--u));color:var(--ink)}
-.case{position:relative;z-index:2;margin-top:calc(16 * var(--u));align-self:center;display:flex;align-items:center;gap:calc(6 * var(--u));
+.case{position:relative;z-index:2;margin-top:calc(16 * var(--u));margin-left:auto;margin-right:auto;width:max-content;display:inline-flex;align-items:center;gap:calc(6 * var(--u));white-space:nowrap;
   color:var(--red);text-decoration:none;font-size:calc(11 * var(--u));font-weight:600;letter-spacing:calc(1.9 * var(--u));text-transform:uppercase}
 .work .pager{margin-top:auto}
+.case svg{width:calc(15 * var(--u));height:calc(15 * var(--u));flex:0 0 auto}
 
 /* ---------- about ---------- */
 .photo{position:relative;z-index:2;width:calc(246 * var(--u));height:calc(246 * var(--u));margin:calc(18 * var(--u)) auto 0;
