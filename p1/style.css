@@ -569,3 +569,8 @@ body{
 .wiz button{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:calc(6 * var(--u))}
 .feat .ico{filter:invert(17%) sepia(96%) saturate(5600%) hue-rotate(339deg) brightness(98%) contrast(104%);width:calc(20 * var(--u));height:calc(20 * var(--u))}
 .oico .ico{filter:invert(17%) sepia(96%) saturate(5600%) hue-rotate(339deg) brightness(98%) contrast(104%)}
+.pface{height:calc(232 * var(--u))}
+.phead{height:calc(240 * var(--u))}
+.pbulb{width:calc(74 * var(--u));bottom:calc(150 * var(--u))}
+.sico2{width:calc(38 * var(--u));height:calc(38 * var(--u))}
+.sico2 .ico{width:calc(24 * var(--u));height:calc(24 * var(--u))}
